@@ -143,43 +143,6 @@ h1 span{color:#9edbed}
 .footer-main ul{list-style:none;margin:0;padding:0}.footer-main li+li{margin-top:4px}
 .footer-main a:hover,.footer-bottom a:hover{color:var(--blue);text-decoration:underline}
 .footer-bottom{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #d5dfe0;padding:11px 0 14px;font-size:.76rem}
-
-@media (max-width: 767px) {
-  .site-footer .footer-main {
-    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
-    align-items: start;
-    gap: 9px 11px;
-    padding-block: 13px 9px;
-  }
-
-  .site-footer .footer-main > div:first-child {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 3px 8px;
-  }
-
-  .site-footer .footer-main .brand,
-  .site-footer .footer-main .brand img {
-    width: 94px;
-    margin: 0;
-  }
-
-  .site-footer .footer-main h2 {
-    margin-bottom: 3px;
-    font-size: .81rem;
-  }
-
-  .site-footer .footer-main :is(p, ul) {
-    font-size: .76rem;
-    line-height: 1.55;
-    overflow-wrap: anywhere;
-  }
-
-  .site-footer .footer-main li + li { margin-top: 2px; }
-  .site-footer .footer-bottom { padding-block: 7px 9px; }
-}
 #quote-dialog{width:min(94vw,540px);max-height:90dvh;padding:23px 25px;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:#fbfdfc;box-shadow:0 26px 100px #081c2e55}
 #quote-dialog::backdrop{background:#0b1c2bc0}
 .dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}

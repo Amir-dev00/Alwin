@@ -71,6 +71,9 @@
     <div class="container large">
       <div class="alwin-footer__bottom-inner">
         <p class="alwin-footer__copy">{{ $settings['copyright'] ?? '© ۲۰۲۶ آلوین. تمامی حقوق محفوظ است.' }}</p>
+        @if(!empty($settings['credit']))
+          <p class="alwin-footer__credit">{{ $settings['credit'] }}</p>
+        @endif
       </div>
     </div>
   </div>
