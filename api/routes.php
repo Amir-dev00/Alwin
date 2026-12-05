@@ -1,5 +1,6 @@
 <?php
 
+use App\Controllers\Api\AlvinoController;
 use App\Controllers\Api\CalculatorController;
 use App\Controllers\Api\ContactController;
 use App\Controllers\Api\SiteController;
@@ -7,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('site', [SiteController::class, 'site']);
 Route::get('home', [SiteController::class, 'home']);
+Route::match(['get', 'post'], 'alvino', AlvinoController::class);
 Route::get('products', [SiteController::class, 'products']);
 Route::get('projects', [SiteController::class, 'projects']);
 Route::get('projects/{slug}', [SiteController::class, 'project']);
