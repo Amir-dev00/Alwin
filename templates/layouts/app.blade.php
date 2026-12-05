@@ -43,7 +43,7 @@
   <link rel="stylesheet" href="{{ asset('assets/vendor/magnific-popup.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/vendor/animate.min.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}?v={{ $assetV }}">
-  <link rel="stylesheet" href="{{ asset('assets/css/alwin.css') }}?v={{ $assetV }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/alwin.css') }}?v=5.3">
   {{ $styles ?? '' }}
   <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v={{ $assetV }}">
   <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=1">

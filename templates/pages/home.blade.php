@@ -9,7 +9,7 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <noscript><style>.photo-controls{display:none!important}</style></noscript>
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=9">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=10">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=1">
 </head>

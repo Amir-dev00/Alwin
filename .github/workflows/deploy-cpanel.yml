@@ -75,7 +75,7 @@ jobs:
               templates/partials/footer.blade.php templates/partials/public-dock.blade.php \
               templates/products/index.blade.php templates/projects/{index,show}.blade.php \
               templates/articles/{index,show}.blade.php templates/pages/{about,contact}.blade.php \
-              assets/homepage/home.css assets/css/public-dock.css assets/css/interiors.css |
+              assets/homepage/home.css assets/css/alwin.css assets/css/public-dock.css assets/css/interiors.css |
               tar -x -C "$RUNNER_TEMP/alwin-deploy"
             # Publish shared assets and Blade includes before the pages that use them.
             mkdir -p "$RUNNER_TEMP/public-navigation"
