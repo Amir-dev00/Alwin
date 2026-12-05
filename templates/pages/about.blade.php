@@ -25,41 +25,39 @@
   @endphp
   <script type="application/json" id="alwin-form-copy">{!! json_encode($formCopy, JSON_UNESCAPED_UNICODE) !!}</script>
 
-  <section class="about-hero">
-    <div class="container large">
-      <div class="about-hero__inner section-spacing-top">
-        <p class="about-hero__legal fade-anim" data-delay="0.05" data-cms="legal_name">{{ $blocks['legal_name'] ?? 'شرکت بهینه گستر نمای آفتاب' }}</p>
-        <h1 class="about-hero__title fade-anim" data-delay="0.1" data-cms="hero_title">{{ $blocks['hero_title'] ?? 'از ثبت ۱۳۹۲ تا تولید حرفه‌ای در و پنجره' }}</h1>
-        <p class="about-hero__lead fade-anim" data-delay="0.2" data-cms="hero_lead">{{ $blocks['hero_lead'] ?? 'آلوین با مدرن‌ترین ماشین‌آلات روز دنیا، تولید در و پنجره‌های UPVC، آلومینیوم و انواع توری را آغاز کرد — و مسیر کیفیت را با نمایندگی برندهای معتبر ادامه داد.' }}</p>
-        <div class="about-hero__actions fade-anim" data-delay="0.3">
-          <a href="#calling-form" class="rr-btn hover-bg-theme">
-            <span class="btn-wrap">
-              <span class="text-one" data-cms="cta_contact">{{ $blocks['cta_contact'] ?? 'تماس با ما' }}</span>
-              <span class="text-two" data-cms="cta_contact">{{ $blocks['cta_contact'] ?? 'تماس با ما' }}</span>
-            </span>
-          </a>
-          <a href="#about-story" class="rr-btn rr-btn--ghost">
-            <span class="btn-wrap">
-              <span class="text-one" data-cms="cta_story">{{ $blocks['cta_story'] ?? 'داستان ما' }}</span>
-              <span class="text-two" data-cms="cta_story">{{ $blocks['cta_story'] ?? 'داستان ما' }}</span>
-            </span>
-          </a>
+  <section class="interior-hero interior-hero--about" aria-labelledby="interior-title">
+    <img class="interior-hero__image" src="{{ asset('assets/homepage/folding.webp') }}" alt="" width="1280" height="850" fetchpriority="high">
+    <div class="interior-hero__body about-hero__inner">
+      <p class="about-hero__legal" data-cms="legal_name">{{ $blocks['legal_name'] ?? 'شرکت بهینه گستر نمای آفتاب' }}</p>
+      <h1 id="interior-title" class="about-hero__title" data-cms="hero_title">{{ $blocks['hero_title'] ?? 'از ثبت ۱۳۹۲ تا تولید حرفه‌ای در و پنجره' }}</h1>
+      <p class="about-hero__lead" data-cms="hero_lead">{{ $blocks['hero_lead'] ?? 'آلوین با مدرن‌ترین ماشین‌آلات روز دنیا، تولید در و پنجره‌های UPVC، آلومینیوم و انواع توری را آغاز کرد — و مسیر کیفیت را با نمایندگی برندهای معتبر ادامه داد.' }}</p>
+      <div class="about-hero__actions">
+        <a href="#calling-form" class="rr-btn hover-bg-theme">
+          <span class="btn-wrap">
+            <span class="text-one" data-cms="cta_contact">{{ $blocks['cta_contact'] ?? 'تماس با ما' }}</span>
+            <span class="text-two" data-cms="cta_contact">{{ $blocks['cta_contact'] ?? 'تماس با ما' }}</span>
+          </span>
+        </a>
+        <a href="#about-story" class="rr-btn rr-btn--ghost">
+          <span class="btn-wrap">
+            <span class="text-one" data-cms="cta_story">{{ $blocks['cta_story'] ?? 'داستان ما' }}</span>
+            <span class="text-two" data-cms="cta_story">{{ $blocks['cta_story'] ?? 'داستان ما' }}</span>
+          </span>
+        </a>
+      </div>
+      <div class="about-hero__facts">
+        <div class="about-hero__fact">
+          <span class="about-hero__fact-value" data-cms="fact_1_value">{{ $blocks['fact_1_value'] ?? '۱۳۹۲' }}</span>
+          <span class="about-hero__fact-label" data-cms="fact_1_label">{{ $blocks['fact_1_label'] ?? 'سال تأسیس' }}</span>
         </div>
-        <div class="about-hero__facts fade-anim" data-delay="0.4">
-          <div class="about-hero__fact">
-            <span class="about-hero__fact-value" data-cms="fact_1_value">{{ $blocks['fact_1_value'] ?? '۱۳۹۲' }}</span>
-            <span class="about-hero__fact-label" data-cms="fact_1_label">{{ $blocks['fact_1_label'] ?? 'سال تأسیس' }}</span>
-          </div>
-          <div class="about-hero__fact">
-            <span class="about-hero__fact-value" data-cms="fact_2_value">{{ $blocks['fact_2_value'] ?? '۴۴۶۴۱۹' }}</span>
-            <span class="about-hero__fact-label" data-cms="fact_2_label">{{ $blocks['fact_2_label'] ?? 'شماره ثبت' }}</span>
-          </div>
-          <div class="about-hero__fact">
-            <span class="about-hero__fact-value" data-cms="fact_3_value">{{ $blocks['fact_3_value'] ?? '۱۰ سال' }}</span>
-            <span class="about-hero__fact-label" data-cms="fact_3_label">{{ $blocks['fact_3_label'] ?? 'گارانتی پروفیل' }}</span>
-          </div>
+        <div class="about-hero__fact">
+          <span class="about-hero__fact-value" data-cms="fact_2_value">{{ $blocks['fact_2_value'] ?? '۴۴۶۴۱۹' }}</span>
+          <span class="about-hero__fact-label" data-cms="fact_2_label">{{ $blocks['fact_2_label'] ?? 'شماره ثبت' }}</span>
         </div>
-        <span class="about-hero__mark" aria-hidden="true">ALWIN</span>
+        <div class="about-hero__fact">
+          <span class="about-hero__fact-value" data-cms="fact_3_value">{{ $blocks['fact_3_value'] ?? '۱۰ سال' }}</span>
+          <span class="about-hero__fact-label" data-cms="fact_3_label">{{ $blocks['fact_3_label'] ?? 'گارانتی پروفیل' }}</span>
+        </div>
       </div>
     </div>
   </section>

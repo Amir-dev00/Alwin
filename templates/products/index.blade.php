@@ -17,38 +17,38 @@
   </x-slot:scripts>
   <script type="application/json" id="alwin-page-copy">{!! json_encode($pageCopy, JSON_UNESCAPED_UNICODE) !!}</script>
 
-  <section class="products-hero-area">
-    <div class="container large">
-      <div class="products-hero-inner section-spacing-top">
-        <div class="section-header fade-anim">
-          <div class="section-title-wrapper">
-            <div class="title-wrapper">
-              <h1 class="section-title" data-cms="hero_title">{{ $blocks['hero_title'] ?? 'محصولات آلوین' }}</h1>
-            </div>
-          </div>
-          <div class="text-wrapper">
-            <p class="text" data-cms="hero_lead">{{ $blocks['hero_lead'] ?? 'تمام مدل‌های پنجره و درب دوجداره UPVC و توری‌های پنجره را در یک‌جا ببینید.' }}</p>
+  <section class="interior-hero interior-hero--catalog" aria-labelledby="interior-title">
+    <img class="interior-hero__image" src="{{ asset('assets/homepage/lift-slide.webp') }}" alt="" width="1280" height="850" fetchpriority="high">
+    <div class="interior-hero__body products-hero-inner">
+      <div class="section-header">
+        <div class="section-title-wrapper">
+          <div class="title-wrapper">
+            <h1 id="interior-title" class="section-title" data-cms="hero_title">{{ $blocks['hero_title'] ?? 'محصولات آلوین' }}</h1>
           </div>
         </div>
-        <div class="products-hero-meta fade-anim" data-delay="0.2">
-          <div class="products-hero-stat">
-            <span class="num">{{ Site::fa($productCount) }}</span>
-            <span class="lbl" data-cms="stat_products_label">{{ $blocks['stat_products_label'] ?? 'محصول' }}</span>
-          </div>
-          <div class="products-hero-stat">
-            <span class="num" data-cms="stat_1_number">{{ $blocks['stat_1_number'] ?? '۱۵+' }}</span>
-            <span class="lbl" data-cms="stat_1_label">{{ $blocks['stat_1_label'] ?? 'سال تجربه تولید' }}</span>
-          </div>
-          <div class="products-hero-stat">
-            <span class="num" data-cms="stat_2_number">{{ $blocks['stat_2_number'] ?? '۵۰۰+' }}</span>
-            <span class="lbl" data-cms="stat_2_label">{{ $blocks['stat_2_label'] ?? 'پروژه نصب‌شده' }}</span>
-          </div>
+        <div class="text-wrapper">
+          <p class="text" data-cms="hero_lead">{{ $blocks['hero_lead'] ?? 'تمام مدل‌های پنجره و درب دوجداره UPVC و توری‌های پنجره را در یک‌جا ببینید.' }}</p>
+        </div>
+      </div>
+      <a class="interior-action" href="#product-catalog">مشاهدهٔ کاتالوگ <span aria-hidden="true">↓</span></a>
+      <div class="products-hero-meta">
+        <div class="products-hero-stat">
+          <span class="num">{{ Site::fa($productCount) }}</span>
+          <span class="lbl" data-cms="stat_products_label">{{ $blocks['stat_products_label'] ?? 'محصول' }}</span>
+        </div>
+        <div class="products-hero-stat">
+          <span class="num" data-cms="stat_1_number">{{ $blocks['stat_1_number'] ?? '۱۵+' }}</span>
+          <span class="lbl" data-cms="stat_1_label">{{ $blocks['stat_1_label'] ?? 'سال تجربه تولید' }}</span>
+        </div>
+        <div class="products-hero-stat">
+          <span class="num" data-cms="stat_2_number">{{ $blocks['stat_2_number'] ?? '۵۰۰+' }}</span>
+          <span class="lbl" data-cms="stat_2_label">{{ $blocks['stat_2_label'] ?? 'پروژه نصب‌شده' }}</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="products-filter-area">
+  <section class="products-filter-area" id="product-catalog" aria-label="فیلتر محصولات">
     <div class="container large">
       <div class="products-filter fade-anim">
         <div class="products-tabs" id="productsTabs" role="tablist" aria-label="نوع محصول"></div>
@@ -87,7 +87,7 @@
         <div class="section-header fade-anim">
           <div class="section-title-wrapper">
             <div class="title-wrapper">
-              <h2 class="section-title" style="margin-bottom: 50px;" data-cms="trust_title">{{ $blocks['trust_title'] ?? 'چرا آلوین؟' }}</h2>
+              <h2 class="section-title" data-cms="trust_title">{{ $blocks['trust_title'] ?? 'چرا آلوین؟' }}</h2>
             </div>
           </div>
         </div>

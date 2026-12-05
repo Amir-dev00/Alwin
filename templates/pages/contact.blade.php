@@ -30,26 +30,24 @@
   @endphp
   <script type="application/json" id="alwin-form-copy">{!! json_encode($formCopy, JSON_UNESCAPED_UNICODE) !!}</script>
 
-  <section class="contact-hero">
-    <div class="container large">
-      <div class="contact-hero__inner section-spacing-top">
-        <h1 class="contact-hero__title fade-anim" data-delay="0.1" style="margin-top: 30px;" data-cms="hero_title">{{ $blocks['hero_title'] ?? 'مشاوره مستقیم با تیم تولید و نصب' }}</h1>
-        <p class="contact-hero__lead fade-anim" data-delay="0.2" data-cms="hero_lead">{{ $blocks['hero_lead'] ?? 'برای سفارش، بازدید فنی یا دریافت قیمت شفاف، از خط ویژه یا فرم زیر با آلوین در ارتباط باشید.' }}</p>
-        <div class="contact-hero__actions fade-anim" data-delay="0.3">
-          <a href="{{ Site::phoneHref($phone) }}" class="rr-btn hover-bg-theme">
-            <span class="btn-wrap">
-              <span class="text-one" data-cms="cta_call">{{ $blocks['cta_call'] ?? 'تماس با خط ویژه' }}</span>
-              <span class="text-two" data-cms="cta_call">{{ $blocks['cta_call'] ?? 'تماس با خط ویژه' }}</span>
-            </span>
-          </a>
-          <a href="#contact-form" class="rr-btn rr-btn--ghost">
-            <span class="btn-wrap">
-              <span class="text-one" data-cms="cta_form">{{ $blocks['cta_form'] ?? 'ارسال پیام' }}</span>
-              <span class="text-two" data-cms="cta_form">{{ $blocks['cta_form'] ?? 'ارسال پیام' }}</span>
-            </span>
-          </a>
-        </div>
-        <span class="contact-hero__mark" aria-hidden="true">ALWIN</span>
+  <section class="interior-hero interior-hero--contact" aria-labelledby="interior-title">
+    <img class="interior-hero__image" src="{{ asset('assets/homepage/hero-open.webp') }}" alt="" width="1280" height="850" fetchpriority="high">
+    <div class="interior-hero__body contact-hero__inner">
+      <h1 id="interior-title" class="contact-hero__title" data-cms="hero_title">{{ $blocks['hero_title'] ?? 'مشاوره مستقیم با تیم تولید و نصب' }}</h1>
+      <p class="contact-hero__lead" data-cms="hero_lead">{{ $blocks['hero_lead'] ?? 'برای سفارش، بازدید فنی یا دریافت قیمت شفاف، از خط ویژه یا فرم زیر با آلوین در ارتباط باشید.' }}</p>
+      <div class="contact-hero__actions">
+        <a href="{{ Site::phoneHref($phone) }}" class="rr-btn hover-bg-theme">
+          <span class="btn-wrap">
+            <span class="text-one" data-cms="cta_call">{{ $blocks['cta_call'] ?? 'تماس با خط ویژه' }}</span>
+            <span class="text-two" data-cms="cta_call">{{ $blocks['cta_call'] ?? 'تماس با خط ویژه' }}</span>
+          </span>
+        </a>
+        <a href="#contact-form" class="rr-btn rr-btn--ghost">
+          <span class="btn-wrap">
+            <span class="text-one" data-cms="cta_form">{{ $blocks['cta_form'] ?? 'ارسال پیام' }}</span>
+            <span class="text-two" data-cms="cta_form">{{ $blocks['cta_form'] ?? 'ارسال پیام' }}</span>
+          </span>
+        </a>
       </div>
     </div>
   </section>
@@ -127,7 +125,7 @@
           <h2 class="contact-form-panel__title" data-cms="form_title">{{ $blocks['form_title'] ?? 'فرم تماس' }}</h2>
           <p class="contact-form-panel__lead" data-cms="form_lead">{{ $blocks['form_lead'] ?? 'پیام خود را بنویسید؛ کارشناسان آلوین در کوتاه‌ترین زمان پاسخ می‌دهند.' }}</p>
           <form class="contact-form" id="contactForm" novalidate>
-            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="about-call__hp" style="position:absolute;left:-9999px;opacity:0;height:0;width:0">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="contact-form__hp">
             <input type="hidden" name="source" value="contact">
             <div class="contact-form__row">
               <div class="contact-field">

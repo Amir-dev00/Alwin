@@ -11,15 +11,15 @@
 
   <section class="project-details-area">
     <div class="project-details-area-inner">
-      <div class="container large">
-        <nav class="articles-breadcrumb" aria-label="{{ $blocks['crumb_aria'] ?? 'مسیر صفحه' }}" style="padding-top: 2rem;">
+      <div class="container large project-feature">
+        <nav class="articles-breadcrumb" aria-label="{{ $blocks['crumb_aria'] ?? 'مسیر صفحه' }}">
           <a href="{{ route('home') }}">{{ $blocks['crumb_home'] ?? 'خانه' }}</a>
           <span aria-hidden="true">/</span>
           <a href="{{ route('projects.index') }}">{{ $blocks['crumb_projects'] ?? 'پروژه‌ها' }}</a>
           <span aria-hidden="true">/</span>
           <span>{{ $project->title }}</span>
         </nav>
-        <div class="section-header fade-anim">
+        <div class="section-header">
           <div class="section-title-wrapper">
             <div class="title-wrapper">
               <h1 class="section-title">{{ $project->title }}</h1>
@@ -29,20 +29,20 @@
             </div>
           </div>
         </div>
-        <div class="meta-wrapper fade-anim">
+        <div class="meta-wrapper">
           @if($project->location)<span>{{ $project->location }}</span>@endif
           @if($project->client_name)<span>{{ $project->client_name }}</span>@endif
         </div>
-      </div>
 
       @if($project->image)
-        <div class="image-wrapper parallax-view fade-anim project-detail-hero-image">
+        <div class="image-wrapper project-detail-hero-image">
           <picture>
             <source type="image/webp" srcset="{{ $project->image->publicUrl() }}">
-            <img class="w-100" src="{{ $project->image->publicUrl() }}" alt="{{ $project->alt_text ?: $project->title }}" data-speed="0.8" width="1920" height="900">
+            <img class="w-100" src="{{ $project->image->publicUrl() }}" alt="{{ $project->alt_text ?: $project->title }}" width="1920" height="900" fetchpriority="high">
           </picture>
         </div>
       @endif
+      </div>
 
       <div class="container large">
         <div class="section-info fade-anim">

@@ -47,7 +47,7 @@
       </header>
       @if($article->coverUrl())
         <div class="article-detail__cover">
-          <img src="{{ $article->coverUrl() }}" alt="{{ $article->cover_alt ?: $article->title }}">
+          <img src="{{ $article->coverUrl() }}" alt="{{ $article->cover_alt ?: $article->title }}" width="1280" height="720" fetchpriority="high">
         </div>
       @endif
       <div class="article-content">
@@ -56,9 +56,9 @@
       <p class="article-back"><a href="{{ route('articles.index') }}">{{ $blocks['back_label'] ?? 'بازگشت به مقالات' }}</a></p>
 
       @if($more->isNotEmpty())
-        <aside class="article-more" style="margin-top:3rem">
+        <aside class="article-more">
           <h2 class="about-section-title">{{ $blocks['related_title'] ?? 'مقالات مرتبط' }}</h2>
-          <div class="articles-grid" style="margin-top:1.5rem">
+          <div class="articles-grid">
             @foreach($more as $item)
               <article class="article-card">
                 <a class="article-card__link" href="{{ route('articles.show', $item) }}">

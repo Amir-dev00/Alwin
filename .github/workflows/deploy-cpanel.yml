@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       navigation_only:
-        description: Deploy the public navigation files only
+        description: Deploy the public page templates and styles only
         type: boolean
         default: false
   push:
@@ -73,12 +73,14 @@ jobs:
               templates/pages/home.blade.php templates/partials/chrome.blade.php \
               templates/partials/navigation-speculation.blade.php templates/partials/scripts.blade.php \
               templates/partials/footer.blade.php templates/partials/public-dock.blade.php \
-              assets/homepage/home.css assets/css/public-dock.css |
+              templates/products/index.blade.php templates/projects/{index,show}.blade.php \
+              templates/articles/{index,show}.blade.php templates/pages/{about,contact}.blade.php \
+              assets/homepage/home.css assets/css/public-dock.css assets/css/interiors.css |
               tar -x -C "$RUNNER_TEMP/alwin-deploy"
             # Publish shared assets and Blade includes before the pages that use them.
             mkdir -p "$RUNNER_TEMP/public-navigation"
             mv "$RUNNER_TEMP/alwin-deploy/templates/partials/"{navigation-speculation,public-dock}.blade.php \
-              "$RUNNER_TEMP/alwin-deploy/assets/css/public-dock.css" "$RUNNER_TEMP/public-navigation/"
+              "$RUNNER_TEMP/alwin-deploy/assets/css/"{public-dock,interiors}.css "$RUNNER_TEMP/public-navigation/"
             exit 0
           fi
           if [[ "$HOMEPAGE_ONLY" == true ]]; then
@@ -142,6 +144,7 @@ jobs:
               put $RUNNER_TEMP/public-navigation/navigation-speculation.blade.php -o templates/partials/navigation-speculation.blade.php
               put $RUNNER_TEMP/public-navigation/public-dock.blade.php -o templates/partials/public-dock.blade.php
               put $RUNNER_TEMP/public-navigation/public-dock.css -o assets/css/public-dock.css
+              put $RUNNER_TEMP/public-navigation/interiors.css -o assets/css/interiors.css
               mirror --reverse --parallel=3 --no-perms --upload-older $RUNNER_TEMP/alwin-deploy/ ./
               bye
             "

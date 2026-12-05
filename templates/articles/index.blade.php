@@ -3,31 +3,30 @@
     <link rel="stylesheet" href="{{ asset('assets/css/articles.css') }}?v=1.6">
   </x-slot:styles>
 
-  <section class="page-title-area articles-hero">
-    <div class="container large">
-      <div class="page-title-area-inner section-spacing-top">
-        <nav class="articles-breadcrumb" aria-label="مسیر صفحه">
-          <a href="{{ route('home') }}">{{ $blocks['crumb_home'] ?? 'خانه' }}</a>
-          <span aria-hidden="true">/</span>
-          <span>{{ $blocks['crumb_current'] ?? 'مقالات' }}</span>
-        </nav>
-        <div class="page-title-wrapper">
-          <h1 class="section-title" data-cms="hero_title">{{ $blocks['hero_title'] ?? 'مقالات آلوین' }}</h1>
-          <p class="articles-hero__lead" data-cms="hero_lead">{{ $blocks['hero_lead'] ?? 'راهنماها و نکات تخصصی درباره پنجره دوجداره UPVC' }}</p>
-        </div>
+  <section class="interior-hero interior-hero--journal" aria-labelledby="interior-title">
+    <img class="interior-hero__image" src="{{ asset('assets/homepage/curtain-wall.webp') }}" alt="" width="1280" height="850" fetchpriority="high">
+    <div class="interior-hero__body interior-hero__journal">
+      <nav class="articles-breadcrumb" aria-label="مسیر صفحه">
+        <a href="{{ route('home') }}">{{ $blocks['crumb_home'] ?? 'خانه' }}</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ $blocks['crumb_current'] ?? 'مقالات' }}</span>
+      </nav>
+      <div class="page-title-wrapper">
+        <h1 id="interior-title" class="section-title" data-cms="hero_title">{{ $blocks['hero_title'] ?? 'مقالات آلوین' }}</h1>
+        <p class="articles-hero__lead" data-cms="hero_lead">{{ $blocks['hero_lead'] ?? 'راهنماها و نکات تخصصی درباره پنجره دوجداره UPVC' }}</p>
       </div>
     </div>
   </section>
 
-  <section class="articles-listing section-spacing-bottom" style="padding-top: 1.5rem;">
+  <section class="articles-listing section-spacing-bottom">
     <div class="container large">
       <div class="articles-grid" data-total="{{ $articles->count() }}">
         @forelse($articles as $article)
-          <article class="article-card" @if($loop->iteration > 9) hidden data-extra @endif>
+          <article @class(['article-card', 'article-card--feature' => $loop->first && $article->coverUrl()]) @if($loop->iteration > 9) hidden data-extra @endif>
             <a class="article-card__link" href="{{ route('articles.show', $article) }}">
               @if($article->coverUrl())
                 <div class="article-card__thumb">
-                  <img src="{{ $article->coverUrl() }}" alt="{{ $article->cover_alt ?: $article->title }}" width="640" height="360" loading="lazy" decoding="async">
+                  <img src="{{ $article->coverUrl() }}" alt="{{ $article->cover_alt ?: $article->title }}" width="640" height="360" loading="{{ $loop->first ? 'eager' : 'lazy' }}" decoding="async">
                 </div>
               @endif
               <div class="article-card__body">
