@@ -7,6 +7,10 @@ on:
         description: Test FTPS login and check the site root without uploading
         type: boolean
         default: false
+      homepage_only:
+        description: Deploy the landing page and Alvino files only
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -56,9 +60,18 @@ jobs:
         if: '!inputs.connection_test_only'
         env:
           COMPOSER_NO_INTERACTION: '1'
+          HOMEPAGE_ONLY: ${{ inputs.homepage_only || false }}
         run: |
-          composer install --no-dev --prefer-dist --no-progress --optimize-autoloader --no-scripts
           mkdir -p "$RUNNER_TEMP/alwin-deploy"
+          if [[ "$HOMEPAGE_ONLY" == true ]]; then
+            git archive HEAD api/routes.php assets/homepage config/alvino.php data/alwin-knowledge.json \
+              src/Controllers/Api/AlvinoController.php src/Controllers/Web/HomeController.php \
+              templates/pages/home-avatar.blade.php templates/pages/home.blade.php |
+              tar -x -C "$RUNNER_TEMP/alwin-deploy"
+            mv "$RUNNER_TEMP/alwin-deploy/templates/pages/home.blade.php" "$RUNNER_TEMP/alwin-home.blade.php"
+            exit 0
+          fi
+          composer install --no-dev --prefer-dist --no-progress --optimize-autoloader --no-scripts
           git archive HEAD api assets bootstrap config data database images includes migrations public scripts src templates artisan composer.json composer.lock index.php .htaccess robots.txt favicon.ico sitemap.xml sitemap-articles.xml |
             tar -x -C "$RUNNER_TEMP/alwin-deploy"
           rsync -a vendor/ "$RUNNER_TEMP/alwin-deploy/vendor/"
@@ -75,6 +88,7 @@ jobs:
           FTP_HOST: ${{ secrets.CPANEL_FTP_HOST }}
           FTP_USER: ${{ secrets.CPANEL_FTP_USERNAME }}
           CONNECTION_TEST_ONLY: ${{ inputs.connection_test_only || false }}
+          HOMEPAGE_ONLY: ${{ inputs.homepage_only || false }}
           LFTP_PASSWORD: ${{ secrets.CPANEL_FTP_PASSWORD }}
           FTP_PORT: ${{ vars.CPANEL_FTP_PORT || '21' }}
         run: |
@@ -104,5 +118,9 @@ jobs:
             fi
             echo "FTPS login and protected directory listing succeeded. Found index.php in the FTP account root. No files uploaded."
           else
-            lftp --norc -c "$ftp_session; mirror --reverse --parallel=3 --no-perms --upload-older $RUNNER_TEMP/alwin-deploy/ ./; bye"
+            publish_template=
+            if [[ "$HOMEPAGE_ONLY" == true ]]; then
+              publish_template="put $RUNNER_TEMP/alwin-home.blade.php -o templates/pages/home.blade.php;"
+            fi
+            lftp --norc -c "$ftp_session; mirror --reverse --parallel=3 --no-perms --upload-older $RUNNER_TEMP/alwin-deploy/ ./; $publish_template bye"
           fi
