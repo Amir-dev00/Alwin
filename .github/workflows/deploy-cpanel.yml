@@ -92,7 +92,12 @@ jobs:
             open --env-password -u $FTP_USER -p $FTP_PORT ftp://$FTP_HOST
           "
           if [[ "$CONNECTION_TEST_ONLY" == true ]]; then
-            listing=$(lftp --norc -c "$ftp_session; cls -1; bye")
+            if ! listing=$(lftp --norc -c "$ftp_session; cls -1; bye"); then
+              echo "FTPS test failed. Certificate presented by the server, if available:"
+              timeout 12s openssl s_client -starttls ftp -connect "$FTP_HOST:$FTP_PORT" -servername "$FTP_HOST" </dev/null 2>/dev/null |
+                openssl x509 -noout -subject -ext subjectAltName 2>/dev/null || true
+              exit 1
+            fi
             if ! grep -Fxq 'index.php' <<< "$listing"; then
               echo "::error::FTPS login and directory listing succeeded, but index.php was not found in the FTP account root."
               exit 1
