@@ -2,6 +2,11 @@ name: Deploy to cPanel
 
 on:
   workflow_dispatch:
+    inputs:
+      connection_test_only:
+        description: Test FTPS login and check the site root without uploading
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -43,10 +48,12 @@ jobs:
           fi
 
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        if: '!inputs.connection_test_only'
         with:
           persist-credentials: false
 
       - name: Build production package
+        if: '!inputs.connection_test_only'
         env:
           COMPOSER_NO_INTERACTION: '1'
         run: |
@@ -63,14 +70,15 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends lftp
 
-      - name: Transfer production files
+      - name: Check connection or transfer production files
         env:
           FTP_HOST: ${{ secrets.CPANEL_FTP_HOST }}
           FTP_USER: ${{ secrets.CPANEL_FTP_USERNAME }}
+          CONNECTION_TEST_ONLY: ${{ inputs.connection_test_only || false }}
           LFTP_PASSWORD: ${{ secrets.CPANEL_FTP_PASSWORD }}
           FTP_PORT: ${{ vars.CPANEL_FTP_PORT || '21' }}
         run: |
-          lftp --norc -c "
+          ftp_session="
             set cmd:fail-exit yes
             set net:timeout 25
             set net:max-retries 2
@@ -82,6 +90,14 @@ jobs:
             set ssl:check-hostname yes
             set xfer:use-temp-file yes
             open --env-password -u $FTP_USER -p $FTP_PORT ftp://$FTP_HOST
-            mirror --reverse --parallel=3 --no-perms --upload-older $RUNNER_TEMP/alwin-deploy/ ./
-            bye
           "
+          if [[ "$CONNECTION_TEST_ONLY" == true ]]; then
+            listing=$(lftp --norc -c "$ftp_session; cls -1; bye")
+            if ! grep -Fxq 'index.php' <<< "$listing"; then
+              echo "::error::FTPS login and directory listing succeeded, but index.php was not found in the FTP account root."
+              exit 1
+            fi
+            echo "FTPS login and protected directory listing succeeded. Found index.php in the FTP account root. No files uploaded."
+          else
+            lftp --norc -c "$ftp_session; mirror --reverse --parallel=3 --no-perms --upload-older $RUNNER_TEMP/alwin-deploy/ ./; bye"
+          fi
