@@ -43,6 +43,9 @@
               <li><a href="{{ $item->href }}">{{ $item->label }}</a></li>
             @endforeach
           </ul>
+          <button type="button" class="alwin-footer__estimate" data-calculator-open>
+            {{ $settings['cta_label'] ?? 'محاسبه قیمت' }}
+          </button>
         </div>
         <div class="alwin-footer__col">
           <h2 class="alwin-footer__title">{{ $settings['footer_social_title'] ?? 'شبکه‌های اجتماعی' }}</h2>

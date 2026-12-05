@@ -9,8 +9,9 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <noscript><style>.photo-controls{display:none!important}</style></noscript>
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=9">
 @include('partials.navigation-speculation')
+<link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=1">
 </head>
 <body id="top" data-alvino-endpoint="{{ url('/api/v1/alvino') }}">
 <a class="skip" href="#content">رفتن به محتوا</a>
@@ -151,18 +152,7 @@
   <div class="wrap"><div class="footer-main"><div><a class="brand" href="#top" aria-label="آلوین، ابتدای صفحه"><img src="{{ \App\Support\Site::mediaUrl($siteSettings['logo'] ?? null, 'assets/img/brand/logo.png') }}" alt="آلوین" width="155" height="46" loading="lazy"></a><p>طراحی، تولید و نصب درب و پنجره و نمای شیشه‌ای</p></div><div><h2>دسترسی سریع</h2><ul><li><a href="#systems">سیستم‌ها</a></li><li><a href="#projects">پروژه‌ها</a></li><li><a href="/about">درباره آلوین</a></li><li><a href="/articles">مقالات</a></li></ul></div><div><h2>ارتباط با آلوین</h2><ul><li><a href="tel:+989909777090"><bdi dir="ltr">۰۹۹۰۹۷۷۷۰۹۰</bdi></a></li><li><a href="mailto:info@alwinco.ir"><bdi dir="ltr">info@alwinco.ir</bdi></a></li><li>تهران، بزرگراه اشرفی اصفهانی، ابتدای جلال آل‌احمد، پلاک ۱۸۲، ساختمان آوند، طبقه ۵</li></ul></div></div><div class="footer-bottom"><span>© آلوین. همه حقوق محفوظ است.</span><a href="#top">ابتدای صفحه <span aria-hidden="true">↑</span></a></div></div>
 </footer>
 
-<div class="quick-bar">
-  <nav class="dock" id="main-nav" aria-label="منوی اصلی">
-    <a href="/products"><span class="dock-icon icon-system" aria-hidden="true"></span><span>محصولات</span></a>
-    <a href="/projects"><span class="dock-icon icon-project" aria-hidden="true"></span><span>پروژه‌ها</span></a>
-    <a href="/" class="dock-home" aria-label="خانه" aria-current="page">
-      <span class="dock-home-glass" aria-hidden="true"></span>
-      <svg class="dock-home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-    </a>
-    <a href="/articles"><span class="dock-icon icon-articles" aria-hidden="true"></span><span>مقالات</span></a>
-    <a href="/contact"><span class="dock-icon icon-contact" aria-hidden="true"></span><span>تماس</span></a>
-  </nav>
-</div>
+@include('partials.public-dock')
 <button class="assistant-launch" id="assistant-launch" type="button" aria-label="باز کردن گفت‌وگو با آلوینو" aria-expanded="false" aria-controls="assistant-panel" hidden>
   <span class="frame-avatar launch-avatar" aria-hidden="true">@include('pages.home-avatar')</span><span class="assistant-launch-label">آلوینو</span>
 </button>

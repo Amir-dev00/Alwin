@@ -13,7 +13,6 @@
     $description = $description ?: ($page?->seo_description ?? ($settings['seo_description_default'] ?? 'ALWIN — تولید و نصب پنجره دوجداره UPVC'));
     $cmsPage = $cmsPage ?: ($page?->key ?? null);
     $assetV = '5.2';
-    $logoUrl = Site::mediaUrl($settings['logo'] ?? null, 'assets/img/brand/logo.png');
     $faviconUrl = Site::mediaUrl($settings['favicon'] ?? null, 'assets/imgs/logo/favicon.png');
     $ogImage = Site::mediaUrl($settings['og_image'] ?? ($settings['logo'] ?? null), 'assets/img/brand/logo.png');
 @endphp
@@ -47,12 +46,11 @@
   <link rel="stylesheet" href="{{ asset('assets/css/alwin.css') }}?v={{ $assetV }}">
   {{ $styles ?? '' }}
   <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v={{ $assetV }}">
+  <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=1">
   @include('partials.navigation-speculation')
 </head>
-<body class="{{ $bodyClass }}">
+<body class="{{ $bodyClass }} alwin-public-inner">
   @include('partials.chrome')
-  @include('partials.sidebar')
-  @include('partials.header')
 
   <div class="has-smooth" id="has_smooth"></div>
   <div id="smooth-wrapper">
@@ -64,6 +62,7 @@
     </div>
   </div>
 
+  @include('partials.public-dock')
   @include('partials.calculator')
   @include('partials.scripts', ['extraScripts' => $scripts ?? ''])
 </body>
