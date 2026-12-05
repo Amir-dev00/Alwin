@@ -29,7 +29,6 @@
 <script src="{{ asset('assets/vendor/throwable.js') }}"></script>
 <script src="{{ asset('assets/js/alwin-init.js') }}?v={{ $v }}"></script>
 <script src="{{ asset('assets/js/main.js') }}?v={{ $v }}"></script>
-<script src="{{ asset('assets/js/alwin-preloader.js') }}?v={{ $v }}"></script>
 <script>
 window.ALWIN_CONFIG = {
   apiUrl: @json(rtrim((string) config('alwin.api_url', '/api/v1'), '/')),

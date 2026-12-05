@@ -35,7 +35,7 @@
   <link rel="canonical" href="{{ url()->current() }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/x-icon" href="{{ $faviconUrl }}">
   <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap.min.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/vendor/fontawesome.min.css') }}">
@@ -47,6 +47,7 @@
   <link rel="stylesheet" href="{{ asset('assets/css/alwin.css') }}?v={{ $assetV }}">
   {{ $styles ?? '' }}
   <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v={{ $assetV }}">
+  @include('partials.navigation-speculation')
 </head>
 <body class="{{ $bodyClass }}">
   @include('partials.chrome')

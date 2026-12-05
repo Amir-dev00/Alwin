@@ -11,6 +11,10 @@ on:
         description: Deploy the landing page and Alvino files only
         type: boolean
         default: false
+      navigation_only:
+        description: Deploy the public navigation templates only
+        type: boolean
+        default: false
   push:
     branches: [main]
 
@@ -61,8 +65,18 @@ jobs:
         env:
           COMPOSER_NO_INTERACTION: '1'
           HOMEPAGE_ONLY: ${{ inputs.homepage_only || false }}
+          NAVIGATION_ONLY: ${{ inputs.navigation_only || false }}
         run: |
           mkdir -p "$RUNNER_TEMP/alwin-deploy"
+          if [[ "$NAVIGATION_ONLY" == true ]]; then
+            git archive HEAD templates/components/layouts/app.blade.php templates/layouts/app.blade.php \
+              templates/pages/home.blade.php templates/partials/chrome.blade.php \
+              templates/partials/navigation-speculation.blade.php templates/partials/scripts.blade.php |
+              tar -x -C "$RUNNER_TEMP/alwin-deploy"
+            # Publish the include before the templates that use it.
+            mv "$RUNNER_TEMP/alwin-deploy/templates/partials/navigation-speculation.blade.php" "$RUNNER_TEMP/navigation-speculation.blade.php"
+            exit 0
+          fi
           if [[ "$HOMEPAGE_ONLY" == true ]]; then
             git archive HEAD api/routes.php assets/homepage config/alvino.php data/alwin-knowledge.json \
               src/Controllers/Api/AlvinoController.php src/Controllers/Web/HomeController.php \
@@ -89,6 +103,7 @@ jobs:
           FTP_USER: ${{ secrets.CPANEL_FTP_USERNAME }}
           CONNECTION_TEST_ONLY: ${{ inputs.connection_test_only || false }}
           HOMEPAGE_ONLY: ${{ inputs.homepage_only || false }}
+          NAVIGATION_ONLY: ${{ inputs.navigation_only || false }}
           LFTP_PASSWORD: ${{ secrets.CPANEL_FTP_PASSWORD }}
           FTP_PORT: ${{ vars.CPANEL_FTP_PORT || '21' }}
         run: |
@@ -117,6 +132,8 @@ jobs:
               exit 1
             fi
             echo "FTPS login and protected directory listing succeeded. Found index.php in the FTP account root. No files uploaded."
+          elif [[ "$NAVIGATION_ONLY" == true ]]; then
+            lftp --norc -c "$ftp_session; put $RUNNER_TEMP/navigation-speculation.blade.php -o templates/partials/navigation-speculation.blade.php; mirror --reverse --parallel=3 --no-perms --upload-older $RUNNER_TEMP/alwin-deploy/ ./; bye"
           else
             publish_template=
             if [[ "$HOMEPAGE_ONLY" == true ]]; then
