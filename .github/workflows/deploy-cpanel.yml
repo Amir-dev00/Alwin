@@ -1,0 +1,87 @@
+name: Deploy to cPanel
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: cpanel-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.CPANEL_AUTO_DEPLOY == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check FTPS configuration
+        env:
+          FTP_HOST: ${{ secrets.CPANEL_FTP_HOST }}
+          FTP_USER: ${{ secrets.CPANEL_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.CPANEL_FTP_PASSWORD }}
+          FTP_PORT: ${{ vars.CPANEL_FTP_PORT || '21' }}
+        run: |
+          if [[ -z "$FTP_HOST" || -z "$FTP_USER" || -z "$FTP_PASSWORD" ]]; then
+            echo "::error::Set CPANEL_FTP_HOST, CPANEL_FTP_USERNAME and CPANEL_FTP_PASSWORD in repository Actions secrets."
+            exit 1
+          fi
+          if [[ ! "$FTP_HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ || ! "$FTP_PORT" =~ ^[0-9]{1,5}$ ]] || (( 10#$FTP_PORT < 1 || 10#$FTP_PORT > 65535 )); then
+            echo "::error::Use the cPanel FTPS hostname without a protocol and a valid port."
+            exit 1
+          fi
+          if [[ ! "$FTP_USER" =~ ^[A-Za-z0-9._@+-]+$ ]]; then
+            echo "::error::Use the full FTP account username shown in cPanel."
+            exit 1
+          fi
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Build production package
+        env:
+          COMPOSER_NO_INTERACTION: '1'
+        run: |
+          composer install --no-dev --prefer-dist --no-progress --optimize-autoloader --no-scripts
+          mkdir -p "$RUNNER_TEMP/alwin-deploy"
+          git archive HEAD api assets bootstrap config data database images includes migrations public scripts src templates artisan composer.json composer.lock index.php .htaccess robots.txt favicon.ico sitemap.xml sitemap-articles.xml |
+            tar -x -C "$RUNNER_TEMP/alwin-deploy"
+          rsync -a vendor/ "$RUNNER_TEMP/alwin-deploy/vendor/"
+          test -f "$RUNNER_TEMP/alwin-deploy/.htaccess"
+          test -f "$RUNNER_TEMP/alwin-deploy/vendor/autoload.php"
+
+      - name: Install FTPS client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends lftp
+
+      - name: Transfer production files
+        env:
+          FTP_HOST: ${{ secrets.CPANEL_FTP_HOST }}
+          FTP_USER: ${{ secrets.CPANEL_FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.CPANEL_FTP_PASSWORD }}
+          FTP_PORT: ${{ vars.CPANEL_FTP_PORT || '21' }}
+        run: |
+          lftp --norc -c "
+            set cmd:fail-exit yes
+            set net:timeout 25
+            set net:max-retries 2
+            set ftp:passive-mode yes
+            set ftp:ssl-force yes
+            set ftp:ssl-protect-data yes
+            set ftp:ssl-protect-list yes
+            set ssl:verify-certificate yes
+            set ssl:check-hostname yes
+            set xfer:use-temp-file yes
+            open --env-password -u $FTP_USER -p $FTP_PORT ftp://$FTP_HOST
+            mirror --reverse --parallel=3 --no-perms --upload-older $RUNNER_TEMP/alwin-deploy/ ./
+            bye
+          "
