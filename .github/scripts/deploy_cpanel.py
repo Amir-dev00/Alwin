@@ -169,7 +169,12 @@ def vendor_delta(base, target, pending, work, installed=None):
 
     if "vendor/composer/autoload_static.php" in affected:
         # A restored or manually installed vendor tree can use a different generated suffix.
-        affected.update(("vendor/autoload.php", "vendor/composer/autoload_real.php"))
+        affected.add("vendor/autoload.php")
+        affected.update(path for path in desired if path.startswith("vendor/composer/") and (
+            PurePosixPath(path).name.startswith("autoload_") or PurePosixPath(path).name in {
+                "ClassLoader.php", "InstalledVersions.php", "installed.php", "platform_check.php",
+            }
+        ))
     return {path: files[path] for path in affected & desired.keys()}, affected - desired.keys()
 
 
@@ -271,16 +276,18 @@ class Host:
         except (OSError, TypeError, error_perm):
             return
         lines = contents.getvalue().decode(errors="replace").splitlines()
-        for line in reversed(lines):
-            if ".ERROR:" in line:
-                issue = re.search(
-                    r"""(?:Class|Interface|Trait|Target class) ["'\[]?([\w\\]+)["'\]]? (?:not found|does not exist)"""
-                    r"|Call to undefined method ([\w\\]+::\w+)|\[object\] \(([\w\\]+)\(",
-                    line,
-                )
-                if issue:
-                    print("Latest application error type or symbol:", next(group for group in issue.groups() if group), flush=True)
-                return
+        errors = [line for line in lines if ".ERROR:" in line][-10:]
+        symbols = []
+        for line in errors:
+            issue = re.search(
+                r"""(?:Class|Interface|Trait|Target class) ["'\[]?([\w\\]+)["'\]]? (?:not found|does not exist)"""
+                r"|Call to undefined method ([\w\\]+::\w+)|\[object\] \(([\w\\]+)\(",
+                line,
+            )
+            if issue:
+                symbols.append(next(group for group in issue.groups() if group))
+        if symbols:
+            print("Recent application error types or symbols:", ", ".join(dict.fromkeys(symbols)), flush=True)
 
     def load_state(self):
         data = self.read_optional(STATE_PATH)
@@ -418,6 +425,9 @@ def deploy(host, scope, initial_sha):
             pending.add(target)
             host.save_state(base, pending)
             publish(host, uploads, deletions)
+            if changes & MANIFESTS:
+                for artifact in ("config.php", "events.php", "packages.php", "routes-v7.php", "services.php"):
+                    host.remove_file(f"bootstrap/cache/{artifact}")
             try:
                 check_site(target)
             except Exception:
