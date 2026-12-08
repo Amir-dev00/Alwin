@@ -172,7 +172,7 @@ def vendor_delta(base, target, pending, work, installed=None):
         affected.add("vendor/autoload.php")
         affected.update(path for path in desired if path.startswith("vendor/composer/") and (
             PurePosixPath(path).name.startswith("autoload_") or PurePosixPath(path).name in {
-                "ClassLoader.php", "InstalledVersions.php", "installed.php", "platform_check.php",
+                "ClassLoader.php", "InstalledVersions.php", "installed.php", "installed.json", "platform_check.php",
             }
         ))
     return {path: files[path] for path in affected & desired.keys()}, affected - desired.keys()
