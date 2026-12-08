@@ -9,21 +9,14 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <noscript><style>.photo-controls{display:none!important}</style></noscript>
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=11">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=12">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=1">
 </head>
 <body id="top" data-alvino-endpoint="{{ url('/api/v1/alvino') }}">
 <a class="skip" href="#content">رفتن به محتوا</a>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="آلوین، صفحه اول"><img src="{{ \App\Support\Site::mediaUrl($siteSettings['logo'] ?? null, 'assets/img/brand/logo.png') }}" alt="آلوین" width="155" height="46"></a>
-    <div class="header-actions">
-      <a class="header-phone" href="tel:+989909777090" aria-label="تماس با آلوین، ۰۹۹۰۹۷۷۷۰۹۰"><span class="icon-phone" aria-hidden="true"></span><bdi dir="ltr">۰۹۹۰۹۷۷۷۰۹۰</bdi></a>
-      <a class="button primary quote-trigger" href="/contact">استعلام قیمت <span aria-hidden="true" class="diag-arrow"></span></a>
-    </div>
-  </div>
-</header>
+@include('partials.public-header', ['showActions' => true])
 <main id="content">
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-track" id="fold-track">

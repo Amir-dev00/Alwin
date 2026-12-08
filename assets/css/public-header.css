@@ -1,0 +1,66 @@
+:root {
+  --public-header-height: calc(60px + env(safe-area-inset-top, 0px));
+  scroll-padding-top: calc(var(--public-header-height) + 12px);
+}
+
+.public-header {
+  position: fixed;
+  z-index: 5;
+  inset: 0 0 auto;
+  box-sizing: border-box;
+  height: var(--public-header-height);
+  padding-top: env(safe-area-inset-top, 0px);
+  border-bottom: 1px solid #d6e2e5;
+  background: #f3f7f8;
+  color: #142937;
+}
+
+.public-header__inner {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1368px;
+  height: 100%;
+  margin-inline: auto;
+  padding-left: max(clamp(14px, 4vw, 44px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(14px, 4vw, 44px), env(safe-area-inset-right, 0px));
+}
+
+.public-header__brand {
+  display: flex;
+  align-items: center;
+  width: 112px;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.public-header__brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 1;
+  object-fit: contain;
+  object-position: right center;
+}
+
+.public-header a:focus-visible {
+  outline: 2px solid #087ab4;
+  outline-offset: 3px;
+}
+
+/* Reserve the header space inside the area measured by ScrollSmoother. */
+.alwin-public-inner #smooth-content {
+  padding-top: var(--public-header-height);
+}
+
+@media (min-width: 661px) {
+  :root {
+    --public-header-height: calc(74px + env(safe-area-inset-top, 0px));
+  }
+
+  .public-header__brand {
+    width: 144px;
+  }
+}
