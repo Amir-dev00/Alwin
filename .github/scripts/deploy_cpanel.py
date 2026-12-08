@@ -97,16 +97,42 @@ def existing_paths(revision, paths):
     return {os.fsdecode(entry.split(b"\t", 1)[1]) for entry in tree.split(b"\0") if entry} & paths
 
 
-def vendor_tree(revision, directory):
+def vendor_tree(revision, directory, installed=None):
     directory.mkdir()
     export_revision(revision, existing_paths(revision, MANIFESTS) | {"database", "includes", "src"}, directory)
+    flags = []
+    if installed is not None:
+        # Recreate the packages actually on the host when it predates the Git checkpoint.
+        lock_path = directory / "composer.lock"
+        lock = json.loads(lock_path.read_text())
+        lock["packages"] = installed
+        lock["packages-dev"] = []
+        lock_path.write_text(json.dumps(lock))
+        manifest_path = directory / "composer.json"
+        manifest = json.loads(manifest_path.read_text())
+        manifest["require"] = {}
+        manifest.pop("require-dev", None)
+        manifest_path.write_text(json.dumps(manifest))
+        flags.append("--ignore-platform-reqs")
     subprocess.run(["composer", "install", "--no-dev", "--prefer-dist", "--no-progress",
-                    "--no-scripts", "--optimize-autoloader"], cwd=directory, check=True)
+                    "--no-scripts", "--optimize-autoloader", *flags], cwd=directory, check=True)
     return {file.relative_to(directory).as_posix(): file
             for file in (directory / "vendor").rglob("*") if file.is_file() and not file.is_symlink()}
 
 
-def vendor_delta(base, target, pending, work):
+def package_versions(packages):
+    return {
+        item["name"]: (item["version"], (item.get("source") or {}).get("reference"),
+                       (item.get("dist") or {}).get("reference"))
+        for item in packages
+    }
+
+
+def file_hashes(files):
+    return {path: sha256(file.read_bytes()).digest() for path, file in files.items()}
+
+
+def vendor_delta(base, target, pending, work, installed=None):
     # Build snapshots only when one of the Composer manifests actually changed.
     snapshots = {}
 
@@ -114,14 +140,33 @@ def vendor_delta(base, target, pending, work):
         key = tuple(git("rev-parse", revision + ":" + name) for name in sorted(MANIFESTS))
         if key not in snapshots:
             files = vendor_tree(revision, work / ("composer-" + str(len(snapshots))))
-            snapshots[key] = files, {path: sha256(file.read_bytes()).digest() for path, file in files.items()}
+            snapshots[key] = files, file_hashes(files)
         return snapshots[key]
 
     _, before = snapshot(base)
     files, desired = snapshot(target)
     affected = set()
-    for _, after in [(files, desired), *(snapshot(revision) for revision in pending)]:
+    for after in [desired, *(snapshot(revision)[1] for revision in pending)]:
         affected.update(path for path in before.keys() | after.keys() if before.get(path) != after.get(path))
+
+    if installed is not None:
+        base_packages = json.loads(git("show", base + ":composer.lock"))["packages"]
+        desired_packages = json.loads(git("show", target + ":composer.lock"))["packages"]
+        actual = package_versions(installed)
+        wanted = package_versions(desired_packages)
+        if actual != package_versions(base_packages) and actual != wanted:
+            mismatches = {name for name in actual.keys() | wanted.keys() if actual.get(name) != wanted.get(name)}
+            print(f"Reconciling {len(mismatches)} dependency versions from the host", flush=True)
+            if mismatches:
+                host_files = vendor_tree(base, work / "composer-host", installed)
+                host_hashes = file_hashes(host_files)
+                metadata = "vendor/composer/"
+                for name in mismatches:
+                    prefix = f"vendor/{name}/"
+                    affected.update(path for path in host_hashes.keys() | desired.keys()
+                                    if path.startswith(prefix) and host_hashes.get(path) != desired.get(path))
+                affected.update(path for path in desired.keys() if path.startswith(metadata))
+
     if "vendor/composer/autoload_static.php" in affected:
         # A restored or manually installed vendor tree can use a different generated suffix.
         affected.update(("vendor/autoload.php", "vendor/composer/autoload_real.php"))
@@ -196,16 +241,52 @@ class Host:
             self.ftp.cwd(self.root)
         self.directories.add(directory)
 
-    def load_state(self):
+    def read_optional(self, path):
         contents = io.BytesIO()
         try:
-            self.ftp.retrbinary(f"RETR {STATE_PATH}", contents.write)
+            self.ftp.retrbinary(f"RETR {path}", contents.write)
         except error_perm:
-            if self.kind(STATE_PATH) is None:
+            if self.kind(path) is None:
                 return None
             raise
+        return contents.getvalue()
 
-        state = json.loads(contents.getvalue())
+    def installed_packages(self):
+        data = self.read_optional("vendor/composer/installed.json")
+        if data is None:
+            return None
+        manifest = json.loads(data)
+        if isinstance(manifest, list):
+            return manifest
+        dev = set(manifest.get("dev-package-names", []))
+        return [package for package in manifest["packages"] if package["name"] not in dev]
+
+    def report_boot_error(self):
+        path = "storage/logs/laravel.log"
+        try:
+            self.ftp.voidcmd("TYPE I")
+            size = self.ftp.size(path)
+            contents = io.BytesIO()
+            self.ftp.retrbinary(f"RETR {path}", contents.write, rest=max(0, size - 150_000))
+        except (OSError, TypeError, error_perm):
+            return
+        lines = contents.getvalue().decode(errors="replace").splitlines()
+        for line in reversed(lines):
+            if ".ERROR:" in line:
+                issue = re.search(
+                    r"""(?:Class|Interface|Trait|Target class) ["'\[]?([\w\\]+)["'\]]? (?:not found|does not exist)"""
+                    r"|Call to undefined method ([\w\\]+::\w+)|\[object\] \(([\w\\]+)\(",
+                    line,
+                )
+                if issue:
+                    print("Latest application error type or symbol:", next(group for group in issue.groups() if group), flush=True)
+                return
+
+    def load_state(self):
+        data = self.read_optional(STATE_PATH)
+        if data is None:
+            return None
+        state = json.loads(data)
         return {
             "deployed": commit_sha(state["deployed"]),
             "pending": [commit_sha(sha) for sha in state["pending"]],
@@ -327,7 +408,7 @@ def deploy(host, scope, initial_sha):
         export_revision(target, added, staged)
         uploads = {path: staged / path for path in added}
         if changes & MANIFESTS:
-            vendor_uploads, vendor_deletes = vendor_delta(base, target, pending, work)
+            vendor_uploads, vendor_deletes = vendor_delta(base, target, pending, work, host.installed_packages())
             uploads.update(vendor_uploads)
             deletions.update(vendor_deletes)
 
@@ -337,7 +418,11 @@ def deploy(host, scope, initial_sha):
             pending.add(target)
             host.save_state(base, pending)
             publish(host, uploads, deletions)
-            check_site(target)
+            try:
+                check_site(target)
+            except Exception:
+                host.report_boot_error()
+                raise
         if scope == "all" and (state is None or target != base or pending):
             host.save_state(target, ())
         print("cPanel deployment complete", flush=True)

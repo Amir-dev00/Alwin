@@ -16,8 +16,8 @@
 .public-header__inner {
   position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
-  grid-template-areas: "language search quote brand";
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  grid-template-areas: "language quote search brand";
   align-items: center;
   gap: clamp(5px, 1.2vw, 13px);
   direction: ltr;
@@ -187,8 +187,8 @@
   }
 
   .public-header__inner {
-    grid-template-columns: auto minmax(180px, 350px) minmax(0, 1fr) auto auto;
-    grid-template-areas: "language search . quote brand";
+    grid-template-columns: auto auto minmax(0, 1fr) minmax(180px, 350px) auto;
+    grid-template-areas: "language quote . search brand";
   }
 
   .public-header__control { min-height: 50px; }

@@ -9,11 +9,10 @@
 <title>{{ PublicLanguage::english() ? 'ALWIN | Aluminium doors, windows, and façades' : ($page?->seo_title ?: 'آلوین | سیستم‌های آلومینیومی درب، پنجره و نما') }}</title>
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
-<noscript><style>.photo-controls{display:none!important}</style></noscript>
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=13">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=14">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=2">
+<link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=3">
 </head>
 <body id="top" data-alvino-endpoint="{{ url('/api/v1/alvino') }}">
 <a class="skip" href="#content">{{ PublicLanguage::text('رفتن به محتوا', 'Skip to content') }}</a>
@@ -30,17 +29,10 @@
       <img id="photo-clean" src="{{ asset('assets/homepage/hero-closed.webp') }}" alt="" hidden>
       <div class="hero-copy">
         <p class="eyebrow">{{ PublicLanguage::text('طراحی، ساخت و نصب سیستم‌های آلومینیومی', 'Aluminium systems, designed and installed') }}</p>
-        <h1 id="hero-title">{{ PublicLanguage::text('درب‌های آکاردئونی', 'Folding doors') }}<br><span>{{ PublicLanguage::text('برای بازشوهای عریض', 'for wide openings') }}</span></h1>
+        <h1 id="hero-title">{{ PublicLanguage::text('درب‌های آکاردئونی', 'Folding doors') }}<span class="hero-title__line">{{ PublicLanguage::text('برای بازشوهای عریض', 'for wide openings') }}</span></h1>
         <p class="hero-summary">{{ PublicLanguage::text('لنگه‌ها کنار هم جمع می‌شوند و دهانه را باز می‌گذارند. آلوین سیستم آکاردئونی را برای ابعاد پروژه‌ی شما طراحی، تولید و نصب می‌کند.', 'The glazed panels fold to the side and open up the full span. ALWIN designs, builds, and installs the system to fit your project.') }}</p>
-        <div class="hero-actions"><a class="button inverse" href="#systems">{{ PublicLanguage::text('مشاهده سیستم‌ها', 'Explore systems') }} <span aria-hidden="true">←</span></a><a class="play-link" href="#fold-demo" id="hero-show-fold"><span class="play-icon" aria-hidden="true"></span> {{ PublicLanguage::text('نحوه بازشدن', 'See it open') }}</a></div>
+        <div class="hero-actions"><a class="button inverse" href="#systems">{{ PublicLanguage::text('مشاهده سیستم‌ها', 'Explore systems') }} <span aria-hidden="true">←</span></a><a class="play-link" href="#fold-view" id="hero-show-fold"><span class="play-icon" aria-hidden="true"></span> {{ PublicLanguage::text('نحوه بازشدن', 'See it open') }}</a></div>
       </div>
-      <section class="photo-controls" id="fold-demo" aria-labelledby="photo-controls-title">
-        <div><h2 id="photo-controls-title">{{ PublicLanguage::text('درب آکاردئونی', 'Folding door') }}</h2><p id="fold-instruction">{{ PublicLanguage::text('برای باز کردن درب، اسکرول کنید', 'Scroll to open the door') }}</p></div>
-        <div class="photo-scrubber">
-          <input id="fold-position" type="range" min="0" max="100" value="0" aria-label="{{ PublicLanguage::text('میزان باز شدن درب', 'Door opening') }}" aria-valuetext="{{ PublicLanguage::text('بسته', 'Closed') }}" dir="{{ PublicLanguage::text('rtl', 'ltr') }}">
-          <button type="button" class="fold-toggle" id="fold-toggle">{{ PublicLanguage::text('باز کردن', 'Open') }}</button>
-        </div>
-      </section>
       <section class="hero-assistant" aria-labelledby="hero-assistant-title">
         <div class="hero-assistant-head">
           <span class="frame-avatar hero-avatar" aria-hidden="true">@include('pages.home-avatar')</span>
@@ -206,6 +198,6 @@
     <div class="dialog-actions"><button class="button primary" type="submit">{{ PublicLanguage::text('بازکردن برنامه ایمیل', 'Open email app') }} <span aria-hidden="true" class="diag-arrow"></span></button><a class="text-link" href="/products">{{ PublicLanguage::text('محاسبه‌گر سایت آلوین', 'ALWIN estimate calculator') }} <span aria-hidden="true" class="diag-arrow out"></span></a></div>
   </form>
 </dialog>
-<script src="{{ asset('assets/homepage/home.js') }}?v=2" defer></script>
+<script src="{{ asset('assets/homepage/home.js') }}?v=3" defer></script>
 </body>
 </html>

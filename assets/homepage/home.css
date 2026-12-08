@@ -594,12 +594,12 @@ button,.button,.play-link {border-radius:999px}
 .hero-main[data-motion-hero] {
   display:grid;
   grid-template-columns:minmax(0,1fr);
-  grid-template-areas:"photo" "controls" "copy" "assistant";
+  grid-template-areas:"photo" "copy" "assistant";
   gap:14px;
   width:min(100%, 1440px);
   min-height:0;
   margin-inline:auto;
-  padding:calc(var(--public-header-height) + 5px) max(14px, var(--public-header-edge)) 26px;
+  padding:calc(var(--public-header-height) + 2px) max(14px, var(--public-header-edge)) 26px;
   border:0;
   border-radius:0;
   box-shadow:none;
@@ -613,7 +613,7 @@ button,.button,.play-link {border-radius:999px}
   position:relative;
   inset:auto;
   z-index:0;
-  align-self:center;
+  align-self:start;
   width:100%;
   height:auto;
   aspect-ratio:3 / 2;
@@ -635,11 +635,18 @@ button,.button,.play-link {border-radius:999px}
 .hero-media[data-active] canvas {display:block}
 .hero-main[data-motion-hero] .hero-copy {
   grid-area:copy;
-  align-self:end;
+  align-self:start;
   width:100%;
   padding:4px 2px;
 }
 .hero-copy p {max-width:37ch}
+#hero-title .hero-title__line {
+  display:block;
+  margin-top:.16em;
+  font-size:clamp(1.25rem, 3.25vw, 2.8rem);
+  line-height:1.4;
+  white-space:nowrap;
+}
 .hero-main[data-motion-hero] .hero-assistant {
   grid-area:assistant;
   align-self:start;
@@ -649,27 +656,16 @@ button,.button,.play-link {border-radius:999px}
   padding:10px;
 }
 .hero .service-strip {width:min(1300px,calc(100% - 32px));margin:12px auto 0}
-.photo-controls {
- grid-area:controls;
- display:flex;align-items:center;justify-content:space-between;gap:9px;min-width:0;width:100%;
- padding:8px 10px;
- border:1px solid #c1e9f250;border-radius:14px;background:#193744;color:#eafaff;
-}
 @media (min-width: 800px) {
   .hero-main[data-motion-hero] {
     grid-template-columns:minmax(0,.8fr) minmax(0,1.45fr);
-    grid-template-areas:"copy photo" "assistant photo" ". controls";
-    grid-template-rows:minmax(0,1fr) auto auto;
-    align-items:center;
+    grid-template-areas:"copy photo" "assistant photo";
+    grid-template-rows:auto 1fr;
+    align-items:start;
     gap:14px clamp(24px, 4vw, 64px);
     padding-bottom:38px;
   }
 }
-.photo-controls h2 {font-size:.87rem;font-weight:840;line-height:1.55}
-.photo-controls p {font-size:.69rem;color:#c9e6ef;line-height:1.45}
-.photo-scrubber {display:flex;align-items:center;gap:7px;min-width:0;flex:0 1 54%}
-.photo-scrubber input {accent-color:#91d9f0;width:100%;min-width:22px;cursor:ew-resize;margin:0}
-.photo-scrubber .fold-toggle {min-height:34px;background:#457d9666;color:#e8f9ff;font-size:.73rem}
 .hero-media:not([data-active]) canvas {display:none}
 .assistant-launch {left:auto;right:max(15px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:0;min-height:84px;min-width:78px;padding:1px 7px 7px;background:#133e56ed;box-shadow:0 10px 28px #172b4552;border-radius:27px}
 .assistant-launch:hover,.assistant-launch[aria-expanded=true] {transform:translateY(-2px);background:#20526beb}
@@ -714,8 +710,6 @@ button,.button,.play-link {border-radius:999px}
 .tour-sound[aria-pressed=false] .sound-icon :is(b,em) {opacity:.25}
 .tour-sound[aria-pressed=false]::after {inset:50% auto auto 15%;width:70%;height:1.8px;transform:rotate(-43deg);background:#8c3d56}
 @media (max-width:660px) {
- .photo-controls h2 {font-size:.79rem}.photo-controls p {font-size:.68rem}
- .photo-scrubber .fold-toggle {min-height:36px;font-size:.72rem}
  .assistant-launch {right:10px;bottom:calc(var(--dock-edge) + 61px);min-height:65px;min-width:60px;padding:3px 4px 4px;border-radius:17px}
  .launch-avatar {width:53px;height:49px}.assistant-launch-label {font-size:.67rem}
  .tour-panel,.tour-panel[data-active-step],.assistant-panel {right:10px;bottom:calc(var(--dock-edge) + 129px)}
