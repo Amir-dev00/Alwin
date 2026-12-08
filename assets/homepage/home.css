@@ -50,9 +50,7 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
 h1{margin-top:20px;font-size:clamp(2.35rem,4.05vw,4.25rem);font-weight:900;line-height:1.44;letter-spacing:-.065em}
 h1 span{color:#9edbed}
 .hero-summary{max-width:36ch;margin-top:18px;color:#d4e2e7;font-size:clamp(.94rem,1.28vw,1.04rem);line-height:1.95}
-.hero-actions{display:flex;align-items:center;gap:19px;flex-wrap:wrap;margin-top:28px}
-.play-link{display:inline-flex;align-items:center;gap:8px;font-size:.87rem;font-weight:670;color:#f8fcfd}
-.play-link:hover{color:#a7e7fa}
+.hero-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:28px}
 .play-icon{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid currentColor;border-radius:50%}
 .play-icon::after{content:'';width:0;height:0;border-left:6px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;margin-left:2px}
 .hero-media{position:relative;min-width:0;min-height:0;background:#c1d0d0}
@@ -214,9 +212,31 @@ body {padding-bottom:calc(79px + env(safe-area-inset-bottom));background:#f8faf9
 .assistant-header :focus-visible,.assistant-launch:focus-visible {outline-color:#89d8ee;outline-offset:3px}
 .assistant-content {min-height:0;display:flex;flex-direction:column}
 .assistant-thread {min-height:72px;max-height:min(38vh,300px);overflow:auto;overscroll-behavior:contain;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:.86rem;line-height:1.9;scrollbar-width:thin}
-.message {max-width:91%;border-radius:11px;padding:8px 10px;overflow-wrap:anywhere;white-space:pre-line;flex:none}
-.assistant-reply {align-self:flex-start;border-end-start-radius:3px;background:#e8f1f2;color:#234553}
-.user-message {align-self:flex-end;border-end-end-radius:3px;background:#19485f;color:#f8fcff}
+.assistant-thread .message {
+  flex:none;
+  width:fit-content;
+  max-width:88%;
+  padding:8px 12px;
+  border:1px solid transparent;
+  border-radius:17px;
+  overflow-wrap:anywhere;
+  white-space:pre-line;
+}
+.assistant-thread .assistant-reply {
+  margin-right:auto;
+  border-color:#ccdee3;
+  border-bottom-left-radius:5px;
+  background:#eff5f6;
+  color:#234553;
+}
+.assistant-thread .user-message {
+  margin-left:auto;
+  border-color:#2b637b;
+  border-bottom-right-radius:5px;
+  background:#19485f;
+  color:#f8fcff;
+}
+.assistant-thread .message p {text-align:start}
 .message .message-action {display:block;width:max-content;max-width:100%;margin-top:6px;color:#124c66;text-decoration:underline;text-underline-offset:3px;font-size:.8rem;font-weight:720}
 .assistant-status {color:#4a6b79;font-size:.75rem;padding:0 12px 7px}
 .assistant-prompts {display:flex;flex-wrap:wrap;gap:5px;padding:0 11px 9px}
@@ -266,7 +286,7 @@ body {padding-bottom:calc(79px + env(safe-area-inset-bottom));background:#f8faf9
   --frame-focus:#62c0e0;
 }
 body {padding-bottom:calc(86px + env(safe-area-inset-bottom))}
-button,.button,.play-link {border-radius:999px}
+button,.button {border-radius:999px}
 .model-option {border-radius:19px}
 .button {padding-inline:19px}
 .hero {margin-top:17px}
@@ -288,9 +308,6 @@ button,.button,.play-link {border-radius:999px}
 .hero h1 span {color:#b4eaf8;font-size:.80em}
 .hero-summary {max-width:37ch;color:#f0f7fa;text-shadow:0 2px 6px #0e233a8a}
 .hero-actions {gap:11px}
-.hero-actions .play-link {padding:8px 11px;border:1px solid #d5f7ff6b;background:#122e4260;color:#f3fbff;min-height:43px}
-.hero-actions .play-link:hover {background:#21637c91}
-.hero-actions .play-icon {width:21px;height:21px}
 .hero-assistant {
   position:relative;z-index:1;grid-column:2;grid-row:1;align-self:end;justify-self:start;
   width:min(430px,calc(100% - 44px));margin:0 0 clamp(30px,7vh,81px) 25px;padding:12px;
@@ -374,7 +391,7 @@ button,.button,.play-link {border-radius:999px}
   .hero .eyebrow {color:#d5eff6;text-shadow:0 2px 9px #0b2539}
   .hero-summary {margin-top:10px;font-size:.86rem;line-height:1.75}
   .hero-actions {margin-top:13px;gap:5px 7px}
-  .hero-actions .button,.hero-actions .play-link {font-size:.78rem;min-height:39px;padding-inline:9px}
+  .hero-actions .button {font-size:.78rem;min-height:39px;padding-inline:9px}
   .hero-assistant {grid-column:1;grid-row:2;width:auto;margin:5px 9px 12px;padding:8px;justify-self:stretch;border-radius:16px}
   .hero-assistant-head {min-height:48px;gap:6px;margin-bottom:6px}
   .hero-avatar {width:43px;height:43px}
