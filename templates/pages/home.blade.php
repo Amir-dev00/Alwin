@@ -9,7 +9,7 @@
 <title>{{ PublicLanguage::english() ? 'ALWIN | Aluminium doors, windows, and façades' : ($page?->seo_title ?: 'آلوین | سیستم‌های آلومینیومی درب، پنجره و نما') }}</title>
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=15">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=16">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=1">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=3">
@@ -197,6 +197,6 @@
     <div class="dialog-actions"><button class="button primary" type="submit">{{ PublicLanguage::text('بازکردن برنامه ایمیل', 'Open email app') }} <span aria-hidden="true" class="diag-arrow"></span></button><a class="text-link" href="/products">{{ PublicLanguage::text('محاسبه‌گر سایت آلوین', 'ALWIN estimate calculator') }} <span aria-hidden="true" class="diag-arrow out"></span></a></div>
   </form>
 </dialog>
-<script src="{{ asset('assets/homepage/home.js') }}?v=5" defer></script>
+<script src="{{ asset('assets/homepage/home.js') }}?v=6" defer></script>
 </body>
 </html>
