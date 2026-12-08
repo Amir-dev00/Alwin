@@ -1,3 +1,4 @@
+@php use App\Support\PublicLanguage; @endphp
 <x-layouts.app :page="$page" cms-page="articles" body-class="body-wrapper body-digital-agency">
   <x-slot:styles>
     <link rel="stylesheet" href="{{ asset('assets/css/articles.css') }}?v=1.6">
@@ -6,14 +7,14 @@
   <section class="interior-hero interior-hero--journal" aria-labelledby="interior-title">
     <img class="interior-hero__image" src="{{ asset('assets/homepage/curtain-wall.webp') }}" alt="" width="1280" height="850" fetchpriority="high">
     <div class="interior-hero__body interior-hero__journal">
-      <nav class="articles-breadcrumb" aria-label="مسیر صفحه">
-        <a href="{{ route('home') }}">{{ $blocks['crumb_home'] ?? 'خانه' }}</a>
+      <nav class="articles-breadcrumb" aria-label="{{ PublicLanguage::text('مسیر صفحه', 'Breadcrumb') }}">
+        <a href="{{ route('home') }}">{{ PublicLanguage::english() ? 'Home' : ($blocks['crumb_home'] ?? 'خانه') }}</a>
         <span aria-hidden="true">/</span>
-        <span>{{ $blocks['crumb_current'] ?? 'مقالات' }}</span>
+        <span>{{ PublicLanguage::english() ? 'Articles' : ($blocks['crumb_current'] ?? 'مقالات') }}</span>
       </nav>
       <div class="page-title-wrapper">
-        <h1 id="interior-title" class="section-title" data-cms="hero_title">{{ $blocks['hero_title'] ?? 'مقالات آلوین' }}</h1>
-        <p class="articles-hero__lead" data-cms="hero_lead">{{ $blocks['hero_lead'] ?? 'راهنماها و نکات تخصصی درباره پنجره دوجداره UPVC' }}</p>
+        <h1 id="interior-title" class="section-title" data-cms="hero_title">{{ PublicLanguage::english() ? 'ALWIN articles' : ($blocks['hero_title'] ?? 'مقالات آلوین') }}</h1>
+        <p class="articles-hero__lead" data-cms="hero_lead">{{ PublicLanguage::english() ? 'Practical guides to double-glazed uPVC windows.' : ($blocks['hero_lead'] ?? 'راهنماها و نکات تخصصی درباره پنجره دوجداره UPVC') }}</p>
       </div>
     </div>
   </section>
@@ -30,7 +31,7 @@
                 </div>
               @endif
               <div class="article-card__body">
-                <span class="article-card__category">{{ $blocks['card_category'] ?? 'مقالات' }}</span>
+                <span class="article-card__category">{{ PublicLanguage::english() ? 'Articles' : ($blocks['card_category'] ?? 'مقالات') }}</span>
                 <h2 class="article-card__title">{{ $article->title }}</h2>
                 <p class="article-card__excerpt">{{ $article->excerpt }}</p>
                 @if($article->published_at)

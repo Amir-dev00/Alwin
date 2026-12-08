@@ -33,6 +33,7 @@
   }
 
   function toFaDigits(input) {
+    if (document.documentElement.lang === "en") return String(input);
     const fa = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
     return String(input).replace(/[0-9]/g, (d) => fa[d]);
   }
@@ -125,7 +126,7 @@
         <div class="product-card__body">
           <h3 class="product-card__title">${escapeHtml(item.title)}</h3>
           <div class="product-card__spacer" aria-hidden="true"></div>
-          <a href="contact.html" class="product-card__cta">
+          <a href="/contact" class="product-card__cta">
             <span>استعلام و ثبت سفارش</span>
             <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
           </a>
@@ -261,6 +262,9 @@
     captureEls();
 
     if (els.chips) els.chips.hidden = true;
+    if (els.search) {
+      state.q = els.search.value;
+    }
 
     if (!els.grid) return;
 

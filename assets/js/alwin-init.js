@@ -9,6 +9,8 @@
     el.removeAttribute("data-ease");
   });
 
+  if (document.currentScript?.hasAttribute("data-cms-managed")) return;
+
   var scripts = document.getElementsByTagName("script");
   var cmsSrc = "/assets/js/cms-client.js?v=1.0";
   for (var i = 0; i < scripts.length; i++) {

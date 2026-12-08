@@ -1,3 +1,4 @@
+@php use App\Support\PublicLanguage; @endphp
 @php
     use App\Support\Site;
     $officePhones = Site::lines($siteSettings['office_phones'] ?? null, "021-44245247\n021-44245429\n021-44252799");
@@ -28,35 +29,35 @@
   <section class="interior-hero interior-hero--about" aria-labelledby="interior-title">
     <img class="interior-hero__image" src="{{ asset('assets/homepage/folding.webp') }}" alt="" width="1280" height="850" fetchpriority="high">
     <div class="interior-hero__body about-hero__inner">
-      <p class="about-hero__legal" data-cms="legal_name">{{ $blocks['legal_name'] ?? 'شرکت بهینه گستر نمای آفتاب' }}</p>
-      <h1 id="interior-title" class="about-hero__title" data-cms="hero_title">{{ $blocks['hero_title'] ?? 'از ثبت ۱۳۹۲ تا تولید حرفه‌ای در و پنجره' }}</h1>
-      <p class="about-hero__lead" data-cms="hero_lead">{{ $blocks['hero_lead'] ?? 'آلوین با مدرن‌ترین ماشین‌آلات روز دنیا، تولید در و پنجره‌های UPVC، آلومینیوم و انواع توری را آغاز کرد — و مسیر کیفیت را با نمایندگی برندهای معتبر ادامه داد.' }}</p>
+      <p class="about-hero__legal" data-cms="legal_name">{{ PublicLanguage::english() ? 'Behineh Gostar Namaye Aftab' : ($blocks['legal_name'] ?? 'شرکت بهینه گستر نمای آفتاب') }}</p>
+      <h1 id="interior-title" class="about-hero__title" data-cms="hero_title">{{ PublicLanguage::english() ? 'Manufacturing doors and windows since 2013' : ($blocks['hero_title'] ?? 'از ثبت ۱۳۹۲ تا تولید حرفه‌ای در و پنجره') }}</h1>
+      <p class="about-hero__lead" data-cms="hero_lead">{{ PublicLanguage::english() ? 'ALWIN manufactures uPVC and aluminium doors, windows, and screens, and represents established profile brands.' : ($blocks['hero_lead'] ?? 'آلوین با مدرن‌ترین ماشین‌آلات روز دنیا، تولید در و پنجره‌های UPVC، آلومینیوم و انواع توری را آغاز کرد — و مسیر کیفیت را با نمایندگی برندهای معتبر ادامه داد.') }}</p>
       <div class="about-hero__actions">
         <a href="#calling-form" class="rr-btn hover-bg-theme">
           <span class="btn-wrap">
-            <span class="text-one" data-cms="cta_contact">{{ $blocks['cta_contact'] ?? 'تماس با ما' }}</span>
-            <span class="text-two" data-cms="cta_contact">{{ $blocks['cta_contact'] ?? 'تماس با ما' }}</span>
+            <span class="text-one" data-cms="cta_contact">{{ PublicLanguage::english() ? 'Contact us' : ($blocks['cta_contact'] ?? 'تماس با ما') }}</span>
+            <span class="text-two" data-cms="cta_contact">{{ PublicLanguage::english() ? 'Contact us' : ($blocks['cta_contact'] ?? 'تماس با ما') }}</span>
           </span>
         </a>
         <a href="#about-story" class="rr-btn rr-btn--ghost">
           <span class="btn-wrap">
-            <span class="text-one" data-cms="cta_story">{{ $blocks['cta_story'] ?? 'داستان ما' }}</span>
-            <span class="text-two" data-cms="cta_story">{{ $blocks['cta_story'] ?? 'داستان ما' }}</span>
+            <span class="text-one" data-cms="cta_story">{{ PublicLanguage::english() ? 'Our story' : ($blocks['cta_story'] ?? 'داستان ما') }}</span>
+            <span class="text-two" data-cms="cta_story">{{ PublicLanguage::english() ? 'Our story' : ($blocks['cta_story'] ?? 'داستان ما') }}</span>
           </span>
         </a>
       </div>
       <div class="about-hero__facts">
         <div class="about-hero__fact">
           <span class="about-hero__fact-value" data-cms="fact_1_value">{{ $blocks['fact_1_value'] ?? '۱۳۹۲' }}</span>
-          <span class="about-hero__fact-label" data-cms="fact_1_label">{{ $blocks['fact_1_label'] ?? 'سال تأسیس' }}</span>
+          <span class="about-hero__fact-label" data-cms="fact_1_label">{{ PublicLanguage::english() ? 'Founded' : ($blocks['fact_1_label'] ?? 'سال تأسیس') }}</span>
         </div>
         <div class="about-hero__fact">
           <span class="about-hero__fact-value" data-cms="fact_2_value">{{ $blocks['fact_2_value'] ?? '۴۴۶۴۱۹' }}</span>
-          <span class="about-hero__fact-label" data-cms="fact_2_label">{{ $blocks['fact_2_label'] ?? 'شماره ثبت' }}</span>
+          <span class="about-hero__fact-label" data-cms="fact_2_label">{{ PublicLanguage::english() ? 'Registration number' : ($blocks['fact_2_label'] ?? 'شماره ثبت') }}</span>
         </div>
         <div class="about-hero__fact">
           <span class="about-hero__fact-value" data-cms="fact_3_value">{{ $blocks['fact_3_value'] ?? '۱۰ سال' }}</span>
-          <span class="about-hero__fact-label" data-cms="fact_3_label">{{ $blocks['fact_3_label'] ?? 'گارانتی پروفیل' }}</span>
+          <span class="about-hero__fact-label" data-cms="fact_3_label">{{ PublicLanguage::english() ? 'Profile warranty' : ($blocks['fact_3_label'] ?? 'گارانتی پروفیل') }}</span>
         </div>
       </div>
     </div>
@@ -110,7 +111,7 @@
     <div class="container large">
       <div class="about-path__head about-reveal">
         <span class="about-eyebrow" data-cms="path_eyebrow">{{ $blocks['path_eyebrow'] ?? 'مسیر رشد' }}</span>
-        <h2 class="about-section-title" id="path-title" data-cms="path_title">{{ $blocks['path_title'] ?? 'از تأسیس تا نمایندگی‌های رسمی' }}</h2>
+        <h2 class="about-section-title" id="path-title" data-cms="path_title">{{ PublicLanguage::english() ? 'From our founding to official dealerships' : ($blocks['path_title'] ?? 'از تأسیس تا نمایندگی‌های رسمی') }}</h2>
         <p class="about-section-lead" data-cms="path_lead">{{ $blocks['path_lead'] ?? 'نقاط کلیدی در شکل‌گیری هویت صنعتی آلوین، بر اساس مسیر واقعی شرکت.' }}</p>
       </div>
       <ol class="about-path__list">
@@ -137,7 +138,7 @@
     <div class="container large">
       <div class="about-reveal">
         <span class="about-eyebrow" data-cms="dealers_eyebrow">{{ $blocks['dealers_eyebrow'] ?? 'شراکت‌های رسمی' }}</span>
-        <h2 class="about-section-title" id="dealers-title" data-cms="dealers_title">{{ $blocks['dealers_title'] ?? 'نمایندگی برندهای معتبر پروفیل' }}</h2>
+        <h2 class="about-section-title" id="dealers-title" data-cms="dealers_title">{{ PublicLanguage::english() ? 'Profile brands we represent' : ($blocks['dealers_title'] ?? 'نمایندگی برندهای معتبر پروفیل') }}</h2>
         <p class="about-section-lead" data-cms="dealers_lead">{{ $blocks['dealers_lead'] ?? 'آلوین مسیر کیفیت را با نمایندگی برندهایی طی کرده که استاندارد ساخت و نصب را جدی می‌گیرند.' }}</p>
       </div>
       <div class="about-dealers__grid">
@@ -177,11 +178,11 @@
     <div class="container large">
       <div class="about-warranty__head about-reveal">
         <span class="about-eyebrow" data-cms="warranty_eyebrow">{{ $blocks['warranty_eyebrow'] ?? 'تعهد پس از فروش' }}</span>
-        <h2 class="about-section-title" id="warranty-title" data-cms="warranty_title">{{ $blocks['warranty_title'] ?? 'گارانتی و خدمات پس از فروش' }}</h2>
+        <h2 class="about-section-title" id="warranty-title" data-cms="warranty_title">{{ PublicLanguage::english() ? 'Warranty and after-sales support' : ($blocks['warranty_title'] ?? 'گارانتی و خدمات پس از فروش') }}</h2>
         <p class="about-section-lead" data-cms="warranty_lead">{{ $blocks['warranty_lead'] ?? 'پوشش گارانتی آلوین بر اساس تعهدات اعلام‌شده برای پروفیل، یراق، شیشه و رگلاژ.' }}</p>
       </div>
       <div class="about-warranty__grid">
-        <div class="about-warranty__item about-reveal"><span class="about-warranty__years">{{ $blocks['warranty_1_years'] ?? '۱۰' }}<span class="about-warranty__unit">{{ $blocks['warranty_unit'] ?? 'سال' }}</span></span><span class="about-warranty__label" data-cms="warranty_1_label">{{ $blocks['warranty_1_label'] ?? 'گارانتی پروفیل' }}</span></div>
+        <div class="about-warranty__item about-reveal"><span class="about-warranty__years">{{ $blocks['warranty_1_years'] ?? '۱۰' }}<span class="about-warranty__unit">{{ $blocks['warranty_unit'] ?? 'سال' }}</span></span><span class="about-warranty__label" data-cms="warranty_1_label">{{ PublicLanguage::english() ? 'Profile warranty' : ($blocks['warranty_1_label'] ?? 'گارانتی پروفیل') }}</span></div>
         <div class="about-warranty__item about-reveal"><span class="about-warranty__years">{{ $blocks['warranty_2_years'] ?? '۵' }}<span class="about-warranty__unit">{{ $blocks['warranty_unit'] ?? 'سال' }}</span></span><span class="about-warranty__label" data-cms="warranty_2_label">{{ $blocks['warranty_2_label'] ?? 'یراق‌آلات' }}</span></div>
         <div class="about-warranty__item about-reveal"><span class="about-warranty__years">{{ $blocks['warranty_3_years'] ?? '۵' }}<span class="about-warranty__unit">{{ $blocks['warranty_unit'] ?? 'سال' }}</span></span><span class="about-warranty__label" data-cms="warranty_3_label">{{ $blocks['warranty_3_label'] ?? 'شیشه' }}</span></div>
         <div class="about-warranty__item about-reveal"><span class="about-warranty__years">{{ $blocks['warranty_4_years'] ?? '۱' }}<span class="about-warranty__unit">{{ $blocks['warranty_unit'] ?? 'سال' }}</span></span><span class="about-warranty__label" data-cms="warranty_4_label">{{ $blocks['warranty_4_label'] ?? 'رگلاژ و آب‌بندی مجدد' }}</span></div>
@@ -193,7 +194,7 @@
     <div class="container large">
       <div class="about-reveal" style="margin-bottom: 1.5rem;">
         <span class="about-eyebrow" data-cms="locations_eyebrow">{{ $blocks['locations_eyebrow'] ?? 'حضور ما' }}</span>
-        <h2 class="about-section-title" id="locations-title" data-cms="locations_title">{{ $blocks['locations_title'] ?? 'دفتر مرکزی و کارخانه' }}</h2>
+        <h2 class="about-section-title" id="locations-title" data-cms="locations_title">{{ PublicLanguage::english() ? 'Head office and factory' : ($blocks['locations_title'] ?? 'دفتر مرکزی و کارخانه') }}</h2>
       </div>
       <div class="about-locations__grid">
         <article class="about-place about-reveal">

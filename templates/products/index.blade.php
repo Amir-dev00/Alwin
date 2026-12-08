@@ -1,11 +1,12 @@
+@php use App\Support\PublicLanguage; @endphp
 @php
     use App\Support\Site;
     $pageCopy = [
-        'tab_all' => $blocks['tab_all'] ?? 'همه محصولات',
-        'load_more' => $blocks['load_more'] ?? 'نمایش محصولات بیشتر',
-        'load_less' => $blocks['load_less'] ?? 'نمایش محصولات کمتر',
-        'count_template' => $blocks['count_template'] ?? 'نمایش {shown} از {total} محصول',
-        'load_error' => $blocks['load_error'] ?? 'بارگذاری محصولات با خطا مواجه شد.',
+        'tab_all' => PublicLanguage::english() ? 'All products' : ($blocks['tab_all'] ?? 'همه محصولات'),
+        'load_more' => PublicLanguage::english() ? 'Show more products' : ($blocks['load_more'] ?? 'نمایش محصولات بیشتر'),
+        'load_less' => PublicLanguage::english() ? 'Show fewer products' : ($blocks['load_less'] ?? 'نمایش محصولات کمتر'),
+        'count_template' => PublicLanguage::english() ? 'Showing {shown} of {total} products' : ($blocks['count_template'] ?? 'نمایش {shown} از {total} محصول'),
+        'load_error' => PublicLanguage::english() ? 'Products could not be loaded.' : ($blocks['load_error'] ?? 'بارگذاری محصولات با خطا مواجه شد.'),
     ];
 @endphp
 <x-layouts.app :page="$page" cms-page="services" body-class="body-wrapper body-digital-agency body-products">
@@ -13,7 +14,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/products.css') }}?v=1.3">
   </x-slot:styles>
   <x-slot:scripts>
-    <script src="{{ asset('assets/js/products.js') }}?v=2.4"></script>
+    <script src="{{ asset('assets/js/products.js') }}?v=2.5"></script>
   </x-slot:scripts>
   <script type="application/json" id="alwin-page-copy">{!! json_encode($pageCopy, JSON_UNESCAPED_UNICODE) !!}</script>
 
@@ -23,18 +24,18 @@
       <div class="section-header">
         <div class="section-title-wrapper">
           <div class="title-wrapper">
-            <h1 id="interior-title" class="section-title" data-cms="hero_title">{{ $blocks['hero_title'] ?? 'محصولات آلوین' }}</h1>
+            <h1 id="interior-title" class="section-title" data-cms="hero_title">{{ PublicLanguage::english() ? 'ALWIN products' : ($blocks['hero_title'] ?? 'محصولات آلوین') }}</h1>
           </div>
         </div>
         <div class="text-wrapper">
-          <p class="text" data-cms="hero_lead">{{ $blocks['hero_lead'] ?? 'تمام مدل‌های پنجره و درب دوجداره UPVC و توری‌های پنجره را در یک‌جا ببینید.' }}</p>
+          <p class="text" data-cms="hero_lead">{{ PublicLanguage::english() ? 'Browse double-glazed uPVC doors, windows, and screens.' : ($blocks['hero_lead'] ?? 'تمام مدل‌های پنجره و درب دوجداره UPVC و توری‌های پنجره را در یک‌جا ببینید.') }}</p>
         </div>
       </div>
-      <a class="interior-action" href="#product-catalog">مشاهدهٔ کاتالوگ <span aria-hidden="true">↓</span></a>
+      <a class="interior-action" href="#product-catalog">{{ PublicLanguage::text('مشاهدهٔ کاتالوگ', 'View catalogue') }} <span aria-hidden="true">↓</span></a>
       <div class="products-hero-meta">
         <div class="products-hero-stat">
           <span class="num">{{ Site::fa($productCount) }}</span>
-          <span class="lbl" data-cms="stat_products_label">{{ $blocks['stat_products_label'] ?? 'محصول' }}</span>
+          <span class="lbl" data-cms="stat_products_label">{{ PublicLanguage::english() ? 'Products' : ($blocks['stat_products_label'] ?? 'محصول') }}</span>
         </div>
         <div class="products-hero-stat">
           <span class="num" data-cms="stat_1_number">{{ $blocks['stat_1_number'] ?? '۱۵+' }}</span>
@@ -54,7 +55,7 @@
         <div class="products-tabs" id="productsTabs" role="tablist" aria-label="نوع محصول"></div>
         <div class="products-search">
           <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <input type="search" id="productsSearch" placeholder="{{ $blocks['search_placeholder'] ?? 'جستجو در مدل‌ها، مثلاً «کشویی» و ...' }}" autocomplete="off">
+          <input type="search" id="productsSearch" value="{{ is_string(request()->query('q')) ? \Illuminate\Support\Str::limit(request()->query('q'), 80, '') : '' }}" placeholder="{{ PublicLanguage::english() ? 'Search the catalogue…' : ($blocks['search_placeholder'] ?? 'جستجو در مدل‌ها، مثلاً «کشویی» و ...') }}" autocomplete="off">
         </div>
       </div>
       <div class="products-chips" id="productsChips" role="tablist" aria-label="دسته محصول"></div>
@@ -72,8 +73,8 @@
         <div class="products-loadmore-wrap" id="productsLoadMoreWrap" hidden>
           <button type="button" class="rr-btn btn-border hover-bg-theme" id="productsLoadMore">
             <span class="btn-wrap">
-              <span class="text-one">{{ $blocks['load_more'] ?? 'نمایش محصولات بیشتر' }}</span>
-              <span class="text-two">{{ $blocks['load_more'] ?? 'نمایش محصولات بیشتر' }}</span>
+              <span class="text-one">{{ PublicLanguage::english() ? 'Show more products' : ($blocks['load_more'] ?? 'نمایش محصولات بیشتر') }}</span>
+              <span class="text-two">{{ PublicLanguage::english() ? 'Show more products' : ($blocks['load_more'] ?? 'نمایش محصولات بیشتر') }}</span>
             </span>
           </button>
         </div>
@@ -87,7 +88,7 @@
         <div class="section-header fade-anim">
           <div class="section-title-wrapper">
             <div class="title-wrapper">
-              <h2 class="section-title" data-cms="trust_title">{{ $blocks['trust_title'] ?? 'چرا آلوین؟' }}</h2>
+              <h2 class="section-title" data-cms="trust_title">{{ PublicLanguage::english() ? 'Why ALWIN?' : ($blocks['trust_title'] ?? 'چرا آلوین؟') }}</h2>
             </div>
           </div>
         </div>
@@ -104,7 +105,7 @@
           </div>
           <div class="trust-badge">
             <span class="icon"><i class="fa-solid fa-shield-halved"></i></span>
-            <h3 data-cms="trust_3_title">{{ $blocks['trust_3_title'] ?? 'گارانتی و خدمات پس از فروش' }}</h3>
+            <h3 data-cms="trust_3_title">{{ PublicLanguage::english() ? 'Warranty and after-sales support' : ($blocks['trust_3_title'] ?? 'گارانتی و خدمات پس از فروش') }}</h3>
             <p data-cms="trust_3_text">{{ $blocks['trust_3_text'] ?? 'پشتیبانی، گارانتی معتبر محصول و خدمات تعمیر و نگهداری در سراسر کشور.' }}</p>
           </div>
           <div class="trust-badge">

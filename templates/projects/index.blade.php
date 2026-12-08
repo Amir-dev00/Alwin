@@ -1,3 +1,4 @@
+@php use App\Support\PublicLanguage; @endphp
 @php
     use App\Support\Site;
     $pageCopy = [
@@ -27,11 +28,11 @@
       <div class="section-header">
         <div class="section-title-wrapper">
           <div class="title-wrapper">
-            <h1 id="interior-title" class="section-title portfolio-hero-title" data-cms="hero_title">{{ $blocks['hero_title'] ?? 'پروژه‌های اجرایی آلوین' }}</h1>
+            <h1 id="interior-title" class="section-title portfolio-hero-title" data-cms="hero_title">{{ PublicLanguage::english() ? 'ALWIN installations' : ($blocks['hero_title'] ?? 'پروژه‌های اجرایی آلوین') }}</h1>
           </div>
         </div>
         <div class="text-wrapper">
-          <p class="text" data-cms="hero_lead">{{ $blocks['hero_lead'] ?? 'نمونه‌ای از پروژه‌های نصب پنجره و درب UPVC، نمای کرتین وال، جام بالکن و شیشه دوجداره.' }}</p>
+          <p class="text" data-cms="hero_lead">{{ PublicLanguage::english() ? 'Explore our uPVC doors and windows, curtain walls, balcony glazing, and double-glazing installations.' : ($blocks['hero_lead'] ?? 'نمونه‌ای از پروژه‌های نصب پنجره و درب UPVC، نمای کرتین وال، جام بالکن و شیشه دوجداره.') }}</p>
         </div>
       </div>
       <a class="interior-action" href="#project-collection">مشاهدهٔ پروژه‌ها <span aria-hidden="true">↓</span></a>

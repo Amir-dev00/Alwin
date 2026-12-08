@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       navigation_only:
-        description: Deploy the public page templates and styles only
+        description: Deploy the public pages, navigation, and search
         type: boolean
         default: false
   push:
@@ -74,11 +74,16 @@ jobs:
               templates/partials/navigation-speculation.blade.php templates/partials/scripts.blade.php \
               templates/partials/footer.blade.php templates/partials/public-dock.blade.php \
               templates/products/index.blade.php templates/projects/{index,show}.blade.php \
-              templates/articles/{index,show}.blade.php templates/pages/{about,contact}.blade.php \
-              assets/homepage/home.css assets/css/public-header.css assets/css/alwin.css assets/css/public-dock.css assets/css/interiors.css |
+              templates/articles/{index,show}.blade.php templates/pages/{about,contact,search}.blade.php \
+              src/Support/PublicLanguage.php src/Middleware/SetPublicLanguage.php src/Controllers/Web/SearchController.php includes/web.php \
+              assets/homepage/{home.css,home.js} assets/js/{alwin-init,cms-client,products}.js \
+              assets/css/public-header.css assets/css/alwin.css assets/css/public-dock.css assets/css/interiors.css |
               tar -x -C "$RUNNER_TEMP/alwin-deploy"
             # Publish shared assets and Blade includes before the pages that use them.
             mkdir -p "$RUNNER_TEMP/public-navigation"
+            mv "$RUNNER_TEMP/alwin-deploy/includes/web.php" "$RUNNER_TEMP/alwin-deploy/templates/pages/search.blade.php" \
+              "$RUNNER_TEMP/alwin-deploy/src/Support/PublicLanguage.php" "$RUNNER_TEMP/alwin-deploy/src/Middleware/SetPublicLanguage.php" \
+              "$RUNNER_TEMP/alwin-deploy/src/Controllers/Web/SearchController.php" "$RUNNER_TEMP/public-navigation/"
             mv "$RUNNER_TEMP/alwin-deploy/templates/partials/"{navigation-speculation,public-dock,public-header}.blade.php \
               "$RUNNER_TEMP/alwin-deploy/assets/css/"{public-dock,interiors,public-header}.css "$RUNNER_TEMP/public-navigation/"
             exit 0
@@ -86,7 +91,8 @@ jobs:
           if [[ "$HOMEPAGE_ONLY" == true ]]; then
             git archive HEAD api/routes.php assets/homepage config/alvino.php data/alwin-knowledge.json \
               src/Controllers/Api/AlvinoController.php src/Controllers/Web/HomeController.php \
-              templates/pages/home-avatar.blade.php templates/pages/home.blade.php \
+              src/Support/PublicLanguage.php src/Middleware/SetPublicLanguage.php src/Controllers/Web/SearchController.php includes/web.php \
+              templates/pages/search.blade.php templates/pages/home-avatar.blade.php templates/pages/home.blade.php \
               templates/partials/{public-dock,public-header}.blade.php assets/css/{public-dock,public-header}.css |
               tar -x -C "$RUNNER_TEMP/alwin-deploy"
             mv "$RUNNER_TEMP/alwin-deploy/templates/pages/home.blade.php" "$RUNNER_TEMP/alwin-home.blade.php"
@@ -141,6 +147,11 @@ jobs:
             echo "FTPS login and protected directory listing succeeded. Found index.php in the FTP account root. No files uploaded."
           elif [[ "$NAVIGATION_ONLY" == true ]]; then
             lftp --norc -c "$ftp_session
+              put $RUNNER_TEMP/public-navigation/PublicLanguage.php -o src/Support/PublicLanguage.php
+              put $RUNNER_TEMP/public-navigation/SetPublicLanguage.php -o src/Middleware/SetPublicLanguage.php
+              put $RUNNER_TEMP/public-navigation/SearchController.php -o src/Controllers/Web/SearchController.php
+              put $RUNNER_TEMP/public-navigation/search.blade.php -o templates/pages/search.blade.php
+              put $RUNNER_TEMP/public-navigation/web.php -o includes/web.php
               put $RUNNER_TEMP/public-navigation/navigation-speculation.blade.php -o templates/partials/navigation-speculation.blade.php
               put $RUNNER_TEMP/public-navigation/public-dock.blade.php -o templates/partials/public-dock.blade.php
               put $RUNNER_TEMP/public-navigation/public-header.blade.php -o templates/partials/public-header.blade.php
@@ -154,6 +165,14 @@ jobs:
             publish_template=
             if [[ "$HOMEPAGE_ONLY" == true ]]; then
               publish_template="put $RUNNER_TEMP/alwin-home.blade.php -o templates/pages/home.blade.php;"
+              lftp --norc -c "$ftp_session
+                put $RUNNER_TEMP/alwin-deploy/src/Support/PublicLanguage.php -o src/Support/PublicLanguage.php
+                put $RUNNER_TEMP/alwin-deploy/src/Middleware/SetPublicLanguage.php -o src/Middleware/SetPublicLanguage.php
+                put $RUNNER_TEMP/alwin-deploy/src/Controllers/Web/SearchController.php -o src/Controllers/Web/SearchController.php
+                put $RUNNER_TEMP/alwin-deploy/templates/pages/search.blade.php -o templates/pages/search.blade.php
+                put $RUNNER_TEMP/alwin-deploy/includes/web.php -o includes/web.php
+                bye
+              "
             fi
             lftp --norc -c "$ftp_session; mirror --reverse --parallel=3 --no-perms --upload-older $RUNNER_TEMP/alwin-deploy/ ./; $publish_template bye"
           fi

@@ -89,10 +89,12 @@
     });
   }
 
+  const english = document.documentElement.lang === "en";
+
   function applySettings(settings) {
     if (!settings) return;
     document.querySelectorAll(".alwin-footer__tagline").forEach(function (el) {
-      if (settings.tagline) el.textContent = settings.tagline;
+      if (!english && settings.tagline) el.textContent = settings.tagline;
     });
     document.querySelectorAll('.alwin-footer__contact a[href^="mailto:"]').forEach(function (el) {
       if (!settings.email) return;
@@ -113,7 +115,7 @@
       if (settings.cta_label) el.textContent = settings.cta_label;
     });
     document.querySelectorAll(".alwin-footer__copy").forEach(function (el) {
-      if (settings.copyright) el.textContent = settings.copyright;
+      if (!english && settings.copyright) el.textContent = settings.copyright;
     });
     document.querySelectorAll(".alwin-footer__credit").forEach(function (el) {
       if (settings.credit) el.textContent = settings.credit;
@@ -136,7 +138,7 @@
 
   function applyBlocks(pageKey, pages) {
     var page = pages && pages[pageKey];
-    if (!page) return;
+    if (!page || english) return;
     applySeo(page);
     var blocks = page.blocks || {};
     document.querySelectorAll("[data-cms]").forEach(function (el) {
@@ -158,7 +160,7 @@
       var site = await siteRes.json();
       applySettings(site.settings);
       applyNav(document.querySelector(".main-menu ul"), site.navigation && site.navigation.header);
-      applyNav(document.querySelector(".alwin-footer__links"), site.navigation && site.navigation.footer);
+      if (!english) applyNav(document.querySelector(".alwin-footer__links"), site.navigation && site.navigation.footer);
       applyPartners(site.partners);
       applyBlocks(pageKey(), site.pages);
       window.ALWIN_CMS = site;

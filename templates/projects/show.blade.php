@@ -1,3 +1,4 @@
+@php use App\Support\PublicLanguage; @endphp
 <x-layouts.app
   :title="$project->seo_title ?: ($project->title.' | ALWIN')"
   :description="$project->seo_description ?: strip_tags((string) $project->summary)"
@@ -12,17 +13,17 @@
   <section class="project-details-area">
     <div class="project-details-area-inner">
       <div class="container large project-feature">
-        <nav class="articles-breadcrumb" aria-label="{{ $blocks['crumb_aria'] ?? 'مسیر صفحه' }}">
-          <a href="{{ route('home') }}">{{ $blocks['crumb_home'] ?? 'خانه' }}</a>
+        <nav class="articles-breadcrumb" aria-label="{{ PublicLanguage::english() ? 'Breadcrumb' : ($blocks['crumb_aria'] ?? 'مسیر صفحه') }}">
+          <a href="{{ route('home') }}">{{ PublicLanguage::english() ? 'Home' : ($blocks['crumb_home'] ?? 'خانه') }}</a>
           <span aria-hidden="true">/</span>
-          <a href="{{ route('projects.index') }}">{{ $blocks['crumb_projects'] ?? 'پروژه‌ها' }}</a>
+          <a href="{{ route('projects.index') }}">{{ PublicLanguage::english() ? 'Projects' : ($blocks['crumb_projects'] ?? 'پروژه‌ها') }}</a>
           <span aria-hidden="true">/</span>
           <span>{{ $project->title }}</span>
         </nav>
         <div class="section-header">
           <div class="section-title-wrapper">
             <div class="title-wrapper">
-              <h1 class="section-title">{{ $project->title }}</h1>
+              <h1 class="section-title" lang="fa" dir="rtl">{{ $project->title }}</h1>
               @if($project->type_label)
                 <span class="project-type-tag">{{ $project->type_label }}</span>
               @endif
@@ -70,7 +71,7 @@
           @else
             <span></span>
           @endif
-          <a href="{{ route('projects.index') }}">{{ $blocks['nav_all'] ?? 'همه پروژه‌ها' }}</a>
+          <a href="{{ route('projects.index') }}">{{ PublicLanguage::english() ? 'All projects' : ($blocks['nav_all'] ?? 'همه پروژه‌ها') }}</a>
           @if($next)
             <a href="{{ route('projects.show', $next) }}" class="project-nav-next">
               <span>{{ $blocks['nav_next'] ?? 'پروژه بعدی' }}<br><small class="label">{{ $next->title }}</small></span>

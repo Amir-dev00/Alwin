@@ -27,7 +27,7 @@
   })();
 </script>
 <script src="{{ asset('assets/vendor/throwable.js') }}"></script>
-<script src="{{ asset('assets/js/alwin-init.js') }}?v={{ $v }}"></script>
+<script src="{{ asset('assets/js/alwin-init.js') }}?v=4.9" data-cms-managed></script>
 <script src="{{ asset('assets/js/main.js') }}?v={{ $v }}"></script>
 <script>
 window.ALWIN_CONFIG = {
@@ -40,5 +40,5 @@ window.ALWIN_CONFIG = {
 <script src="{{ asset('assets/js/pricing-data.js') }}?v=2.1"></script>
 <script src="{{ asset('assets/js/pricing-engine.js') }}?v=1.0"></script>
 <script src="{{ asset('assets/js/calculator.js') }}?v=2.2"></script>
-<script src="{{ asset('assets/js/cms-client.js') }}?v={{ $v }}"></script>
+<script src="{{ asset('assets/js/cms-client.js') }}?v=4.9"></script>
 {{ $extraScripts ?? $slot ?? '' }}

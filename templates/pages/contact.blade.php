@@ -1,3 +1,4 @@
+@php use App\Support\PublicLanguage; @endphp
 @php
     use App\Support\Site;
     $phone = $siteSettings['phone'] ?? '09909777090';
@@ -33,19 +34,19 @@
   <section class="interior-hero interior-hero--contact" aria-labelledby="interior-title">
     <img class="interior-hero__image" src="{{ asset('assets/homepage/hero-open.webp') }}" alt="" width="1280" height="850" fetchpriority="high">
     <div class="interior-hero__body contact-hero__inner">
-      <h1 id="interior-title" class="contact-hero__title" data-cms="hero_title">{{ $blocks['hero_title'] ?? 'مشاوره مستقیم با تیم تولید و نصب' }}</h1>
-      <p class="contact-hero__lead" data-cms="hero_lead">{{ $blocks['hero_lead'] ?? 'برای سفارش، بازدید فنی یا دریافت قیمت شفاف، از خط ویژه یا فرم زیر با آلوین در ارتباط باشید.' }}</p>
+      <h1 id="interior-title" class="contact-hero__title" data-cms="hero_title">{{ PublicLanguage::english() ? 'Talk to our manufacturing and installation team' : ($blocks['hero_title'] ?? 'مشاوره مستقیم با تیم تولید و نصب') }}</h1>
+      <p class="contact-hero__lead" data-cms="hero_lead">{{ PublicLanguage::english() ? 'Call us or use the form below to order, request a site visit, or get a quote.' : ($blocks['hero_lead'] ?? 'برای سفارش، بازدید فنی یا دریافت قیمت شفاف، از خط ویژه یا فرم زیر با آلوین در ارتباط باشید.') }}</p>
       <div class="contact-hero__actions">
         <a href="{{ Site::phoneHref($phone) }}" class="rr-btn hover-bg-theme">
           <span class="btn-wrap">
-            <span class="text-one" data-cms="cta_call">{{ $blocks['cta_call'] ?? 'تماس با خط ویژه' }}</span>
-            <span class="text-two" data-cms="cta_call">{{ $blocks['cta_call'] ?? 'تماس با خط ویژه' }}</span>
+            <span class="text-one" data-cms="cta_call">{{ PublicLanguage::english() ? 'Call ALWIN' : ($blocks['cta_call'] ?? 'تماس با خط ویژه') }}</span>
+            <span class="text-two" data-cms="cta_call">{{ PublicLanguage::english() ? 'Call ALWIN' : ($blocks['cta_call'] ?? 'تماس با خط ویژه') }}</span>
           </span>
         </a>
         <a href="#contact-form" class="rr-btn rr-btn--ghost">
           <span class="btn-wrap">
-            <span class="text-one" data-cms="cta_form">{{ $blocks['cta_form'] ?? 'ارسال پیام' }}</span>
-            <span class="text-two" data-cms="cta_form">{{ $blocks['cta_form'] ?? 'ارسال پیام' }}</span>
+            <span class="text-one" data-cms="cta_form">{{ PublicLanguage::english() ? 'Send a message' : ($blocks['cta_form'] ?? 'ارسال پیام') }}</span>
+            <span class="text-two" data-cms="cta_form">{{ PublicLanguage::english() ? 'Send a message' : ($blocks['cta_form'] ?? 'ارسال پیام') }}</span>
           </span>
         </a>
       </div>
@@ -100,7 +101,7 @@
             <a class="contact-channel" href="mailto:{{ $email }}">
               <span class="contact-channel__icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
               <span>
-                <span class="contact-channel__label" data-cms="channel_email">{{ $blocks['channel_email'] ?? 'ایمیل' }}</span>
+                <span class="contact-channel__label" data-cms="channel_email">{{ PublicLanguage::english() ? 'Email' : ($blocks['channel_email'] ?? 'ایمیل') }}</span>
                 <span class="contact-channel__value">{{ $email }}</span>
               </span>
             </a>
@@ -114,7 +115,7 @@
             <div class="contact-channel">
               <span class="contact-channel__icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
               <span>
-                <span class="contact-channel__label" data-cms="channel_address">{{ $blocks['channel_address'] ?? 'آدرس دفتر مرکزی' }}</span>
+                <span class="contact-channel__label" data-cms="channel_address">{{ PublicLanguage::english() ? 'Head office address' : ($blocks['channel_address'] ?? 'آدرس دفتر مرکزی') }}</span>
                 <span class="contact-channel__value">{{ $address }}</span>
               </span>
             </div>
@@ -122,52 +123,52 @@
         </aside>
 
         <div class="contact-form-panel contact-reveal">
-          <h2 class="contact-form-panel__title" data-cms="form_title">{{ $blocks['form_title'] ?? 'فرم تماس' }}</h2>
-          <p class="contact-form-panel__lead" data-cms="form_lead">{{ $blocks['form_lead'] ?? 'پیام خود را بنویسید؛ کارشناسان آلوین در کوتاه‌ترین زمان پاسخ می‌دهند.' }}</p>
+          <h2 class="contact-form-panel__title" data-cms="form_title">{{ PublicLanguage::english() ? 'Contact form' : ($blocks['form_title'] ?? 'فرم تماس') }}</h2>
+          <p class="contact-form-panel__lead" data-cms="form_lead">{{ PublicLanguage::english() ? 'Send a message and the ALWIN team will get back to you.' : ($blocks['form_lead'] ?? 'پیام خود را بنویسید؛ کارشناسان آلوین در کوتاه‌ترین زمان پاسخ می‌دهند.') }}</p>
           <form class="contact-form" id="contactForm" novalidate>
             <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="contact-form__hp">
             <input type="hidden" name="source" value="contact">
             <div class="contact-form__row">
               <div class="contact-field">
-                <label for="contact-name">{{ $blocks['form_name_label'] ?? 'نام و نام خانوادگی' }} <span class="req" aria-hidden="true">*</span></label>
-                <input id="contact-name" name="name" type="text" autocomplete="name" required placeholder="{{ $blocks['form_name_label'] ?? 'نام شما' }}">
+                <label for="contact-name">{{ PublicLanguage::english() ? 'Full name' : ($blocks['form_name_label'] ?? 'نام و نام خانوادگی') }} <span class="req" aria-hidden="true">*</span></label>
+                <input id="contact-name" name="name" type="text" autocomplete="name" required placeholder="{{ PublicLanguage::english() ? 'Your name' : ($blocks['form_name_label'] ?? 'نام شما') }}">
                 <span class="contact-field__hint" id="hint-name" role="alert"></span>
               </div>
               <div class="contact-field">
-                <label for="contact-phone">{{ $blocks['form_phone_label'] ?? 'شماره تماس' }} <span class="req" aria-hidden="true">*</span></label>
+                <label for="contact-phone">{{ PublicLanguage::english() ? 'Phone number' : ($blocks['form_phone_label'] ?? 'شماره تماس') }} <span class="req" aria-hidden="true">*</span></label>
                 <input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="{{ $blocks['form_phone_placeholder'] ?? '09xxxxxxxxx' }}" dir="ltr">
                 <span class="contact-field__hint" id="hint-phone" role="alert"></span>
               </div>
             </div>
             <div class="contact-form__row">
               <div class="contact-field">
-                <label for="contact-email">{{ $blocks['form_email_label'] ?? 'ایمیل' }}</label>
+                <label for="contact-email">{{ PublicLanguage::english() ? 'Email' : ($blocks['form_email_label'] ?? 'ایمیل') }}</label>
                 <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="optional@email.com" dir="ltr">
                 <span class="contact-field__hint" id="hint-email" role="alert"></span>
               </div>
               <div class="contact-field">
-                <label for="contact-subject">{{ $blocks['form_subject_label'] ?? 'موضوع' }} <span class="req" aria-hidden="true">*</span></label>
+                <label for="contact-subject">{{ PublicLanguage::english() ? 'Subject' : ($blocks['form_subject_label'] ?? 'موضوع') }} <span class="req" aria-hidden="true">*</span></label>
                 <select id="contact-subject" name="subject" required>
-                  <option value="" selected disabled>{{ $blocks['form_subject_placeholder'] ?? 'انتخاب کنید' }}</option>
-                  <option value="quote">{{ $blocks['form_subject_quote'] ?? 'درخواست قیمت / مشاوره' }}</option>
-                  <option value="visit">{{ $blocks['form_subject_visit'] ?? 'بازدید فنی و اندازه‌گیری' }}</option>
-                  <option value="order">{{ $blocks['form_subject_order'] ?? 'پیگیری سفارش' }}</option>
-                  <option value="support">{{ $blocks['form_subject_support'] ?? 'پشتیبانی پس از نصب' }}</option>
-                  <option value="other">{{ $blocks['form_subject_other'] ?? 'سایر' }}</option>
+                  <option value="" selected disabled>{{ PublicLanguage::english() ? 'Choose a subject' : ($blocks['form_subject_placeholder'] ?? 'انتخاب کنید') }}</option>
+                  <option value="quote">{{ PublicLanguage::english() ? 'Quote or consultation' : ($blocks['form_subject_quote'] ?? 'درخواست قیمت / مشاوره') }}</option>
+                  <option value="visit">{{ PublicLanguage::english() ? 'Site visit and measurement' : ($blocks['form_subject_visit'] ?? 'بازدید فنی و اندازه‌گیری') }}</option>
+                  <option value="order">{{ PublicLanguage::english() ? 'Track an order' : ($blocks['form_subject_order'] ?? 'پیگیری سفارش') }}</option>
+                  <option value="support">{{ PublicLanguage::english() ? 'After-sales support' : ($blocks['form_subject_support'] ?? 'پشتیبانی پس از نصب') }}</option>
+                  <option value="other">{{ PublicLanguage::english() ? 'Other' : ($blocks['form_subject_other'] ?? 'سایر') }}</option>
                 </select>
                 <span class="contact-field__hint" id="hint-subject" role="alert"></span>
               </div>
             </div>
             <div class="contact-field">
-              <label for="contact-message">{{ $blocks['form_message_label'] ?? 'پیام' }} <span class="req" aria-hidden="true">*</span></label>
-              <textarea id="contact-message" name="message" required placeholder="{{ $blocks['form_message_placeholder'] ?? 'شرح کوتاه درخواست شما…' }}"></textarea>
+              <label for="contact-message">{{ PublicLanguage::english() ? 'Message' : ($blocks['form_message_label'] ?? 'پیام') }} <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="contact-message" name="message" required placeholder="{{ PublicLanguage::english() ? 'Tell us what you need…' : ($blocks['form_message_placeholder'] ?? 'شرح کوتاه درخواست شما…') }}"></textarea>
               <span class="contact-field__hint" id="hint-message" role="alert"></span>
             </div>
             <div class="contact-form__foot">
               <button type="submit" class="rr-btn hover-bg-theme contact-form__submit" id="contactFormSubmit">
                 <span class="btn-wrap">
-                  <span class="text-one" data-cms="form_submit">{{ $blocks['form_submit'] ?? 'ارسال پیام' }}</span>
-                  <span class="text-two" data-cms="form_submit">{{ $blocks['form_submit'] ?? 'ارسال پیام' }}</span>
+                  <span class="text-one" data-cms="form_submit">{{ PublicLanguage::english() ? 'Send a message' : ($blocks['form_submit'] ?? 'ارسال پیام') }}</span>
+                  <span class="text-two" data-cms="form_submit">{{ PublicLanguage::english() ? 'Send a message' : ($blocks['form_submit'] ?? 'ارسال پیام') }}</span>
                 </span>
               </button>
               <p class="contact-form__status" id="contactFormStatus" role="status" aria-live="polite"></p>

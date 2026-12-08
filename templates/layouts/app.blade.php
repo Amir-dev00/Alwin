@@ -7,6 +7,7 @@
     'jsonLd' => null,
 ])
 @php
+    use App\Support\PublicLanguage;
     use App\Support\Site;
     $settings = $siteSettings ?? Site::settings();
     $title = $title ?: ($page?->seo_title ?? ($settings['site_name'] ?? 'ALWIN'));
@@ -17,7 +18,7 @@
     $ogImage = Site::mediaUrl($settings['og_image'] ?? ($settings['logo'] ?? null), 'assets/img/brand/logo.png');
 @endphp
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" @if($cmsPage) data-cms-page="{{ $cmsPage }}" @endif>
+<html lang="{{ PublicLanguage::current() }}" dir="{{ PublicLanguage::text('rtl', 'ltr') }}" @if($cmsPage) data-cms-page="{{ $cmsPage }}" @endif>
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -48,7 +49,7 @@
   <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v={{ $assetV }}">
   <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=1">
   <link rel="stylesheet" href="{{ asset('assets/css/interiors.css') }}?v=1">
-  <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=1">
+  <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=2">
   @include('partials.navigation-speculation')
 </head>
 <body class="{{ $bodyClass }} alwin-public-inner">

@@ -23,25 +23,30 @@ use App\Controllers\Web\ContactController;
 use App\Controllers\Web\HomeController;
 use App\Controllers\Web\ProductCatalogController;
 use App\Controllers\Web\ProjectCatalogController;
+use App\Controllers\Web\SearchController;
+use App\Middleware\SetPublicLanguage;
 use App\Models\Article;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/cron/{token}', CronController::class)->name('cron');
 
-if (filter_var(env('ADMIN_ONLY', false), FILTER_VALIDATE_BOOLEAN)) {
-    Route::redirect('/', '/admin');
-}
+Route::middleware(SetPublicLanguage::class)->group(function (): void {
+    if (filter_var(env('ADMIN_ONLY', false), FILTER_VALIDATE_BOOLEAN)) {
+        Route::redirect('/', '/admin');
+    }
 
-Route::get('/', HomeController::class)->name('home');
-Route::get('/about', AboutController::class)->name('about');
-Route::get('/products', ProductCatalogController::class)->name('products');
-Route::get('/projects', [ProjectCatalogController::class, 'index'])->name('projects.index');
-Route::get('/projects/{project:slug}', [ProjectCatalogController::class, 'show'])->name('projects.show');
-Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
-Route::get('/article-covers/{id}', [ArticleController::class, 'cover'])->whereNumber('id')->name('articles.cover');
-Route::get('/articles/{article:slug}', [ArticleController::class, 'show'])->name('articles.show');
-Route::get('/contact', ContactController::class)->name('contact');
+    Route::get('/', HomeController::class)->name('home');
+    Route::get('/about', AboutController::class)->name('about');
+    Route::get('/products', ProductCatalogController::class)->name('products');
+    Route::get('/projects', [ProjectCatalogController::class, 'index'])->name('projects.index');
+    Route::get('/projects/{project:slug}', [ProjectCatalogController::class, 'show'])->name('projects.show');
+    Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
+    Route::get('/article-covers/{id}', [ArticleController::class, 'cover'])->whereNumber('id')->name('articles.cover');
+    Route::get('/articles/{article:slug}', [ArticleController::class, 'show'])->name('articles.show');
+    Route::get('/contact', ContactController::class)->name('contact');
+    Route::get('/search', SearchController::class)->name('search');
+});
 
 Route::permanentRedirect('/index.html', '/');
 Route::permanentRedirect('/about.html', '/about');
