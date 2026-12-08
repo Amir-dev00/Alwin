@@ -313,7 +313,10 @@ class Host:
     def remove_file(self, path):
         try:
             self.ftp.delete(path)
-        except error_perm:
+        except error_perm as error:
+            # A live PHP worker may recreate a generated cache between DELE and MLST.
+            if str(error).startswith("550 ") and "no such file or directory" in str(error).casefold():
+                return
             if self.kind(path) not in (None, "dir"):
                 raise
 
