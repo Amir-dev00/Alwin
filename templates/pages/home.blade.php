@@ -22,11 +22,10 @@
     <div class="hero-track" id="fold-track">
     <div class="hero-main" id="fold-hero" data-motion-hero>
       <figure class="hero-media" id="fold-view">
-        <img id="hero-photo" src="{{ asset('assets/homepage/hero-open.webp') }}" alt="{{ PublicLanguage::text('درب آکاردئونی آلومینیومی با لنگه‌های جمع‌شده کنار دهانه، رو به حیاط', 'Aluminium folding door with glazed panels stacked beside the garden opening') }}" width="1536" height="1024" fetchpriority="high">
+        <img id="hero-photo" src="{{ asset('assets/homepage/hero-scene.webp') }}" alt="{{ PublicLanguage::text('درب آکاردئونی آلومینیومی رو به تراس سنگی و تپه‌های دوردست', 'Aluminium folding doorway overlooking a stone terrace and distant hills') }}" width="1536" height="1024" fetchpriority="high">
         <canvas id="fold-canvas" width="1536" height="1024" aria-hidden="true"></canvas>
         <figcaption><span>{{ PublicLanguage::text('درب آکاردئونی آلومینیومی', 'Aluminium folding door') }}</span><bdi lang="en" dir="ltr">FOLDING SYSTEM</bdi></figcaption>
       </figure>
-      <img id="photo-clean" src="{{ asset('assets/homepage/hero-closed.webp') }}" alt="" hidden>
       <div class="hero-copy">
         <p class="eyebrow">{{ PublicLanguage::text('طراحی، ساخت و نصب سیستم‌های آلومینیومی', 'Aluminium systems, designed and installed') }}</p>
         <h1 id="hero-title">{{ PublicLanguage::text('درب‌های آکاردئونی', 'Folding doors') }}<span class="hero-title__line">{{ PublicLanguage::text('برای بازشوهای عریض', 'for wide openings') }}</span></h1>
@@ -198,6 +197,6 @@
     <div class="dialog-actions"><button class="button primary" type="submit">{{ PublicLanguage::text('بازکردن برنامه ایمیل', 'Open email app') }} <span aria-hidden="true" class="diag-arrow"></span></button><a class="text-link" href="/products">{{ PublicLanguage::text('محاسبه‌گر سایت آلوین', 'ALWIN estimate calculator') }} <span aria-hidden="true" class="diag-arrow out"></span></a></div>
   </form>
 </dialog>
-<script src="{{ asset('assets/homepage/home.js') }}?v=3" defer></script>
+<script src="{{ asset('assets/homepage/home.js') }}?v=4" defer></script>
 </body>
 </html>
