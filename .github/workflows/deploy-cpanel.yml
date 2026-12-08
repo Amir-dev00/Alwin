@@ -8,22 +8,22 @@ on:
         type: boolean
         default: false
       homepage_only:
-        description: Deploy the landing page and Alvino files only
+        description: Apply only pending landing page and Alvino changes
         type: boolean
         default: false
       navigation_only:
-        description: Deploy the public pages, navigation, and search
+        description: Apply only pending public page, navigation, and search changes
         type: boolean
         default: false
+      baseline_sha:
+        description: Last deployed commit SHA, only needed if the host has no checkpoint
+        type: string
+        required: false
   push:
     branches: [main]
 
 permissions:
   contents: read
-
-defaults:
-  run:
-    shell: bash
 
 concurrency:
   group: cpanel-production
@@ -31,148 +31,45 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.CPANEL_AUTO_DEPLOY == 'true')
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - name: Check FTPS configuration
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          fetch-depth: 0
+          sparse-checkout: .github
+
+      - name: Apply the Git delta over FTPS
+        shell: bash
         env:
           FTP_HOST: ${{ secrets.CPANEL_FTP_HOST }}
           FTP_USER: ${{ secrets.CPANEL_FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.CPANEL_FTP_PASSWORD }}
           FTP_PORT: ${{ vars.CPANEL_FTP_PORT || '21' }}
-        run: |
-          if [[ -z "$FTP_HOST" || -z "$FTP_USER" || -z "$FTP_PASSWORD" ]]; then
-            echo "::error::Set CPANEL_FTP_HOST, CPANEL_FTP_USERNAME and CPANEL_FTP_PASSWORD in repository Actions secrets."
-            exit 1
-          fi
-          if [[ ! "$FTP_HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ || ! "$FTP_PORT" =~ ^[0-9]{1,5}$ ]] || (( 10#$FTP_PORT < 1 || 10#$FTP_PORT > 65535 )); then
-            echo "::error::Use the cPanel FTPS hostname without a protocol and a valid port."
-            exit 1
-          fi
-          if [[ ! "$FTP_USER" =~ ^[A-Za-z0-9._@+-]+$ ]]; then
-            echo "::error::Use the full FTP account username shown in cPanel."
-            exit 1
-          fi
-
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        if: '!inputs.connection_test_only'
-        with:
-          persist-credentials: false
-
-      - name: Build production package
-        if: '!inputs.connection_test_only'
-        env:
           COMPOSER_NO_INTERACTION: '1'
-          HOMEPAGE_ONLY: ${{ inputs.homepage_only || false }}
-          NAVIGATION_ONLY: ${{ inputs.navigation_only || false }}
+          CONNECTION_TEST_ONLY: ${{ inputs.connection_test_only }}
+          HOMEPAGE_ONLY: ${{ inputs.homepage_only }}
+          NAVIGATION_ONLY: ${{ inputs.navigation_only }}
+          BASELINE_SHA: ${{ inputs.baseline_sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
         run: |
-          mkdir -p "$RUNNER_TEMP/alwin-deploy"
-          if [[ "$NAVIGATION_ONLY" == true ]]; then
-            git archive HEAD templates/components/layouts/app.blade.php templates/layouts/app.blade.php \
-              templates/pages/home.blade.php templates/partials/chrome.blade.php templates/partials/public-header.blade.php \
-              templates/partials/navigation-speculation.blade.php templates/partials/scripts.blade.php \
-              templates/partials/footer.blade.php templates/partials/public-dock.blade.php \
-              templates/products/index.blade.php templates/projects/{index,show}.blade.php \
-              templates/articles/{index,show}.blade.php templates/pages/{about,contact,search}.blade.php \
-              src/Support/PublicLanguage.php src/Middleware/SetPublicLanguage.php src/Controllers/Web/SearchController.php includes/web.php \
-              assets/homepage/{home.css,home.js} assets/js/{alwin-init,cms-client,products}.js \
-              assets/css/public-header.css assets/css/alwin.css assets/css/public-dock.css assets/css/interiors.css |
-              tar -x -C "$RUNNER_TEMP/alwin-deploy"
-            # Publish shared assets and Blade includes before the pages that use them.
-            mkdir -p "$RUNNER_TEMP/public-navigation"
-            mv "$RUNNER_TEMP/alwin-deploy/includes/web.php" "$RUNNER_TEMP/alwin-deploy/templates/pages/search.blade.php" \
-              "$RUNNER_TEMP/alwin-deploy/src/Support/PublicLanguage.php" "$RUNNER_TEMP/alwin-deploy/src/Middleware/SetPublicLanguage.php" \
-              "$RUNNER_TEMP/alwin-deploy/src/Controllers/Web/SearchController.php" "$RUNNER_TEMP/public-navigation/"
-            mv "$RUNNER_TEMP/alwin-deploy/templates/partials/"{navigation-speculation,public-dock,public-header}.blade.php \
-              "$RUNNER_TEMP/alwin-deploy/assets/css/"{public-dock,interiors,public-header}.css "$RUNNER_TEMP/public-navigation/"
-            exit 0
-          fi
-          if [[ "$HOMEPAGE_ONLY" == true ]]; then
-            git archive HEAD api/routes.php assets/homepage config/alvino.php data/alwin-knowledge.json \
-              src/Controllers/Api/AlvinoController.php src/Controllers/Web/HomeController.php \
-              src/Support/PublicLanguage.php src/Middleware/SetPublicLanguage.php src/Controllers/Web/SearchController.php includes/web.php \
-              templates/pages/search.blade.php templates/pages/home-avatar.blade.php templates/pages/home.blade.php \
-              templates/partials/{public-dock,public-header}.blade.php assets/css/{public-dock,public-header}.css |
-              tar -x -C "$RUNNER_TEMP/alwin-deploy"
-            mv "$RUNNER_TEMP/alwin-deploy/templates/pages/home.blade.php" "$RUNNER_TEMP/alwin-home.blade.php"
-            exit 0
-          fi
-          composer install --no-dev --prefer-dist --no-progress --optimize-autoloader --no-scripts
-          git archive HEAD api assets bootstrap config data database images includes migrations public scripts src templates artisan composer.json composer.lock index.php .htaccess robots.txt favicon.ico sitemap.xml sitemap-articles.xml |
-            tar -x -C "$RUNNER_TEMP/alwin-deploy"
-          rsync -a vendor/ "$RUNNER_TEMP/alwin-deploy/vendor/"
-          test -f "$RUNNER_TEMP/alwin-deploy/.htaccess"
-          test -f "$RUNNER_TEMP/alwin-deploy/vendor/autoload.php"
-
-      - name: Install FTPS client
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends lftp
-
-      - name: Check connection or transfer production files
-        env:
-          FTP_HOST: ${{ secrets.CPANEL_FTP_HOST }}
-          FTP_USER: ${{ secrets.CPANEL_FTP_USERNAME }}
-          CONNECTION_TEST_ONLY: ${{ inputs.connection_test_only || false }}
-          HOMEPAGE_ONLY: ${{ inputs.homepage_only || false }}
-          NAVIGATION_ONLY: ${{ inputs.navigation_only || false }}
-          LFTP_PASSWORD: ${{ secrets.CPANEL_FTP_PASSWORD }}
-          FTP_PORT: ${{ vars.CPANEL_FTP_PORT || '21' }}
-        run: |
-          ftp_session="
-            set cmd:fail-exit yes
-            set net:timeout 25
-            set net:max-retries 2
-            set ftp:passive-mode yes
-            set ftp:ssl-force yes
-            set ftp:ssl-protect-data yes
-            set ftp:ssl-protect-list yes
-            set ssl:verify-certificate yes
-            set ssl:check-hostname yes
-            set xfer:use-temp-file yes
-            open --env-password -u $FTP_USER -p $FTP_PORT ftp://$FTP_HOST
-          "
           if [[ "$CONNECTION_TEST_ONLY" == true ]]; then
-            if ! listing=$(lftp --norc -c "$ftp_session; cls -1; bye"); then
-              echo "FTPS test failed. Certificate presented by the server, if available:"
-              timeout 12s openssl s_client -starttls ftp -connect "$FTP_HOST:$FTP_PORT" -servername "$FTP_HOST" </dev/null 2>/dev/null |
-                openssl x509 -noout -subject -ext subjectAltName 2>/dev/null || true
-              exit 1
-            fi
-            if ! grep -Fxq 'index.php' <<< "$listing"; then
-              echo "::error::FTPS login and directory listing succeeded, but index.php was not found in the FTP account root."
-              exit 1
-            fi
-            echo "FTPS login and protected directory listing succeeded. Found index.php in the FTP account root. No files uploaded."
-          elif [[ "$NAVIGATION_ONLY" == true ]]; then
-            lftp --norc -c "$ftp_session
-              put $RUNNER_TEMP/public-navigation/PublicLanguage.php -o src/Support/PublicLanguage.php
-              put $RUNNER_TEMP/public-navigation/SetPublicLanguage.php -o src/Middleware/SetPublicLanguage.php
-              put $RUNNER_TEMP/public-navigation/SearchController.php -o src/Controllers/Web/SearchController.php
-              put $RUNNER_TEMP/public-navigation/search.blade.php -o templates/pages/search.blade.php
-              put $RUNNER_TEMP/public-navigation/web.php -o includes/web.php
-              put $RUNNER_TEMP/public-navigation/navigation-speculation.blade.php -o templates/partials/navigation-speculation.blade.php
-              put $RUNNER_TEMP/public-navigation/public-dock.blade.php -o templates/partials/public-dock.blade.php
-              put $RUNNER_TEMP/public-navigation/public-header.blade.php -o templates/partials/public-header.blade.php
-              put $RUNNER_TEMP/public-navigation/public-header.css -o assets/css/public-header.css
-              put $RUNNER_TEMP/public-navigation/public-dock.css -o assets/css/public-dock.css
-              put $RUNNER_TEMP/public-navigation/interiors.css -o assets/css/interiors.css
-              mirror --reverse --parallel=3 --no-perms --upload-older $RUNNER_TEMP/alwin-deploy/ ./
-              bye
-            "
-          else
-            publish_template=
-            if [[ "$HOMEPAGE_ONLY" == true ]]; then
-              publish_template="put $RUNNER_TEMP/alwin-home.blade.php -o templates/pages/home.blade.php;"
-              lftp --norc -c "$ftp_session
-                put $RUNNER_TEMP/alwin-deploy/src/Support/PublicLanguage.php -o src/Support/PublicLanguage.php
-                put $RUNNER_TEMP/alwin-deploy/src/Middleware/SetPublicLanguage.php -o src/Middleware/SetPublicLanguage.php
-                put $RUNNER_TEMP/alwin-deploy/src/Controllers/Web/SearchController.php -o src/Controllers/Web/SearchController.php
-                put $RUNNER_TEMP/alwin-deploy/templates/pages/search.blade.php -o templates/pages/search.blade.php
-                put $RUNNER_TEMP/alwin-deploy/includes/web.php -o includes/web.php
-                bye
-              "
-            fi
-            lftp --norc -c "$ftp_session; mirror --reverse --parallel=3 --no-perms --upload-older $RUNNER_TEMP/alwin-deploy/ ./; $publish_template bye"
+            python3 .github/scripts/deploy_cpanel.py --connection-test
+            exit
           fi
+
+          scope=all
+          if [[ "$NAVIGATION_ONLY" == true ]]; then
+            scope=navigation
+          elif [[ "$HOMEPAGE_ONLY" == true ]]; then
+            scope=homepage
+          fi
+
+          # Import the known production revision once, on the migration push.
+          if [[ -z "$BASELINE_SHA" && "$PUSH_BEFORE" == 0e13bfe1e68e71dfa95f0e99f19d4c59bc577694 ]]; then
+            BASELINE_SHA="$PUSH_BEFORE"
+          fi
+
+          python3 .github/scripts/deploy_cpanel.py --scope "$scope" --baseline-sha "$BASELINE_SHA"

@@ -25,6 +25,10 @@
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
         },
+        "exclude-from-classmap": [
+            "/src/",
+            "/database/"
+        ],
         "files": [
             "includes/helpers.php"
         ]
