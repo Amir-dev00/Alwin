@@ -13,6 +13,7 @@ import ssl
 import subprocess
 import tarfile
 import tempfile
+from urllib.request import Request, urlopen
 
 
 ROOT_FILES = {
@@ -121,6 +122,9 @@ def vendor_delta(base, target, pending, work):
     affected = set()
     for _, after in [(files, desired), *(snapshot(revision) for revision in pending)]:
         affected.update(path for path in before.keys() | after.keys() if before.get(path) != after.get(path))
+    if "vendor/composer/autoload_static.php" in affected:
+        # A restored or manually installed vendor tree can use a different generated suffix.
+        affected.update(("vendor/autoload.php", "vendor/composer/autoload_real.php"))
     return {path: files[path] for path in affected & desired.keys()}, affected - desired.keys()
 
 
@@ -289,6 +293,16 @@ def publish(host, uploads, deletions):
         host.remove_file(path)
 
 
+def check_site(sha):
+    health_url = os.environ.get("DEPLOY_HEALTH_URL")
+    if health_url:
+        request = Request(f"{health_url}?deploy_check={sha}", headers={"Cache-Control": "no-cache"})
+        with urlopen(request, timeout=15) as response:
+            body = response.read(8192).lower()
+            if response.status != 200 or b"<!doctype html" not in body or b"fatal error" in body:
+                raise RuntimeError("The site's homepage did not pass the deployment health check")
+
+
 def deploy(host, scope, initial_sha):
     target = commit_sha(git("rev-parse", "HEAD").decode().strip())
     state = host.load_state()
@@ -323,6 +337,7 @@ def deploy(host, scope, initial_sha):
             pending.add(target)
             host.save_state(base, pending)
             publish(host, uploads, deletions)
+            check_site(target)
         if scope == "all" and (state is None or target != base or pending):
             host.save_state(target, ())
         print("cPanel deployment complete", flush=True)

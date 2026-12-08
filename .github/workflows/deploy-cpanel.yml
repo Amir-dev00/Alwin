@@ -49,6 +49,7 @@ jobs:
           FTP_PASSWORD: ${{ secrets.CPANEL_FTP_PASSWORD }}
           FTP_PORT: ${{ vars.CPANEL_FTP_PORT || '21' }}
           COMPOSER_NO_INTERACTION: '1'
+          DEPLOY_HEALTH_URL: https://alwinco.ir/
           CONNECTION_TEST_ONLY: ${{ inputs.connection_test_only }}
           HOMEPAGE_ONLY: ${{ inputs.homepage_only }}
           NAVIGATION_ONLY: ${{ inputs.navigation_only }}

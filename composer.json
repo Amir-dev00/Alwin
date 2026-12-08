@@ -70,6 +70,7 @@
     },
     "config": {
         "optimize-autoloader": true,
+        "autoloader-suffix": "AlwinRuntime",
         "preferred-install": "dist",
         "sort-packages": true,
         "platform": {
