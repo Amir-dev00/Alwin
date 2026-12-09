@@ -51,7 +51,7 @@
   <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v={{ $assetV }}">
   <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
   <link rel="stylesheet" href="{{ asset('assets/css/interiors.css') }}?v=2">
-  <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=6">
+  <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=7">
   @include('partials.navigation-speculation')
 </head>
 <body class="{{ $bodyClass }} alwin-public-inner">

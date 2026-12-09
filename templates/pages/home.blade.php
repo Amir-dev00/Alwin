@@ -10,10 +10,10 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=19">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=20">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=6">
+<link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=7">
 </head>
 <body id="top" data-alvino-endpoint="{{ url('/api/v1/alvino') }}">
 <a class="skip" href="#content">{{ PublicLanguage::text('رفتن به محتوا', 'Skip to content') }}</a>
@@ -31,7 +31,6 @@
         <p class="eyebrow">{{ PublicLanguage::text('طراحی، ساخت و نصب سیستم‌های آلومینیومی', 'Aluminium systems, designed and installed') }}</p>
         <h1 id="hero-title">{{ PublicLanguage::text('درب‌های آکاردئونی', 'Folding doors') }}<span class="hero-title__line">{{ PublicLanguage::text('برای بازشوهای عریض', 'for wide openings') }}</span></h1>
         <p class="hero-summary">{{ PublicLanguage::text('لنگه‌ها کنار هم جمع می‌شوند و دهانه را باز می‌گذارند. آلوین سیستم آکاردئونی را برای ابعاد پروژه‌ی شما طراحی، تولید و نصب می‌کند.', 'The glazed panels fold to the side and open up the full span. ALWIN designs, builds, and installs the system to fit your project.') }}</p>
-        <div class="hero-actions"><a class="button inverse" href="#systems">{{ PublicLanguage::text('مشاهده سیستم‌ها', 'Explore systems') }} <span aria-hidden="true">←</span></a></div>
       </div>
       <section class="hero-assistant" aria-labelledby="hero-assistant-title">
         <div class="hero-assistant-head">
