@@ -24,7 +24,7 @@
   let frame = 0;
   let lastTime = 0;
   let manual = false;
-  let introTimer = 0;
+  let manualScrollY = 0;
 
   // Alternate track and floating hinges. Every leaf retains its width as the concertina closes.
   function leaves(open) {
@@ -258,7 +258,8 @@
   function tick(time) {
     const elapsed = lastTime ? Math.min(time - lastTime, 50) : 16;
     lastTime = time;
-    progress += (target - progress) * (1 - Math.exp(-elapsed / 170));
+    const response = manual || wide.matches ? 170 : 76;
+    progress += (target - progress) * (1 - Math.exp(-elapsed / response));
     const settled = Math.abs(target - progress) < .001;
     if (settled) progress = target;
     renderer?.draw(progress);
@@ -282,21 +283,21 @@
   }
 
   function syncScroll(immediate = false) {
-    if (!renderer || manual || !track.hasAttribute("data-pinned")) return;
-    const distance = Math.max(1, track.offsetHeight - hero.offsetHeight);
-    goTo(ease(clamp(-track.getBoundingClientRect().top / distance)), immediate);
+    if (!renderer || reduce.matches || manual) return;
+    const pinned = track.hasAttribute("data-pinned");
+    const distance = pinned
+      ? Math.max(1, track.offsetHeight - hero.offsetHeight)
+      : Math.min(205, Math.max(132, innerHeight * .22));
+    const travelled = ease(clamp(-track.getBoundingClientRect().top / distance));
+    // On touch layouts the leaves start parked at the right jamb and travel left as the door closes.
+    goTo(pinned ? travelled : 1 - travelled, immediate);
   }
 
   function updateMode() {
     if (!renderer) return;
     track.toggleAttribute("data-pinned", wide.matches && !reduce.matches);
-    if (track.hasAttribute("data-pinned")) {
-      clearTimeout(introTimer);
-      syncScroll(true);
-    } else if (reduce.matches) {
-      clearTimeout(introTimer);
-      goTo(manual ? target : 1, true);
-    }
+    if (reduce.matches) goTo(manual ? target : 1, true);
+    else syncScroll(true);
   }
 
   function start() {
@@ -312,26 +313,20 @@
     hero.setAttribute("data-fold-ready", "");
     toggle.hidden = false;
     renderer.resize();
-    renderer.draw(progress);
     updateMode();
-
-    if (!wide.matches && !reduce.matches && track.getBoundingClientRect().top < innerHeight) {
-      introTimer = setTimeout(() => {
-        if (hero.getBoundingClientRect().bottom > 0) goTo(1);
-      }, 520);
-    }
 
     toggle.addEventListener("click", () => {
       manual = true;
-      clearTimeout(introTimer);
+      manualScrollY = window.scrollY;
       goTo(target < .5 ? 1 : 0);
     });
     let scrollFrame = 0;
     window.addEventListener("scroll", () => {
-      if (scrollFrame || !track.hasAttribute("data-pinned")) return;
+      if (scrollFrame || reduce.matches) return;
       scrollFrame = requestAnimationFrame(() => {
         scrollFrame = 0;
-        if (track.getBoundingClientRect().bottom < 0) manual = false;
+        if (track.getBoundingClientRect().bottom < 0 ||
+            (!wide.matches && Math.abs(window.scrollY - manualScrollY) >= 24)) manual = false;
         syncScroll();
       });
     }, {passive: true});

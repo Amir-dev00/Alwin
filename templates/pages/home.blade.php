@@ -10,7 +10,7 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=21">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=22">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=7">
@@ -187,6 +187,6 @@
   </form>
 </dialog>
 <script src="{{ asset('assets/homepage/home.js') }}?v=8" defer></script>
-<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=1" defer></script>
+<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=2" defer></script>
 </body>
 </html>
