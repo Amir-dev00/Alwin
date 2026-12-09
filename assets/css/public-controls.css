@@ -1,0 +1,27 @@
+/* Public action surfaces use the same capsule silhouette as the bottom dock. */
+:root {
+  --alwin-control-radius: 999px;
+}
+
+:is(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  [role="button"],
+  .button,
+  .rr-btn,
+  .interior-action,
+  .product-card__cta,
+  .project-card__cta,
+  .public-header__quote,
+  .public-header__alvino,
+  .public-header__search-field,
+  .public-header__mobile-search > summary,
+  .alwin-footer__social-link,
+  .articles-pagination a,
+  .articles-pagination span[aria-current],
+  .project-details-area .pagination a
+) {
+  border-radius: var(--alwin-control-radius) !important;
+}

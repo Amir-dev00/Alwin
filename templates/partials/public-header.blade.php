@@ -21,8 +21,9 @@
     <div class="public-header__tools">
       @include('partials.public-header-search', ['searchClass' => 'public-header__search'])
       <details class="public-header__mobile-search">
-        <summary aria-label="{{ PublicLanguage::text('جست‌وجو در سایت', 'Search the site') }}">
+        <summary dir="{{ $english ? 'ltr' : 'rtl' }}" aria-label="{{ PublicLanguage::text('جست‌وجو در سایت', 'Search the site') }}">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></svg>
+          <span class="public-header__search-label" aria-hidden="true">{{ PublicLanguage::text('جست‌وجو', 'Search') }}</span>
         </summary>
         @include('partials.public-header-search', ['searchClass' => 'public-header__mobile-search-panel'])
       </details>

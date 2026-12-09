@@ -13,7 +13,8 @@
 <link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=22">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=9">
+<link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=10">
+<link rel="stylesheet" href="{{ asset('assets/css/public-controls.css') }}?v=1">
 </head>
 <body id="top" data-alvino-endpoint="{{ url('/api/v1/alvino') }}">
 <a class="skip" href="#content">{{ PublicLanguage::text('رفتن به محتوا', 'Skip to content') }}</a>
