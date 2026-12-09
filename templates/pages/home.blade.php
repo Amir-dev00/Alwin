@@ -10,7 +10,7 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=20">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=21">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=7">
@@ -23,30 +23,40 @@
     <div class="hero-track" id="fold-track">
     <div class="hero-main" id="fold-hero" data-motion-hero>
       <figure class="hero-media" id="fold-view">
-        <img id="hero-photo" src="{{ asset('assets/homepage/hero-scene.webp') }}" alt="{{ PublicLanguage::text('درب آکاردئونی آلومینیومی رو به تراس سنگی و تپه‌های دوردست', 'Aluminium folding doorway overlooking a stone terrace and distant hills') }}" width="1536" height="1024" fetchpriority="high">
+        <img id="hero-photo" src="{{ asset('assets/homepage/hero-closed.webp') }}" alt="{{ PublicLanguage::text('فضای داخلی رو به تراس سنگی و کوهستان', 'Interior opening onto a stone terrace and a mountain landscape') }}" width="1536" height="1024" fetchpriority="high">
         <canvas id="fold-canvas" width="1536" height="1024" aria-hidden="true"></canvas>
         <figcaption><span>{{ PublicLanguage::text('درب آکاردئونی آلومینیومی', 'Aluminium folding door') }}</span><bdi lang="en" dir="ltr">FOLDING SYSTEM</bdi></figcaption>
       </figure>
-      <div class="hero-copy">
-        <p class="eyebrow">{{ PublicLanguage::text('طراحی، ساخت و نصب سیستم‌های آلومینیومی', 'Aluminium systems, designed and installed') }}</p>
-        <h1 id="hero-title">{{ PublicLanguage::text('درب‌های آکاردئونی', 'Folding doors') }}<span class="hero-title__line">{{ PublicLanguage::text('برای بازشوهای عریض', 'for wide openings') }}</span></h1>
-        <p class="hero-summary">{{ PublicLanguage::text('لنگه‌ها کنار هم جمع می‌شوند و دهانه را باز می‌گذارند. آلوین سیستم آکاردئونی را برای ابعاد پروژه‌ی شما طراحی، تولید و نصب می‌کند.', 'The glazed panels fold to the side and open up the full span. ALWIN designs, builds, and installs the system to fit your project.') }}</p>
+      <button class="hero-fold-toggle" data-fold-toggle type="button"
+        data-open-label="{{ PublicLanguage::text('باز کردن درب', 'Open doors') }}"
+        data-close-label="{{ PublicLanguage::text('بستن درب', 'Close doors') }}" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M3 5.5 9 3l6 2.5L21 3v15.5l-6 2.5-6-2.5L3 21V5.5ZM9 3v15.5m6-13v15.5"/>
+        </svg>
+        <span>{{ PublicLanguage::text('باز کردن درب', 'Open doors') }}</span>
+      </button>
+      <div class="hero-foreground">
+        <div class="hero-copy">
+          <p class="eyebrow">{{ PublicLanguage::text('طراحی، ساخت و نصب سیستم‌های آلومینیومی', 'Aluminium systems, designed and installed') }}</p>
+          <h1 id="hero-title">{{ PublicLanguage::text('درب‌های آکاردئونی', 'Folding doors') }}<span class="hero-title__line">{{ PublicLanguage::text('برای بازشوهای عریض', 'for wide openings') }}</span></h1>
+          <p class="hero-summary">{{ PublicLanguage::text('لنگه‌ها کنار هم جمع می‌شوند و دهانه را باز می‌گذارند. آلوین سیستم آکاردئونی را برای ابعاد پروژه‌ی شما طراحی، تولید و نصب می‌کند.', 'The glazed panels fold to the side and open up the full span. ALWIN designs, builds, and installs the system to fit your project.') }}</p>
+        </div>
+        <section class="hero-assistant" aria-labelledby="hero-assistant-title">
+          <div class="hero-assistant-head">
+            <span class="frame-avatar hero-avatar" aria-hidden="true">@include('pages.home-avatar')</span>
+            <div class="hero-assistant-intro"><h2 id="hero-assistant-title">{{ PublicLanguage::text('با آلوینو بپرسید', 'Ask Alvino') }}</h2><p>{{ PublicLanguage::text('راهنمای آلوین برای انتخاب سیستم و استعلام', 'ALWIN’s product and quotation guide') }}</p></div>
+          </div>
+          <form class="hero-composer" id="hero-assistant-form" hidden>
+            <label class="sr-only" for="hero-assistant-input">{{ PublicLanguage::text('سؤال شما از آلوینو', 'Your question for Alvino') }}</label>
+            <input id="hero-assistant-input" type="text" autocomplete="off" required maxlength="500" enterkeyhint="send" placeholder="{{ PublicLanguage::text('برای دهانه‌ی من چه سیستمی مناسبه؟', 'Which system fits my opening?') }}">
+            <button type="submit" id="hero-assistant-send" aria-label="{{ PublicLanguage::text('ارسال سؤال از هیرو', 'Send your question') }}"><span class="send-arrow" aria-hidden="true"></span></button>
+          </form>
+          <div class="hero-questions" id="hero-questions" aria-label="{{ PublicLanguage::text('سؤال‌های پیشنهادی آلوینو', 'Suggested questions for Alvino') }}" hidden>
+            <button type="button">{{ PublicLanguage::text('آکاردئونی یا لیفت‌اند‌اسلاید؟', 'Folding or lift-and-slide?') }}</button>
+            <button type="button">{{ PublicLanguage::text('چطور قیمت بگیرم؟', 'How can I get a quote?') }}</button>
+          </div>
+        </section>
       </div>
-      <section class="hero-assistant" aria-labelledby="hero-assistant-title">
-        <div class="hero-assistant-head">
-          <span class="frame-avatar hero-avatar" aria-hidden="true">@include('pages.home-avatar')</span>
-          <div class="hero-assistant-intro"><h2 id="hero-assistant-title">{{ PublicLanguage::text('با آلوینو بپرسید', 'Ask Alvino') }}</h2><p>{{ PublicLanguage::text('راهنمای آلوین برای انتخاب سیستم و استعلام', 'ALWIN’s product and quotation guide') }}</p></div>
-        </div>
-        <form class="hero-composer" id="hero-assistant-form" hidden>
-          <label class="sr-only" for="hero-assistant-input">{{ PublicLanguage::text('سؤال شما از آلوینو', 'Your question for Alvino') }}</label>
-          <input id="hero-assistant-input" type="text" autocomplete="off" required maxlength="500" enterkeyhint="send" placeholder="{{ PublicLanguage::text('برای دهانه‌ی من چه سیستمی مناسبه؟', 'Which system fits my opening?') }}">
-          <button type="submit" id="hero-assistant-send" aria-label="{{ PublicLanguage::text('ارسال سؤال از هیرو', 'Send your question') }}"><span class="send-arrow" aria-hidden="true"></span></button>
-        </form>
-        <div class="hero-questions" id="hero-questions" aria-label="{{ PublicLanguage::text('سؤال‌های پیشنهادی آلوینو', 'Suggested questions for Alvino') }}" hidden>
-          <button type="button">{{ PublicLanguage::text('آکاردئونی یا لیفت‌اند‌اسلاید؟', 'Folding or lift-and-slide?') }}</button>
-          <button type="button">{{ PublicLanguage::text('چطور قیمت بگیرم؟', 'How can I get a quote?') }}</button>
-        </div>
-      </section>
     </div>
     </div>
     <div class="service-strip" aria-label="{{ PublicLanguage::text('خدمات آلوین', 'ALWIN services') }}">
@@ -176,6 +186,7 @@
     <div class="dialog-actions"><button class="button primary" type="submit">{{ PublicLanguage::text('بازکردن برنامه ایمیل', 'Open email app') }} <span aria-hidden="true" class="diag-arrow"></span></button><a class="text-link" href="/products">{{ PublicLanguage::text('محاسبه‌گر سایت آلوین', 'ALWIN estimate calculator') }} <span aria-hidden="true" class="diag-arrow out"></span></a></div>
   </form>
 </dialog>
-<script src="{{ asset('assets/homepage/home.js') }}?v=7" defer></script>
+<script src="{{ asset('assets/homepage/home.js') }}?v=8" defer></script>
+<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=1" defer></script>
 </body>
 </html>
