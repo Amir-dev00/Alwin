@@ -54,7 +54,7 @@
   transition: transform .24s ease, background .24s ease, color .18s ease, box-shadow .24s ease;
 }
 
-.dock > a:is(:hover, [data-tour-target]) {
+.dock > a:hover {
   background: rgb(var(--alwin-blue-rgb) / .28);
   color: #fff;
 }
@@ -134,14 +134,14 @@
   filter: drop-shadow(0 0 3px rgb(229 234 242 / .24));
 }
 
-.dock > .dock-home:is(:hover, :active, [data-tour-target]) {
+.dock > .dock-home:is(:hover, :active) {
   transform: none;
   color: #f8faff;
   background: transparent;
   box-shadow: none;
 }
 
-.dock > .dock-home:is(:hover, [data-tour-target]) .dock-home-glass {
+.dock > .dock-home:hover .dock-home-glass {
   background: rgb(var(--home-glass-rgb) / .3);
   border-color: rgb(var(--home-glass-rgb) / .6);
 }

@@ -10,10 +10,10 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=18">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=19">
 @include('partials.navigation-speculation')
-<link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=2">
-<link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=5">
+<link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
+<link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=6">
 </head>
 <body id="top" data-alvino-endpoint="{{ url('/api/v1/alvino') }}">
 <a class="skip" href="#content">{{ PublicLanguage::text('رفتن به محتوا', 'Skip to content') }}</a>
@@ -37,7 +37,6 @@
         <div class="hero-assistant-head">
           <span class="frame-avatar hero-avatar" aria-hidden="true">@include('pages.home-avatar')</span>
           <div class="hero-assistant-intro"><h2 id="hero-assistant-title">{{ PublicLanguage::text('با آلوینو بپرسید', 'Ask Alvino') }}</h2><p>{{ PublicLanguage::text('راهنمای آلوین برای انتخاب سیستم و استعلام', 'ALWIN’s product and quotation guide') }}</p></div>
-          <button type="button" class="hero-tour-button" id="hero-tour-open" hidden>{{ PublicLanguage::text('راهنمای سایت', 'Site tour (Persian audio)') }}</button>
         </div>
         <form class="hero-composer" id="hero-assistant-form" hidden>
           <label class="sr-only" for="hero-assistant-input">{{ PublicLanguage::text('سؤال شما از آلوینو', 'Your question for Alvino') }}</label>
@@ -146,7 +145,6 @@
   <header class="assistant-header">
     <span class="frame-avatar panel-avatar" aria-hidden="true">@include('pages.home-avatar')</span>
     <div><h2 id="assistant-title">{{ PublicLanguage::text('آلوینو، دستیار آلوین', 'Alvino, the ALWIN assistant') }}</h2><p id="assistant-mode">{{ PublicLanguage::text('راهنمای محصولات و استعلام', 'Products and quotations') }}</p></div>
-    <button class="assistant-guide" type="button" id="panel-tour-open">{{ PublicLanguage::text('راهنمای سایت', 'Site tour (Persian audio)') }}</button>
     <button class="assistant-close" type="button" id="assistant-close" aria-label="{{ PublicLanguage::text('بستن دستیار', 'Close assistant') }}">×</button>
   </header>
   <div class="assistant-content">
@@ -169,25 +167,6 @@
   <div class="assistant-tools" id="assistant-tools" hidden><button type="button" class="web-switch" id="assistant-web" aria-pressed="false">{{ PublicLanguage::text('جست‌وجوی وب', 'Web search') }}</button><span id="assistant-tools-hint">{{ PublicLanguage::text('در صورت نیاز، آلوینو وب را هم بررسی می‌کند.', 'Alvino can consult the web when needed.') }}</span></div>
   <p class="assistant-disclosure" id="assistant-disclosure" hidden>{{ PublicLanguage::text('پاسخ آنلاین از طریق AvalAI آماده می‌شود. اطلاعات حساس وارد نکنید.', 'Online answers use AvalAI. Please omit sensitive information.') }}</p>
 </aside>
-<div id="tour-spotlight" class="tour-spotlight" aria-hidden="true" hidden></div>
-<div id="tour-mascot" class="tour-mascot" aria-hidden="true" hidden>@include('pages.home-avatar')</div>
-<audio id="tour-voice" preload="none"></audio>
-<aside class="tour-panel" id="tour-panel" lang="fa" dir="rtl" aria-labelledby="tour-title" hidden>
-  <div class="tour-heading">
-    <span class="frame-avatar tour-avatar" aria-hidden="true">@include('pages.home-avatar')</span>
-    <div class="tour-copy" aria-live="polite"><p class="tour-count" id="tour-count" hidden></p><h2 id="tour-title" tabindex="-1">سلام، من آلوینو‌ام!</h2><p id="tour-description">می‌خواید توی چند قدم ببینیم از کجا مدل مناسب رو پیدا کنید و چطور قیمت بگیرید؟</p></div>
-    <button class="tour-sound" id="tour-sound" type="button" aria-pressed="true" aria-label="پخش صدای معرفی" title="صدای راهنما"><span class="sound-icon" aria-hidden="true"><i></i><b></b><em></em></span></button>
-    <button class="tour-close" id="tour-close" type="button" aria-label="{{ PublicLanguage::text('بستن راهنمای سایت', 'Close site tour') }}">×</button>
-  </div>
-  <p id="tour-voice-status" class="sr-only" role="status"></p>
-  <div class="tour-actions">
-    <button type="button" class="tour-back" id="tour-back" hidden>{{ PublicLanguage::text('قبلی', 'Previous') }}</button>
-    <a id="tour-target" class="tour-target" href="#systems" hidden></a>
-    <button id="tour-next" class="button primary" type="button">شروع تور با صدا <span aria-hidden="true">←</span></button>
-    <button id="tour-chat" class="tour-chat" type="button">{{ PublicLanguage::text('گفت‌وگو با آلوینو', 'Chat with Alvino') }}</button>
-  </div>
-</aside>
-
 <dialog id="quote-dialog" aria-labelledby="quote-title">
   <div class="dialog-head"><h2 id="quote-title">{{ PublicLanguage::english() ? 'Project quote request' : ($calculatorCopy['calc_title'] ?? 'استعلام قیمت پروژه') }}</h2><button class="close-dialog" type="button" aria-label="{{ PublicLanguage::text('بستن', 'Close') }}" id="quote-close">×</button></div>
   <p>{{ PublicLanguage::text('مشخصات را وارد کنید تا متن درخواست برای ارسال به ایمیل آلوین آماده شود.', 'Enter the project details to prepare an email to ALWIN.') }}</p>
@@ -198,6 +177,6 @@
     <div class="dialog-actions"><button class="button primary" type="submit">{{ PublicLanguage::text('بازکردن برنامه ایمیل', 'Open email app') }} <span aria-hidden="true" class="diag-arrow"></span></button><a class="text-link" href="/products">{{ PublicLanguage::text('محاسبه‌گر سایت آلوین', 'ALWIN estimate calculator') }} <span aria-hidden="true" class="diag-arrow out"></span></a></div>
   </form>
 </dialog>
-<script src="{{ asset('assets/homepage/home.js') }}?v=6" defer></script>
+<script src="{{ asset('assets/homepage/home.js') }}?v=7" defer></script>
 </body>
 </html>
