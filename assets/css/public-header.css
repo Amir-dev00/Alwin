@@ -268,25 +268,31 @@
 
 @media (min-width: 720px) {
   :root {
-    --public-header-pad: 8px;
-    --public-header-gap: 12px;
-    --public-header-control: 56px;
+    --public-header-pad: 4px;
+    --public-header-gap: 10px;
+    --public-header-control: 40px;
   }
 
   .public-header__inner {
     grid-template-columns: auto auto minmax(0, 1fr) auto;
     grid-template-areas: "language quote search brand";
+    max-width: 1240px;
   }
 
-  .public-header__brand { width: 192px; }
-  .public-header__quote { gap: 8px; padding-inline: 16px; font-size: .84rem; }
+  .public-header__brand { width: 150px; }
+  .public-header__quote { gap: 6px; padding-inline: 12px; border-radius: 8px; font-size: .8rem; }
   .public-header__quote-full { display: inline; }
   .public-header__quote-short,
   .public-header__mobile-search { display: none; }
-  .public-header__language { min-width: 92px; }
-  .public-header__lang { font-size: .76rem; }
-  .public-header__search { display: block; }
-  .public-header__search-field { padding-inline: 12px; }
+  .public-header__language { min-width: 76px; }
+  .public-header__lang { font-size: .72rem; }
+  .public-header__search {
+    display: block;
+    width: min(100%, 264px);
+    justify-self: end;
+    margin-inline-end: 8px;
+  }
+  .public-header__search-field { padding-inline: 8px; border-radius: 8px; }
 }
 
 @media (min-width: 900px) {
@@ -300,13 +306,13 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
-    min-height: 44px;
-    padding-inline: 12px;
+    height: var(--public-header-control);
+    padding-inline: 10px;
     border: 1px solid var(--alwin-line);
-    border-radius: 10px;
+    border-radius: 8px;
     background: var(--alwin-tint);
     color: var(--alwin-primary);
-    font-size: .84rem;
+    font-size: .8rem;
     font-weight: 750;
     white-space: nowrap;
     text-decoration: none;
