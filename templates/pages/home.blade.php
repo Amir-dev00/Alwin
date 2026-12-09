@@ -4,12 +4,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0036ba">
+<meta name="theme-color" content="#004385">
 <meta name="description" content="{{ PublicLanguage::english() ? 'ALWIN designs, manufactures, and installs folding doors, lift-and-slide systems, and curtain walls.' : ($page?->seo_description ?: 'آلوین، طراحی، ساخت و نصب سیستم‌های آکاردئونی، لیفت‌اند‌اسلاید و نمای کرتین‌وال. مشاهده عملکرد سیستم‌ها و استعلام قیمت پروژه.') }}">
 <title>{{ PublicLanguage::english() ? 'ALWIN | Aluminium doors, windows, and façades' : ($page?->seo_title ?: 'آلوین | سیستم‌های آلومینیومی درب، پنجره و نما') }}</title>
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
-<link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=2">
+<link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=18">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=2">

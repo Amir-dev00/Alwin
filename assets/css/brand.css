@@ -1,13 +1,13 @@
-/* Alwin's brand colors, converted from the supplied CMYK values for the web. */
+/* Alwin's public-site brand palette. */
 :root {
-  --alwin-primary: #0036ba;
+  --alwin-primary: #004385;
   --alwin-blue: #33baff;
   --alwin-gray: #999999;
   --alwin-gray-light: #ededed;
   --alwin-white: #ffffff;
 
-  --alwin-navy: #001d65;
-  --alwin-hover: #002b96;
+  --alwin-navy: #002a58;
+  --alwin-hover: #005fa3;
   --alwin-ice: #cceeff;
   --alwin-tint: #edf7ff;
   --alwin-paper: #f7f9fc;
@@ -15,6 +15,6 @@
   --alwin-ink: #17283b;
   --alwin-muted: #46596e;
   --alwin-blue-rgb: 51 186 255;
-  --alwin-primary-rgb: 0 54 186;
-  --alwin-navy-rgb: 0 29 101;
+  --alwin-primary-rgb: 0 67 133;
+  --alwin-navy-rgb: 0 42 88;
 }
