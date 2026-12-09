@@ -11,8 +11,8 @@
   <div class="public-header__inner">
     <div class="public-header__top">
       <div class="public-header__language" role="group" aria-label="{{ PublicLanguage::text('انتخاب زبان', 'Language') }}">
-        <a class="public-header__lang{{ $english ? '' : ' is-active' }}" href="{{ $faUrl }}" hreflang="fa" lang="fa" @if(!$english) aria-current="true" @endif>FA</a>
-        <a class="public-header__lang{{ $english ? ' is-active' : '' }}" href="{{ $enUrl }}" hreflang="en" lang="en" @if($english) aria-current="true" @endif>EN</a>
+        <a class="public-header__lang" href="{{ $enUrl }}" hreflang="en" lang="en" @if($english) aria-current="true" @endif>English</a>
+        <a class="public-header__lang" href="{{ $faUrl }}" hreflang="fa" lang="fa" @if(!$english) aria-current="true" @endif>فارسی</a>
       </div>
       <a class="public-header__brand" href="{{ $home ? '#top' : route('home', absolute: false) }}" aria-label="{{ PublicLanguage::text('آلوین، صفحه اصلی', 'ALWIN home') }}">
         <img src="{{ $logoUrl }}" alt="ALWIN" width="800" height="200">

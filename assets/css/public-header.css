@@ -1,3 +1,17 @@
+@font-face {
+  font-family: "Alwin Switch Latin";
+  src: url("../fonts/language-switch/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alwin Switch Persian";
+  src: url("../fonts/language-switch/estedad.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   --public-header-edge: clamp(10px, 2.8vw, 42px);
   --public-header-top: max(0px, env(safe-area-inset-top, 0px));
@@ -109,43 +123,64 @@
 }
 
 .public-header__language {
-  display: inline-grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: stretch;
-  flex: none;
-  box-sizing: border-box;
-  min-width: 67px;
-  height: var(--public-header-control);
-  min-height: var(--public-header-control);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
   padding: 3px;
-  border: 1px solid var(--alwin-line, #d5e4ea);
+  border: 1px solid rgba(244, 247, 255, .18);
   border-radius: 999px;
-  background: #f3f7f9;
+  background: #111e31;
+  box-shadow: 0 10px 24px rgba(3, 8, 18, .45);
   direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .public-header__lang {
-  display: grid;
-  place-items: center;
-  min-width: 30px;
-  padding-inline: 4px;
+  display: block;
+  padding: 6px 11px;
   border-radius: 999px;
-  color: #004385;
-  font-size: .72rem;
-  font-weight: 800;
+  color: #a8b8cc;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: .04em;
+  line-height: 1;
+  white-space: nowrap;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
-.public-header__lang:hover {
-  color: #004385;
-  background: #e7f1f6;
+.public-header__lang[lang="en"] { font-family: "Alwin Switch Latin", Vazirmatn, sans-serif; }
+
+.public-header__lang[lang="fa"] {
+  font-family: "Alwin Switch Persian", Vazirmatn, sans-serif;
+  letter-spacing: 0;
 }
 
-.public-header__lang.is-active,
+.public-header__lang:hover { color: #f4f7ff; }
+
 .public-header__lang[aria-current="true"] {
-  background: #004385;
-  color: #fff;
+  background: rgba(110, 231, 255, .22);
+  color: #f4f7ff;
+  box-shadow: inset 0 0 0 1px rgba(110, 231, 255, .42);
+}
+
+.public-header .public-header__lang:focus-visible { outline-color: #6ee7ff; }
+
+@media (max-width: 390px) {
+  .public-header__language { padding: 2px; }
+  .public-header__lang { padding: 6px 9px; font-size: 11px; }
+  .public-header__quote svg { display: none; }
+}
+
+@media (max-width: 320px) {
+  .public-header__lang { padding: 5px 8px; }
+  .public-header__quote { padding-inline: 6px; }
+  .public-header__mobile-search > summary { width: 38px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-header__lang { transition: none; }
 }
 
 .public-header__search {
@@ -270,7 +305,7 @@
 
 @media (min-width: 375px) and (max-width: 719px) {
   .public-header__inner {
-    grid-template-columns: auto auto minmax(72px, .75fr) minmax(96px, 1fr);
+    grid-template-columns: auto auto minmax(64px, .75fr) minmax(84px, 1fr);
   }
 
   .public-header__mobile-search { min-width: 0; }
@@ -306,8 +341,6 @@
   .public-header__quote-full { display: inline; }
   .public-header__quote-short,
   .public-header__mobile-search { display: none; }
-  .public-header__language { min-width: 76px; }
-  .public-header__lang { font-size: .72rem; }
   .public-header__search {
     display: block;
     width: min(100%, 304px);
