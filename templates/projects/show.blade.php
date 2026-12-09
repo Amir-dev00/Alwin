@@ -7,7 +7,7 @@
   body-class="body-wrapper body-digital-agency body-project-detail"
 >
   <x-slot:styles>
-    <link rel="stylesheet" href="{{ asset('assets/css/project-detail.css') }}?v=1.4">
+    <link rel="stylesheet" href="{{ asset('assets/css/project-detail.css') }}?v=1.5">
   </x-slot:styles>
 
   <section class="project-details-area">

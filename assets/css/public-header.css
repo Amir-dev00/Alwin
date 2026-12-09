@@ -34,7 +34,7 @@
   min-height: 44px;
   border: 1px solid var(--alwin-line);
   border-radius: 14px;
-  background: #fff;
+  background: var(--alwin-white);
   color: var(--alwin-primary);
   box-shadow: 0 4px 14px #0a1b3429;
   text-decoration: none;
@@ -49,7 +49,7 @@
 .public-header a:focus-visible,
 .public-header button:focus-visible,
 .public-header__search-field:focus-within {
-  outline: 2px solid var(--alwin-blue);
+  outline: 2px solid var(--alwin-primary);
   outline-offset: 2px;
 }
 
@@ -164,7 +164,7 @@
   padding: 11px 14px;
   border: 1px solid var(--alwin-line);
   border-radius: 12px;
-  background: #fff;
+  background: var(--alwin-white);
   color: var(--alwin-primary);
 }
 .public-search-results li a:hover { border-color: var(--alwin-blue); }

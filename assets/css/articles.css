@@ -22,7 +22,7 @@
 }
 
 .articles-breadcrumb a {
-  color: var(--alwin-primary, #004385);
+  color: var(--alwin-primary);
   text-decoration: none;
 }
 
@@ -101,7 +101,7 @@
   display: inline-block;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--alwin-blue, #1295d3);
+  color: var(--alwin-primary);
   margin-bottom: 0.55rem;
 }
 
@@ -149,8 +149,8 @@
 
 .articles-pagination a.is-active,
 .articles-pagination a[aria-current="page"] {
-  background: var(--alwin-primary, #004385);
-  border-color: var(--alwin-primary, #004385);
+  background: var(--alwin-primary);
+  border-color: var(--alwin-primary);
   color: #fff;
 }
 
@@ -161,13 +161,13 @@
 }
 
 .articles-more .rr-btn {
-  background-color: var(--alwin-primary, rgb(0, 67, 133));
-  border: 1px solid var(--alwin-primary, rgb(0, 67, 133));
+  background-color: var(--alwin-primary);
+  border: 1px solid var(--alwin-primary);
   color: #fff;
 }
 
 .articles-more .rr-btn::before {
-  background-color: var(--alwin-blue, rgb(18, 149, 211));
+  background-color: var(--alwin-hover);
 }
 
 .articles-more .rr-btn .btn-wrap .text-one,
@@ -257,7 +257,7 @@
 }
 
 .article-content a {
-  color: var(--alwin-primary, #004385);
+  color: var(--alwin-primary);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
@@ -265,8 +265,8 @@
 .article-content blockquote {
   margin: 1.5rem 0;
   padding: 0.85rem 1.1rem;
-  border-inline-start: 3px solid var(--alwin-blue, #1295d3);
-  background: rgba(18, 149, 211, 0.06);
+  border-inline-start: 3px solid var(--alwin-blue);
+  background: rgb(var(--alwin-blue-rgb) / 0.06);
 }
 
 .article-content table {
@@ -299,7 +299,7 @@
 .article-tags li {
   font-size: 0.82rem;
   padding: 0.35rem 0.7rem;
-  background: rgba(0, 67, 133, 0.06);
+  background: rgb(var(--alwin-primary-rgb) / 0.06);
   color: #333;
 }
 
@@ -308,7 +308,7 @@
 }
 
 .article-back a {
-  color: var(--alwin-primary, #004385);
+  color: var(--alwin-primary);
   font-weight: 600;
 }
 

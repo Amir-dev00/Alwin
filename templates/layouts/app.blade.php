@@ -23,7 +23,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#004385">
+  <meta name="theme-color" content="#0036ba">
   <meta name="description" content="{{ $description }}">
   <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ $description }}">
@@ -45,13 +45,13 @@
   <link rel="stylesheet" href="{{ asset('assets/vendor/magnific-popup.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/vendor/animate.min.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}?v={{ $assetV }}">
-  <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=1">
-  <link rel="stylesheet" href="{{ asset('assets/css/alwin.css') }}?v=5.5">
+  <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=2">
+  <link rel="stylesheet" href="{{ asset('assets/css/alwin.css') }}?v=5.6">
   {{ $styles ?? '' }}
   <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v={{ $assetV }}">
   <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=2">
   <link rel="stylesheet" href="{{ asset('assets/css/interiors.css') }}?v=2">
-  <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=4">
+  <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=5">
   @include('partials.navigation-speculation')
 </head>
 <body class="{{ $bodyClass }} alwin-public-inner">

@@ -3,9 +3,9 @@
 :root {
   /* Override Redox template accents */
   --theme: var(--alwin-primary);
-  --action: var(--alwin-blue);
+  --action: var(--alwin-primary);
   --secondary: var(--alwin-gray);
-  --border: rgba(168, 169, 172, 0.4);
+  --border: color-mix(in srgb, var(--alwin-gray) 40%, transparent);
   --black-2: var(--alwin-gray);
   --white-2: var(--alwin-gray);
 
@@ -380,7 +380,7 @@ body.alwin-calc-open {
 .alwin-calc__chip.is-active,
 .alwin-calc__chip:hover {
   border-color: var(--theme, var(--alwin-primary));
-  background: rgba(0, 67, 133, 0.08);
+  background: rgb(var(--alwin-primary-rgb) / 0.08);
   color: var(--theme, var(--alwin-primary));
 }
 
@@ -482,7 +482,7 @@ body.alwin-calc-open {
 .alwin-calc__cat-card.is-selected,
 .alwin-calc__model-card.is-selected {
   border-color: var(--theme, var(--alwin-primary));
-  background: rgba(0, 67, 133, 0.06);
+  background: rgb(var(--alwin-primary-rgb) / 0.06);
   box-shadow: 0 0 0 1px var(--alwin-primary);
 }
 
@@ -518,7 +518,7 @@ body.alwin-calc-open {
 
 .alwin-calc__cat-card:hover {
   border-color: var(--theme, var(--alwin-primary));
-  background: rgba(0, 67, 133, 0.06);
+  background: rgb(var(--alwin-primary-rgb) / 0.06);
 }
 
 .alwin-calc__cat-label {
@@ -670,8 +670,8 @@ body.alwin-calc-open {
 .alwin-calc__estimate {
   margin-top: 20px;
   padding: 18px 20px;
-  background: linear-gradient(135deg, rgba(0, 67, 133, 0.06) 0%, #fff 100%);
-  border: 1px solid rgba(0, 67, 133, 0.18);
+  background: linear-gradient(135deg, rgb(var(--alwin-primary-rgb) / 0.06) 0%, #fff 100%);
+  border: 1px solid rgb(var(--alwin-primary-rgb) / 0.18);
   border-radius: 14px;
   display: flex;
   justify-content: space-between;
@@ -851,7 +851,7 @@ html[lang="fa"] .rr-btn.hover-bg-theme {
 }
 
 html[lang="fa"] .rr-btn.hover-bg-theme::before {
-  background-color: var(--alwin-blue);
+  background-color: var(--alwin-hover);
 }
 
 html[lang="fa"] .rr-btn.btn-border {
@@ -869,7 +869,7 @@ html[lang="fa"] .rr-btn.btn-border:focus {
 html[lang="fa"] .main-menu a:hover,
 html[lang="fa"] .footer-nav-list a:hover,
 html[lang="fa"] .service-list a:hover {
-  color: var(--alwin-blue);
+  color: var(--alwin-primary);
 }
 
 html[lang="fa"] .progress-wrap svg path {
@@ -1112,10 +1112,10 @@ html[lang="fa"] .cta-area .section-title a:focus {
   border-radius: 28px;
   color: #fff;
   background:
-    radial-gradient(520px 240px at var(--cta-x) var(--cta-y), rgba(18, 149, 211, 0.42), transparent 58%),
+    radial-gradient(520px 240px at var(--cta-x) var(--cta-y), rgb(var(--alwin-blue-rgb) / 0.42), transparent 58%),
     linear-gradient(125deg, rgb(0, 42, 88) 0%, var(--alwin-primary) 48%, rgb(6, 92, 158) 100%);
   box-shadow:
-    0 18px 48px rgba(0, 67, 133, 0.28),
+    0 18px 48px rgb(var(--alwin-primary-rgb) / 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
@@ -1144,7 +1144,7 @@ html[lang="fa"] .cta-area .section-title a:focus {
   height: 180px;
   top: -70px;
   left: -40px;
-  background: rgba(18, 149, 211, 0.38);
+  background: rgb(var(--alwin-blue-rgb) / 0.38);
   animation: alwin-cta-orb-a 9s ease-in-out infinite;
 }
 
@@ -1216,7 +1216,7 @@ html[lang="fa"] .cta-area .section-title a:focus {
   width: 240px;
   height: 90px;
   border-radius: 999px;
-  background: rgb(18, 149, 211);
+  background: var(--alwin-blue);
   filter: blur(28px);
   opacity: 0.55;
   animation: alwin-cta-breathe 2.6s ease-in-out infinite;
@@ -1296,7 +1296,7 @@ html[lang="fa"] .cta-area .section-title a:focus {
     color: #fff;
     box-shadow:
       0 22px 40px rgba(0, 20, 50, 0.32),
-      0 0 0 6px rgba(18, 149, 211, 0.22);
+      0 0 0 6px rgb(var(--alwin-blue-rgb) / 0.22);
   }
 
   .alwin-cta__btn:hover .alwin-cta__btn-icon {
@@ -1509,7 +1509,7 @@ html[lang="fa"] .footer-area .footer-widget-wrapper {
   justify-content: space-between;
   gap: 12px;
   padding-top: 10px;
-  border-top: 1px solid rgba(0, 67, 133, 0.12);
+  border-top: 1px solid rgb(var(--alwin-primary-rgb) / 0.12);
 }
 
 .alwin-calc__estimate-qty label {
@@ -1538,13 +1538,13 @@ html[lang="fa"] .footer-area .footer-widget-wrapper {
 }
 
 .alwin-calc__breakdown span {
-  background: rgba(0, 67, 133, 0.06);
+  background: rgb(var(--alwin-primary-rgb) / 0.06);
   border-radius: 999px;
   padding: 4px 10px;
 }
 
 .alwin-calc__tab-card:hover {
-  box-shadow: 0 8px 24px rgba(0, 67, 133, 0.12);
+  box-shadow: 0 8px 24px rgb(var(--alwin-primary-rgb) / 0.12);
 }
 
 .alwin-calc__model-name {
@@ -1856,13 +1856,13 @@ html[dir="ltr"] .alwin-footer__links a:hover {
   height: 110px;
   padding: 14px 24px;
   background-color: #fff !important;
-  border: 1px solid rgba(0, 67, 133, 0.1);
+  border: 1px solid rgb(var(--alwin-primary-rgb) / 0.1);
   box-shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
 }
 
 .client-area .client-box.bg-theme {
   background-color: #f7f9fb !important;
-  border-color: rgba(0, 67, 133, 0.14);
+  border-color: rgb(var(--alwin-primary-rgb) / 0.14);
 }
 
 .client-area .client-box picture {
@@ -1940,7 +1940,7 @@ html[dir="ltr"] .alwin-footer__links a:hover {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(0, 67, 133, 0.58);
+  background: rgb(var(--alwin-primary-rgb) / 0.58);
   color: #fff;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -1954,7 +1954,7 @@ html[dir="ltr"] .alwin-footer__links a:hover {
 
 .alwin-intro__toggle:hover,
 .alwin-intro__toggle:focus-visible {
-  background: rgba(0, 67, 133, 0.86);
+  background: rgb(var(--alwin-primary-rgb) / 0.86);
   transform: scale(1.04);
   outline: none;
 }
@@ -1985,7 +1985,7 @@ html[dir="ltr"] .alwin-footer__links a:hover {
 }
 
 .alwin-intro__ring--played {
-  stroke: rgb(18, 149, 211);
+  stroke: var(--alwin-blue);
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
 }

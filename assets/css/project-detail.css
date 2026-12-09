@@ -74,7 +74,7 @@ html[lang="fa"] .body-project-detail .main-menu > ul > li > a.active::after {
   font-size: 13px;
   font-weight: 600;
   color: var(--alwin-primary);
-  background: rgba(0, 67, 133, 0.08);
+  background: rgb(var(--alwin-primary-rgb) / 0.08);
   padding: 8px 16px;
   border-radius: 999px;
 }

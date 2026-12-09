@@ -120,7 +120,7 @@ html[lang="fa"] .body-portfolio .main-menu > ul > li > a.active::after {
 .portfolio-filter-btn.is-active {
   background: var(--alwin-primary);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(0, 67, 133, 0.25);
+  box-shadow: 0 8px 20px rgb(var(--alwin-primary-rgb) / 0.25);
 }
 
 .portfolio-filter-btn .count {
@@ -361,7 +361,7 @@ html[lang="fa"] .body-portfolio .main-menu > ul > li > a.active::after {
 }
 
 .project-card:hover .project-card__cta {
-  background: var(--alwin-blue);
+  background: var(--alwin-hover);
 }
 
 html[dir="rtl"] .project-card:hover .project-card__cta i {

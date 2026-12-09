@@ -6,7 +6,7 @@
 @endphp
 <x-layouts.app :page="$page" cms-page="about" body-class="body-wrapper body-digital-agency body-about">
   <x-slot:styles>
-    <link rel="stylesheet" href="{{ asset('assets/css/about.css') }}?v=1.2">
+    <link rel="stylesheet" href="{{ asset('assets/css/about.css') }}?v=1.3">
   </x-slot:styles>
   <x-slot:scripts>
     <script src="{{ asset('assets/js/about.js') }}?v=1.0"></script>

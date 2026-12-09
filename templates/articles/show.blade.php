@@ -22,7 +22,7 @@
   body-class="body-wrapper body-page-inner body-digital-agency"
 >
   <x-slot:styles>
-    <link rel="stylesheet" href="{{ asset('assets/css/articles.css') }}?v=1.4">
+    <link rel="stylesheet" href="{{ asset('assets/css/articles.css') }}?v=1.5">
   </x-slot:styles>
 
   <section class="article-detail section-spacing-top">

@@ -115,7 +115,7 @@ html[lang="fa"] .main-menu > ul > li > a.active::after {
 .products-tab.is-active {
   background: var(--alwin-primary);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(0, 67, 133, 0.25);
+  box-shadow: 0 8px 20px rgb(var(--alwin-primary-rgb) / 0.25);
 }
 
 .products-search {
@@ -166,7 +166,7 @@ html[lang="fa"] .main-menu > ul > li > a.active::after {
 .products-search input:focus {
   outline: none;
   border-color: var(--alwin-primary);
-  box-shadow: 0 0 0 3px rgba(0, 67, 133, 0.1);
+  box-shadow: 0 0 0 3px rgb(var(--alwin-primary-rgb) / 0.1);
 }
 
 .products-chips {
@@ -489,7 +489,7 @@ html[dir="rtl"] .product-card__cta:hover i {
   width: 56px;
   height: 56px;
   border-radius: 16px;
-  background: rgba(0, 67, 133, 0.08);
+  background: rgb(var(--alwin-primary-rgb) / 0.08);
   color: var(--alwin-primary);
   display: flex;
   align-items: center;

@@ -1,7 +1,7 @@
 @php use App\Support\PublicLanguage; @endphp
 <x-layouts.app :page="$page" cms-page="articles" body-class="body-wrapper body-digital-agency">
   <x-slot:styles>
-    <link rel="stylesheet" href="{{ asset('assets/css/articles.css') }}?v=1.6">
+    <link rel="stylesheet" href="{{ asset('assets/css/articles.css') }}?v=1.7">
   </x-slot:styles>
 
   <section class="interior-hero interior-hero--journal" aria-labelledby="interior-title">

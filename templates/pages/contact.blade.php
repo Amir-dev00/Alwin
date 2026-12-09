@@ -9,7 +9,7 @@
 @endphp
 <x-layouts.app :page="$page" cms-page="contact" body-class="body-wrapper body-digital-agency body-contact">
   <x-slot:styles>
-    <link rel="stylesheet" href="{{ asset('assets/css/contact.css') }}?v=1.0">
+    <link rel="stylesheet" href="{{ asset('assets/css/contact.css') }}?v=1.1">
   </x-slot:styles>
   <x-slot:scripts>
     <script src="{{ asset('assets/js/contact.js') }}?v=1.3"></script>

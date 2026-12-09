@@ -15,7 +15,7 @@
 @endphp
 <x-layouts.app :page="$page" cms-page="portfolio" body-class="body-wrapper body-digital-agency body-portfolio">
   <x-slot:styles>
-    <link rel="stylesheet" href="{{ asset('assets/css/portfolio.css') }}?v=1.2">
+    <link rel="stylesheet" href="{{ asset('assets/css/portfolio.css') }}?v=1.3">
   </x-slot:styles>
   <x-slot:scripts>
     <script src="{{ asset('assets/js/portfolio.js') }}?v=2.1"></script>
