@@ -10,10 +10,10 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=22">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=23">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=11">
+<link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=12">
 <link rel="stylesheet" href="{{ asset('assets/css/public-controls.css') }}?v=1">
 </head>
 <body id="top" data-alvino-endpoint="{{ url('/api/v1/alvino') }}">
@@ -36,11 +36,12 @@
         </svg>
         <span>{{ PublicLanguage::text('باز کردن درب', 'Open doors') }}</span>
       </button>
+    </div>
+    </div>
       <div class="hero-foreground">
         <div class="hero-copy">
-          <p class="eyebrow">{{ PublicLanguage::text('طراحی، ساخت و نصب سیستم‌های آلومینیومی', 'Aluminium systems, designed and installed') }}</p>
-          <h1 id="hero-title">{{ PublicLanguage::text('درب‌های آکاردئونی', 'Folding doors') }}<span class="hero-title__line">{{ PublicLanguage::text('برای بازشوهای عریض', 'for wide openings') }}</span></h1>
-          <p class="hero-summary">{{ PublicLanguage::text('لنگه‌ها کنار هم جمع می‌شوند و دهانه را باز می‌گذارند. آلوین سیستم آکاردئونی را برای ابعاد پروژه‌ی شما طراحی، تولید و نصب می‌کند.', 'The glazed panels fold to the side and open up the full span. ALWIN designs, builds, and installs the system to fit your project.') }}</p>
+          <h1 id="hero-title">{{ PublicLanguage::text('درب آکاردئونی آلوین', 'ALWIN folding doors') }}</h1>
+          <p class="hero-summary">{{ PublicLanguage::text('بازشوی عریض، ساخت سفارشی.', 'Wide openings. Made to measure.') }}</p>
         </div>
         <section class="hero-assistant" aria-labelledby="hero-assistant-title">
           <div class="hero-assistant-head">
@@ -58,8 +59,6 @@
           </div>
         </section>
       </div>
-    </div>
-    </div>
     <div class="service-strip" aria-label="{{ PublicLanguage::text('خدمات آلوین', 'ALWIN services') }}">
       <div><i class="service-icon measure" aria-hidden="true"></i><span>{{ PublicLanguage::text('بازدید و اندازه‌گیری', 'Site visit and measurement') }}</span></div>
       <div><i class="service-icon draft" aria-hidden="true"></i><span>{{ PublicLanguage::text('طراحی مطابق ابعاد پروژه', 'Made-to-measure design') }}</span></div>
@@ -188,6 +187,6 @@
   </form>
 </dialog>
 <script src="{{ asset('assets/homepage/home.js') }}?v=9" defer></script>
-<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=2" defer></script>
+<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=3" defer></script>
 </body>
 </html>

@@ -331,9 +331,9 @@
   }
 
   .public-header__inner {
-    grid-template-columns: auto auto minmax(0, 1fr) auto;
-    grid-template-areas: "language quote search brand";
-    max-width: 1240px;
+    grid-template-columns: auto auto 1fr minmax(180px, 304px) auto;
+    grid-template-areas: "language quote . search brand";
+    max-width: none;
   }
 
   .public-header__brand { width: 150px; }
@@ -351,8 +351,8 @@
 
 @media (min-width: 900px) {
   .public-header__inner {
-    grid-template-columns: auto auto auto minmax(0, 1fr) auto;
-    grid-template-areas: "language quote alvino search brand";
+    grid-template-columns: auto auto auto 1fr minmax(180px, 304px) auto;
+    grid-template-areas: "language quote alvino . search brand";
   }
 
   .public-header__alvino {
