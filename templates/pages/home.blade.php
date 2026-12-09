@@ -10,7 +10,7 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=23">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=24">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=13">
@@ -36,8 +36,6 @@
         </svg>
         <span>{{ PublicLanguage::text('باز کردن درب', 'Open doors') }}</span>
       </button>
-    </div>
-    </div>
       <div class="hero-foreground">
         <div class="hero-copy">
           <h1 id="hero-title">{{ PublicLanguage::text('درب آکاردئونی آلوین', 'ALWIN folding doors') }}</h1>
@@ -59,6 +57,8 @@
           </div>
         </section>
       </div>
+    </div>
+    </div>
     <div class="service-strip" aria-label="{{ PublicLanguage::text('خدمات آلوین', 'ALWIN services') }}">
       <div><i class="service-icon measure" aria-hidden="true"></i><span>{{ PublicLanguage::text('بازدید و اندازه‌گیری', 'Site visit and measurement') }}</span></div>
       <div><i class="service-icon draft" aria-hidden="true"></i><span>{{ PublicLanguage::text('طراحی مطابق ابعاد پروژه', 'Made-to-measure design') }}</span></div>
@@ -187,6 +187,6 @@
   </form>
 </dialog>
 <script src="{{ asset('assets/homepage/home.js') }}?v=9" defer></script>
-<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=3" defer></script>
+<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=4" defer></script>
 </body>
 </html>

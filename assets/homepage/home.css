@@ -531,20 +531,20 @@ button,.button {border-radius:999px}
   display:block;
   width:100%;
   min-height:0;
-  height:calc(var(--public-header-height) + clamp(290px, 62svh, 650px));
+  height:auto;
   margin:0;
-  padding:0;
+  padding:var(--public-header-height) 0 0;
   border:0;
   border-radius:0;
   box-shadow:none;
 }
 .hero-track[data-pinned] .hero-main {position:sticky;top:0}
 .hero-main[data-motion-hero] .hero-media {
-  position:absolute;
-  inset:var(--public-header-height) 0 0;
+  position:relative;
+  inset:auto;
   z-index:0;
   width:100%;
-  height:auto;
+  height:clamp(280px, 53svh, 650px);
   aspect-ratio:auto;
   margin:0;
   border-radius:0;
@@ -565,22 +565,22 @@ button,.button {border-radius:999px}
   flex-wrap:wrap;
   align-items:center;
   justify-content:space-between;
-  gap:20px;
+  gap:16px;
   max-width:1300px;
   margin-inline:auto;
-  padding:clamp(22px, 4vw, 48px) max(16px, var(--public-header-edge));
+  padding:clamp(16px, 2.4vw, 28px) max(16px, var(--public-header-edge));
 }
-.hero-foreground .hero-copy {width:auto;max-width:100%;padding:0;background:none;color:var(--alwin-ink)}
+.hero-foreground .hero-copy {width:auto;max-width:100%;padding:0;background:none;color:var(--alwin-white)}
 .hero-foreground .hero-copy::after {display:none}
 .hero-foreground #hero-title {
   margin:0;
-  font-size:clamp(1.5rem, 4.5vw, 3rem);
+  font-size:clamp(1.45rem, 4.4vw, 2.6rem);
   line-height:1.35;
   letter-spacing:normal;
 }
 .hero-foreground .hero-summary {
   margin-block-start:5px;
-  color:var(--alwin-muted);
+  color:var(--alwin-ice);
   font-size:clamp(.875rem, 2vw, 1.05rem);
   text-shadow:none;
 }

@@ -340,7 +340,7 @@
     reduce.addEventListener("change", updateMode);
   }
 
-  const inlineAssistant = track.parentElement.querySelector(".hero-assistant");
+  const inlineAssistant = hero.querySelector(".hero-assistant");
   if (inlineAssistant && "IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
       document.body.toggleAttribute("data-inline-alvino-visible", entry.intersectionRatio >= .72);
