@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=22">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=7">
+<link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=8">
 </head>
 <body id="top" data-alvino-endpoint="{{ url('/api/v1/alvino') }}">
 <a class="skip" href="#content">{{ PublicLanguage::text('رفتن به محتوا', 'Skip to content') }}</a>
@@ -186,7 +186,7 @@
     <div class="dialog-actions"><button class="button primary" type="submit">{{ PublicLanguage::text('بازکردن برنامه ایمیل', 'Open email app') }} <span aria-hidden="true" class="diag-arrow"></span></button><a class="text-link" href="/products">{{ PublicLanguage::text('محاسبه‌گر سایت آلوین', 'ALWIN estimate calculator') }} <span aria-hidden="true" class="diag-arrow out"></span></a></div>
   </form>
 </dialog>
-<script src="{{ asset('assets/homepage/home.js') }}?v=8" defer></script>
+<script src="{{ asset('assets/homepage/home.js') }}?v=9" defer></script>
 <script src="{{ asset('assets/homepage/hero-fold.js') }}?v=2" defer></script>
 </body>
 </html>
