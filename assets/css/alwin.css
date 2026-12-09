@@ -1,13 +1,6 @@
 /* Alwin — brand colors, Persian fonts, RTL, preloader, pricing wizard */
 
-/* ─── Alwinco brand palette ─── */
 :root {
-  --alwin-primary: rgb(0, 67, 133);       /* main brand blue */
-  --alwin-blue: rgb(18, 149, 211);        /* light blue accent */
-  --alwin-green: rgb(0, 167, 33);         /* green accent */
-  --alwin-gray: rgb(168, 169, 172);
-  --alwin-gray-light: rgb(238, 238, 239);
-
   /* Override Redox template accents */
   --theme: var(--alwin-primary);
   --action: var(--alwin-blue);

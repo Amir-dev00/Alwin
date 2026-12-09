@@ -25,7 +25,7 @@
   overflow: hidden;
   border: 1px solid #d2e7eea8;
   border-radius: 999px;
-  background: linear-gradient(140deg, #183d50ea, #0f2a40f0 74%);
+  background: linear-gradient(140deg, rgb(var(--alwin-primary-rgb) / .95), rgb(var(--alwin-navy-rgb) / .96) 74%);
   box-shadow: 0 12px 32px #0f263d58, inset 0 1px 0 #d8f8ff4b;
   -webkit-backdrop-filter: blur(23px) saturate(1.4);
   backdrop-filter: blur(23px) saturate(1.4);
@@ -43,7 +43,7 @@
   min-height: 45px;
   padding: 3px 0;
   border-radius: 999px;
-  color: #d9edf5;
+  color: var(--alwin-ice);
   font-family: Vazirmatn, Tahoma, Arial, sans-serif;
   font-size: clamp(.65rem, 2.7vw, .74rem);
   font-weight: 720;
@@ -55,18 +55,18 @@
 }
 
 .dock > a:is(:hover, [data-tour-target]) {
-  background: #84c9dd29;
+  background: rgb(var(--alwin-blue-rgb) / .28);
   color: #fff;
 }
 
 .dock > a[aria-current] {
   color: #fff;
-  background: linear-gradient(140deg, #4a8ba678, #2d617d83);
+  background: linear-gradient(140deg, var(--alwin-hover), var(--alwin-primary));
   box-shadow: inset 0 1px 0 #c5f9ff72;
 }
 
 .dock > a:focus-visible {
-  outline: 2px solid #a1e6f7;
+  outline: 2px solid var(--alwin-ice);
   outline-offset: -3px;
 }
 
@@ -162,13 +162,13 @@ html[lang="fa"] .alwin-public-inner .progress-wrap {
 .alwin-footer__estimate {
   margin-top: 14px;
   padding: 8px 15px;
-  border: 1px solid #7898a8;
+  border: 1px solid var(--alwin-blue);
   border-radius: 999px;
   color: inherit;
   background: transparent;
 }
 
-.alwin-footer__estimate:hover { background: #7898a826; }
+.alwin-footer__estimate:hover { background: rgb(var(--alwin-blue-rgb) / .15); }
 
 @media (min-width: 661px) {
   .quick-bar > .dock { gap: 4px; padding: 5px; }

@@ -32,24 +32,24 @@
   justify-content: center;
   min-width: 0;
   min-height: 44px;
-  border: 1px solid #bddae84f;
+  border: 1px solid var(--alwin-line);
   border-radius: 14px;
-  background: linear-gradient(155deg, #24485af2, #102b3bfa 82%);
-  color: #f3fbff;
+  background: #fff;
+  color: var(--alwin-primary);
   box-shadow: 0 4px 14px #0a1b3429;
   text-decoration: none;
   pointer-events: auto;
 }
 
 .public-header__control:is(a):hover {
-  background: #23485d;
-  color: #fff;
+  background: var(--alwin-tint);
+  color: var(--alwin-primary);
 }
 
 .public-header a:focus-visible,
 .public-header button:focus-visible,
 .public-header__search-field:focus-within {
-  outline: 2px solid #89ddf5;
+  outline: 2px solid var(--alwin-blue);
   outline-offset: 2px;
 }
 
@@ -65,24 +65,23 @@
   height: auto;
   aspect-ratio: 4 / 1;
   object-fit: contain;
-  filter: brightness(0) invert(1);
 }
 
 .public-header__quote {
   grid-area: quote;
   gap: 4px;
   padding-inline: 8px;
-  background: #ade4eb;
-  border-color: #c8f2f6;
-  color: #092a38;
+  background: var(--alwin-primary);
+  border-color: var(--alwin-primary);
+  color: #fff;
   font-size: .73rem;
   font-weight: 800;
   white-space: nowrap;
 }
 
 .public-header__quote:is(a):hover {
-  background: #d1f7fb;
-  color: #092a38;
+  background: var(--alwin-hover);
+  color: #fff;
 }
 
 .public-header__quote svg,
@@ -122,12 +121,12 @@
   outline: 0;
   appearance: none;
   background: transparent;
-  color: #f3fbff;
+  color: var(--alwin-primary);
   font: inherit;
   font-size: .83rem;
 }
 
-.public-header__search input::placeholder { color: #d2e3ea; }
+.public-header__search input::placeholder { color: var(--alwin-muted); }
 
 .public-header__search button {
   display: grid;
@@ -148,7 +147,7 @@
   min-height: 55vh;
   margin-inline: auto;
   padding-block: 32px 85px;
-  color: #132c3b;
+  color: var(--alwin-ink);
 }
 
 .public-search-results h1 { font-size: clamp(1.85rem, 6vw, 3.2rem); }
@@ -163,13 +162,13 @@
   gap: 8px;
   align-items: center;
   padding: 11px 14px;
-  border: 1px solid #cbdde0;
+  border: 1px solid var(--alwin-line);
   border-radius: 12px;
   background: #fff;
-  color: #16394c;
+  color: var(--alwin-primary);
 }
-.public-search-results li a:hover { border-color: #478197; }
-.public-search-results small { color: #496570; }
+.public-search-results li a:hover { border-color: var(--alwin-blue); }
+.public-search-results small { color: var(--alwin-muted); }
 
 .alwin-public-inner #smooth-content { padding-top: var(--public-header-height); }
 
