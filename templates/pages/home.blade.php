@@ -10,7 +10,7 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=35">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=36">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=13">
@@ -64,6 +64,8 @@
       <div><i class="service-icon support" aria-hidden="true"></i><span>{{ PublicLanguage::text('گارانتی و خدمات پس از فروش', 'Warranty and after-sales support') }}</span></div>
     </div>
   </section>
+
+  @include('partials.partners-marquee')
 
   <section class="wrap systems-section" id="systems" aria-labelledby="systems-title">
     <header class="section-head">
@@ -123,17 +125,6 @@
         </a>
       @endforeach
     </div>
-    @if ($partners->isNotEmpty())
-      <div class="clients"><h3>{{ PublicLanguage::english() ? 'Selected clients' : ($blocks['clients_marquee_title'] ?? 'برخی از مشتریان آلوین') }}</h3>
-        <ul aria-label="{{ PublicLanguage::text('مشتریان آلوین', 'ALWIN clients') }}">
-          @foreach ($partners as $partner)
-            @if ($partner->image)
-              <li><img src="{{ $partner->image->publicUrl() }}" alt="{{ $partner->alt_text ?: $partner->name }}" width="180" height="82" loading="lazy"></li>
-            @endif
-          @endforeach
-        </ul>
-      </div>
-    @endif
   </section>
 
   <section class="wrap contact-section" id="contact" aria-labelledby="contact-title">
