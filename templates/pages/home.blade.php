@@ -20,7 +20,7 @@
 <a class="skip" href="#content">{{ PublicLanguage::text('رفتن به محتوا', 'Skip to content') }}</a>
 @include('partials.public-header')
 <main id="content">
-  <section class="hero wrap" aria-labelledby="hero-title">
+  <section class="hero" aria-labelledby="hero-title">
     <div class="hero-track" id="fold-track">
     <div class="hero-main" id="fold-hero" data-motion-hero>
       <figure class="hero-media" id="fold-view">
@@ -51,7 +51,7 @@
       </div>
     </div>
     </div>
-    <div class="service-strip" aria-label="{{ PublicLanguage::text('خدمات آلوین', 'ALWIN services') }}">
+    <div class="service-strip wrap" aria-label="{{ PublicLanguage::text('خدمات آلوین', 'ALWIN services') }}">
       <div><i class="service-icon measure" aria-hidden="true"></i><span>{{ PublicLanguage::text('بازدید و اندازه‌گیری', 'Site visit and measurement') }}</span></div>
       <div><i class="service-icon draft" aria-hidden="true"></i><span>{{ PublicLanguage::text('طراحی مطابق ابعاد پروژه', 'Made-to-measure design') }}</span></div>
       <div><i class="service-icon install" aria-hidden="true"></i><span>{{ PublicLanguage::text('ساخت و نصب تخصصی', 'Manufacture and installation') }}</span></div>
