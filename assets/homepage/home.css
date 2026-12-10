@@ -606,6 +606,11 @@ html.alwin-home {
   --hero-top:var(--public-header-height);
   margin-block-start:var(--hero-top);
 }
+.hero-track {
+  width:100%;
+  border-radius:0 0 16px 16px;
+  background:var(--alwin-tint);
+}
 .hero-track[data-pinned]::after {
   content:"";
   display:block;
@@ -617,13 +622,13 @@ html.alwin-home {
   display:flex;
   flex-direction:column;
   align-items:stretch;
+  width:100%;
   gap:clamp(10px,1.3vw,18px);
   min-height:0;
   max-height:max(390px,calc(100svh - var(--hero-top) - var(--dock-height) - var(--dock-edge) - 10px));
-  padding:clamp(8px,1vw,14px);
-  padding-right:clamp(3px,.3vw,5px);
-  border:1px solid var(--alwin-line);
-  border-radius:16px;
+  padding:0 0 clamp(8px,1vw,14px);
+  border:0;
+  border-radius:0 0 16px 16px;
   background:var(--alwin-tint);
   box-shadow:none;
 }
@@ -631,9 +636,9 @@ html.alwin-home {
 .hero-visual {
   display:grid;
   place-items:stretch center;
+  width:100%;
   aspect-ratio:3 / 2;
   min-height:max(110px,26vw);
-  border-radius:12px;
   background:var(--alwin-tint);
 }
 .hero-main[data-motion-hero] .hero-media {
@@ -644,7 +649,7 @@ html.alwin-home {
   height:auto;
   aspect-ratio:auto;
   overflow:hidden;
-  border-radius:12px;
+  border-radius:0;
   transform:scaleX(-1);
 }
 .hero-main[data-motion-hero] .hero-media img {object-position:center;transform:none}
@@ -688,7 +693,7 @@ html.alwin-home {
   align-items:center;
   justify-content:space-between;
   gap:clamp(10px,1.5vw,20px);
-  padding-inline:clamp(4px,1vw,12px);
+  padding-inline:clamp(12px,2vw,26px);
 }
 .hero-foreground .hero-copy {
   align-self:start;
