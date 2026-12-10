@@ -366,7 +366,7 @@
 /* Equal footprints for header actions; the editable search field has its own width. */
 .public-header__inner { --public-header-action-width: 70px; }
 
-.public-header :is(.public-header__language, .public-header__quote, .public-header__alvino, .public-header__mobile-search > summary) {
+.public-header :is(.public-header__language, .public-header__quote, .public-header__mobile-search > summary) {
   box-sizing: border-box;
   width: var(--public-header-action-width);
   height: var(--public-header-control);
@@ -398,10 +398,11 @@
 }
 
 @media (min-width: 900px) {
-  .public-header .public-header__alvino {
+  .public-header__alvino {
     width:max-content;
     min-width:var(--public-header-action-width);
     padding-inline:12px;
+    border-radius:var(--alwin-control-radius, 999px);
     white-space:nowrap;
   }
 }
