@@ -10,7 +10,7 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=29">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=30">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=13">
@@ -24,7 +24,7 @@
     <div class="hero-track" id="fold-track">
     <div class="hero-main" id="fold-hero" data-motion-hero>
       <figure class="hero-media" id="fold-view">
-        <img id="hero-photo" src="{{ asset('assets/homepage/hero-coast.webp') }}?v=2" alt="{{ PublicLanguage::text('فضای داخلی رو به تراس سنگی و ساحل', 'Interior opening onto a stone terrace and beach') }}" width="1536" height="1024" fetchpriority="high">
+        <img id="hero-photo" src="{{ asset('assets/homepage/hero-coast.webp') }}?v=3" alt="{{ PublicLanguage::text('فضای داخلی رو به تراس سنگی و ساحل', 'Interior opening onto a stone terrace and beach') }}" width="1536" height="1024" fetchpriority="high">
         <canvas id="fold-canvas" width="1536" height="1024" aria-hidden="true"></canvas>
         <figcaption><span>{{ PublicLanguage::text('درب آکاردئونی آلومینیومی', 'Aluminium folding door') }}</span><bdi lang="en" dir="ltr">FOLDING SYSTEM</bdi></figcaption>
       </figure>
@@ -139,9 +139,6 @@
 </footer>
 
 @include('partials.public-dock')
-<button class="assistant-launch" id="assistant-launch" type="button" aria-label="{{ PublicLanguage::text('باز کردن گفت‌وگو با آلوینو', 'Open Alvino chat') }}" aria-expanded="false" aria-controls="assistant-panel" hidden>
-  <span class="frame-avatar launch-avatar" aria-hidden="true">@include('pages.home-avatar')</span><span class="assistant-launch-label">{{ PublicLanguage::text('آلوینو', 'Alvino') }}</span>
-</button>
 <aside class="assistant-panel" id="assistant-panel" aria-labelledby="assistant-title" hidden>
   <header class="assistant-header">
     <span class="frame-avatar panel-avatar" aria-hidden="true">@include('pages.home-avatar')</span>
@@ -178,7 +175,7 @@
     <div class="dialog-actions"><button class="button primary" type="submit">{{ PublicLanguage::text('بازکردن برنامه ایمیل', 'Open email app') }} <span aria-hidden="true" class="diag-arrow"></span></button><a class="text-link" href="/products">{{ PublicLanguage::text('محاسبه‌گر سایت آلوین', 'ALWIN estimate calculator') }} <span aria-hidden="true" class="diag-arrow out"></span></a></div>
   </form>
 </dialog>
-<script src="{{ asset('assets/homepage/home.js') }}?v=9" defer></script>
-<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=7" defer></script>
+<script src="{{ asset('assets/homepage/home.js') }}?v=10" defer></script>
+<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=8" defer></script>
 </body>
 </html>

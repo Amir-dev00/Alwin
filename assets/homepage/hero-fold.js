@@ -13,6 +13,7 @@
   const aperture = { left: 259 / 1536, right: 1190 / 1536, top: 217 / 1024, bottom: 727 / 1024 };
   const corners = [[0, 0], [1, 0], [1, 1], [0, 1]];
   const triangles = [0, 1, 2, 0, 2, 3];
+  const pull = { u: .91, v: .58, halfLength: .062 };
   const clamp = value => Math.min(1, Math.max(0, value));
   const ease = value => value * value * (3 - 2 * value);
 
@@ -36,6 +37,8 @@
       const [left, near] = hinge(index + 1);
       return {
         bearing: index % 2 ? -angle : angle,
+        // The free leaf sits on the right after the scene is mirrored.
+        hasPull: index === count - 1,
         points: [
           [right, aperture.top, far], [left, aperture.top, near],
           [left, aperture.bottom, near], [right, aperture.bottom, far],
@@ -96,6 +99,7 @@
     uniform mediump vec2 uSize;
     uniform vec4 uPhoto;
     uniform float uAngle;
+    uniform float uHasPull;
     varying mediump vec2 vUV;
     void main() {
       vec2 frag = vec2(gl_FragCoord.x, uSize.y - gl_FragCoord.y);
@@ -115,7 +119,12 @@
       float hinge = (1.0 - smoothstep(.012, .026, vUV.x)) *
         max(1.0 - smoothstep(.016, .025, abs(vUV.y - .19)), 1.0 - smoothstep(.016, .025, abs(vUV.y - .79)));
       metal = mix(metal, vec3(.43, .37, .30), hinge * .66);
-      gl_FragColor = vec4(mix(glass, metal, frame), 1.0);
+      float pullX = abs(vUV.x - ${pull.u});
+      float pullY = abs(vUV.y - ${pull.v});
+      float grip = (1.0 - smoothstep(.016, .025, pullX)) *
+        (1.0 - smoothstep(${pull.halfLength}, ${pull.halfLength + .007}, pullY)) * uHasPull;
+      vec3 gripMetal = mix(vec3(.09, .09, .085), vec3(.46, .43, .37), 1.0 - smoothstep(.003, .016, pullX));
+      gl_FragColor = vec4(mix(mix(glass, metal, frame), gripMetal, grip), 1.0);
     }
   `;
 
@@ -139,6 +148,7 @@
     const size = gl.getUniformLocation(program, "uSize");
     const photoUniform = gl.getUniformLocation(program, "uPhoto");
     const angle = gl.getUniformLocation(program, "uAngle");
+    const hasPull = gl.getUniformLocation(program, "uHasPull");
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, photo);
@@ -178,6 +188,7 @@
             vertices.set(corners[index], offset * 5 + 3);
           });
           gl.uniform1f(angle, leaf.bearing);
+          gl.uniform1f(hasPull, Number(leaf.hasPull));
           gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.DYNAMIC_DRAW);
           gl.drawArrays(gl.TRIANGLES, 0, 6);
         }
@@ -216,6 +227,24 @@
           ctx.lineWidth *= .3;
           ctx.strokeStyle = "#64737a";
           ctx.stroke();
+          if (leaf.hasPull) {
+            const [right, left] = leaf.points;
+            const x = right[0] + (left[0] - right[0]) * pull.u;
+            const depth = right[2] + (left[2] - right[2]) * pull.u;
+            const y = v => aperture.top + (aperture.bottom - aperture.top) * v;
+            const start = project([x, y(pull.v - pull.halfLength), depth], rect);
+            const end = project([x, y(pull.v + pull.halfLength), depth], rect);
+            ctx.beginPath();
+            ctx.moveTo(start[0], start[1]);
+            ctx.lineTo(end[0], end[1]);
+            ctx.lineCap = "round";
+            ctx.lineWidth = Math.max(2, rect.width * .004);
+            ctx.strokeStyle = "#191817";
+            ctx.stroke();
+            ctx.lineWidth *= .38;
+            ctx.strokeStyle = "#79746a";
+            ctx.stroke();
+          }
           ctx.restore();
         }
       },
@@ -311,13 +340,6 @@
     }).observe(view);
     wide.addEventListener("change", updateMode);
     reduce.addEventListener("change", updateMode);
-  }
-
-  const inlineAssistant = hero.querySelector(".hero-assistant");
-  if (inlineAssistant && "IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => {
-      document.body.toggleAttribute("data-inline-alvino-visible", entry.intersectionRatio >= .72);
-    }, {threshold: .72}).observe(inlineAssistant);
   }
 
   if (photo.complete && photo.naturalWidth) start();
