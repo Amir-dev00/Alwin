@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=39">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=14">
+<link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=15">
 <link rel="stylesheet" href="{{ asset('assets/css/public-controls.css') }}?v=1">
 </head>
 <body id="top" data-alvino-endpoint="{{ url('/api/v1/alvino') }}">
@@ -25,7 +25,9 @@
     <div class="hero-main" id="fold-hero" data-motion-hero>
       <div class="hero-visual">
         <figure class="hero-media" id="fold-view">
-          <img id="hero-photo" src="{{ asset('assets/homepage/hero-coast.webp') }}?v=8" alt="{{ PublicLanguage::text('فضای داخلی رو به تراس سنگی و ساحل', 'Interior opening onto a stone terrace and beach') }}" width="1536" height="676" fetchpriority="high">
+          <img id="hero-photo" src="{{ asset('assets/homepage/hero-coast.webp') }}?v=9"
+            srcset="{{ asset('assets/homepage/hero-coast.webp') }}?v=9 1536w, {{ asset('assets/homepage/hero-coast-hd.webp') }} 3072w"
+            sizes="100vw" alt="{{ PublicLanguage::text('فضای داخلی رو به تراس سنگی و ساحل', 'Interior opening onto a stone terrace and beach') }}" width="1536" height="676" fetchpriority="high">
           <canvas id="fold-canvas" width="1536" height="1024" aria-hidden="true"></canvas>
           <button class="hero-fold-play" type="button" aria-controls="fold-canvas"
             aria-label="{{ PublicLanguage::text('بستن در آکاردئونی', 'Close the folding door') }}"
@@ -173,6 +175,6 @@
   </form>
 </dialog>
 <script src="{{ asset('assets/homepage/home.js') }}?v=10" defer></script>
-<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=12" defer></script>
+<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=13" defer></script>
 </body>
 </html>

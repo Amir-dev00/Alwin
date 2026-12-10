@@ -359,14 +359,6 @@
     color: var(--alwin-primary);
   }
 
-  .public-header__alvino span {
-    min-width:0;
-    white-space:normal;
-    text-align:center;
-    text-wrap:balance;
-    line-height:1.2;
-  }
-
   .public-header__alvino svg { flex:none; }
 }
 
@@ -403,4 +395,13 @@
   .public-header__inner { --public-header-action-width: 114px; }
   .public-header__lang { font-size: 12px; }
   .public-header__quote svg { display: block; }
+}
+
+@media (min-width: 900px) {
+  .public-header .public-header__alvino {
+    width:max-content;
+    min-width:var(--public-header-action-width);
+    padding-inline:12px;
+    white-space:nowrap;
+  }
 }

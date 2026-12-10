@@ -64,7 +64,7 @@
     const photoWidth = element.naturalWidth * scale;
     const photoHeight = element.naturalHeight * scale;
     const excessHeight = Math.max(0, photoHeight - height);
-    // Bias the crop toward the furnishings without cutting off the top rail.
+    // Keep the entire top rail in view as the image fills the frame.
     const cropTop = Math.min(excessHeight * .60, photoHeight * railClearance);
     const verticalPosition = excessHeight ? 100 * cropTop / excessHeight : 50;
     element.style.objectPosition = `50% ${verticalPosition}%`;
@@ -73,7 +73,12 @@
 
   function resize(surface) {
     const {width, height} = view.getBoundingClientRect();
-    const scale = Math.min(devicePixelRatio || 1, 1.65, Math.sqrt(2300000 / Math.max(1, width * height)));
+    const scale = Math.min(
+      devicePixelRatio || 1,
+      3,
+      Math.sqrt(7500000 / Math.max(1, width * height)),
+      4096 / Math.max(1, width, height),
+    );
     const pixelWidth = Math.max(1, Math.round(width * scale));
     const pixelHeight = Math.max(1, Math.round(height * scale));
     if (surface.width !== pixelWidth) surface.width = pixelWidth;
@@ -92,7 +97,7 @@
   const vertexSource = `
     attribute vec3 aPoint;
     attribute vec2 aUV;
-    uniform mediump vec2 uSize;
+    uniform vec2 uSize;
     varying mediump vec2 vUV;
 
     void main() {
@@ -110,13 +115,13 @@
     precision mediump float;
     #endif
     uniform sampler2D uScene;
-    uniform mediump vec2 uSize;
+    uniform vec2 uRasterSize;
     uniform vec4 uPhoto;
     uniform float uAngle;
     uniform float uHasPull;
     varying mediump vec2 vUV;
     void main() {
-      vec2 frag = vec2(gl_FragCoord.x, uSize.y - gl_FragCoord.y);
+      vec2 frag = vec2(gl_FragCoord.x, uRasterSize.y - gl_FragCoord.y);
       vec2 uv = (frag - uPhoto.xy) / uPhoto.zw;
       float side = min(vUV.x, 1.0 - vUV.x);
       float end = min(vUV.y, 1.0 - vUV.y);
@@ -160,12 +165,12 @@
     gl.useProgram(program);
 
     const size = gl.getUniformLocation(program, "uSize");
+    const rasterSize = gl.getUniformLocation(program, "uRasterSize");
     const photoUniform = gl.getUniformLocation(program, "uPhoto");
     const angle = gl.getUniformLocation(program, "uAngle");
     const hasPull = gl.getUniformLocation(program, "uHasPull");
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, photo);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -187,10 +192,14 @@
     surface.addEventListener("webglcontextlost", useCanvas, {once: true});
 
     return {
+      uploadPhoto() {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, photo);
+      },
       resize() {
         rect = resize(surface);
         gl.viewport(0, 0, surface.width, surface.height);
         gl.uniform2f(size, surface.width, surface.height);
+        gl.uniform2f(rasterSize, surface.width, surface.height);
         gl.uniform4f(photoUniform, rect.x, rect.y, rect.width, rect.height);
       },
       draw(open) {
@@ -335,6 +344,7 @@
     if (!renderer) return;
 
     hero.setAttribute("data-fold-ready", "");
+    renderer.uploadPhoto?.();
     renderer.resize();
     updateMode();
     play.hidden = false;
@@ -363,6 +373,16 @@
     reduce.addEventListener("change", updateMode);
   }
 
+  photo.addEventListener("load", () => {
+    if (!renderer) {
+      start();
+      return;
+    }
+
+    // A different responsive image may be selected after resizing or zooming.
+    renderer.uploadPhoto?.();
+    renderer.resize();
+    renderer.draw(progress);
+  });
   if (photo.complete && photo.naturalWidth) start();
-  else photo.addEventListener("load", start, {once: true});
 })();
