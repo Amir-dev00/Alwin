@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=39">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=13">
+<link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=14">
 <link rel="stylesheet" href="{{ asset('assets/css/public-controls.css') }}?v=1">
 </head>
 <body id="top" data-alvino-endpoint="{{ url('/api/v1/alvino') }}">
@@ -42,7 +42,7 @@
         <section class="hero-assistant" aria-labelledby="hero-assistant-title">
           <div class="hero-assistant-head">
             <span class="frame-avatar hero-avatar" aria-hidden="true">@include('pages.home-avatar')</span>
-            <div class="hero-assistant-intro"><h2 id="hero-assistant-title">{{ PublicLanguage::text('دستیار آلوینو', 'Alvino AI') }}</h2><p>{{ PublicLanguage::text('راهنمای آلوین برای انتخاب سیستم و استعلام', 'ALWIN’s product and quotation guide') }}</p></div>
+            <div class="hero-assistant-intro"><h2 id="hero-assistant-title">{{ PublicLanguage::text('دستیار هوش مصنوعی آلوینو', 'Alvino AI') }}</h2><p>{{ PublicLanguage::text('راهنمای آلوین برای انتخاب سیستم و استعلام', 'ALWIN’s product and quotation guide') }}</p></div>
           </div>
           <form class="hero-composer" id="hero-assistant-form" hidden>
             <label class="sr-only" for="hero-assistant-input">{{ PublicLanguage::text('سؤال شما از آلوینو', 'Your question for Alvino') }}</label>
@@ -139,7 +139,7 @@
 <aside class="assistant-panel" id="assistant-panel" aria-labelledby="assistant-title" hidden>
   <header class="assistant-header">
     <span class="frame-avatar panel-avatar" aria-hidden="true">@include('pages.home-avatar')</span>
-    <div><h2 id="assistant-title">{{ PublicLanguage::text('آلوینو، دستیار آلوین', 'Alvino, the ALWIN assistant') }}</h2><p id="assistant-mode">{{ PublicLanguage::text('راهنمای محصولات و استعلام', 'Products and quotations') }}</p></div>
+    <div><h2 id="assistant-title">{{ PublicLanguage::text('دستیار هوش مصنوعی آلوینو', 'Alvino, the ALWIN assistant') }}</h2><p id="assistant-mode">{{ PublicLanguage::text('راهنمای محصولات و استعلام', 'Products and quotations') }}</p></div>
     <button class="assistant-close" type="button" id="assistant-close" aria-label="{{ PublicLanguage::text('بستن دستیار', 'Close assistant') }}">×</button>
   </header>
   <div class="assistant-content">

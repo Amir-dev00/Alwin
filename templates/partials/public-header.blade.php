@@ -30,7 +30,7 @@
       <a class="public-header__alvino" href="{{ route('home', ['chat' => 'alvino'], absolute: false) }}"
         @if($home) data-alvino-header aria-controls="assistant-panel" aria-expanded="false" @endif>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.8 9l5.7 2-5.7 1.9L12 18.5l-1.9-5.6L4.5 11l5.6-2L12 3.5ZM19 15v5m-2.5-2.5h5"/></svg>
-        <span>{{ PublicLanguage::text('دستیار آلوینو', 'Alvino AI') }}</span>
+        <span>{{ PublicLanguage::text('دستیار هوش مصنوعی آلوینو', 'Alvino AI') }}</span>
       </a>
       <a class="public-header__quote{{ $home ? ' quote-trigger' : '' }}" href="{{ route('contact', absolute: false) }}" aria-label="{{ PublicLanguage::text('استعلام قیمت', 'Get a quote') }}">
         <span class="public-header__quote-full">{{ PublicLanguage::text('استعلام قیمت', 'Get a quote') }}</span>
