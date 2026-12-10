@@ -8,11 +8,9 @@
   const view = hero.querySelector(".hero-media");
   const photo = view.querySelector("img");
   let canvas = view.querySelector("canvas");
-  const toggle = hero.querySelector("[data-fold-toggle]");
-  const label = toggle.querySelector("span");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const wide = matchMedia("(min-width: 800px) and (min-height: 640px) and (pointer: fine)");
-  const aperture = { left: 254 / 1536, right: 1197 / 1536, top: 210 / 1024, bottom: 728 / 1024 };
+  const aperture = { left: 259 / 1536, right: 1190 / 1536, top: 217 / 1024, bottom: 727 / 1024 };
   const corners = [[0, 0], [1, 0], [1, 1], [0, 1]];
   const triangles = [0, 1, 2, 0, 2, 3];
   const clamp = value => Math.min(1, Math.max(0, value));
@@ -23,36 +21,34 @@
   let target = 0;
   let frame = 0;
   let lastTime = 0;
-  let manual = false;
-  let manualScrollY = 0;
 
-  // Alternate track and floating hinges. Every leaf retains its width as the concertina closes.
+  // Alternate track and floating hinges, folding the leaves toward the terrace.
   function leaves(open) {
     const count = 6;
-    const angle = open * Math.PI * .468;
+    const angle = open * Math.PI * .454;
     const width = (aperture.right - aperture.left) / count;
     const travel = Math.cos(angle) * width;
     const depth = Math.sin(angle) * width;
-    const hinge = index => [aperture.right - (count - index) * travel, index % 2 ? depth : 0];
-    return Array.from({length: count}, (_, index) => {
-      const [left, near] = hinge(index);
-      const [right, far] = hinge(index + 1);
+    const hinge = index => [aperture.right - index * travel, index % 2 ? depth : 0];
+    return Array.from({length: count}, (_, offset) => {
+      const index = count - 1 - offset;
+      const [right, far] = hinge(index);
+      const [left, near] = hinge(index + 1);
       return {
         bearing: index % 2 ? -angle : angle,
-        handle: index === 0,
         points: [
-          [left, aperture.top, near], [right, aperture.top, far],
-          [right, aperture.bottom, far], [left, aperture.bottom, near],
+          [right, aperture.top, far], [left, aperture.top, near],
+          [left, aperture.bottom, near], [right, aperture.bottom, far],
         ],
       };
     });
   }
 
   function project([x, y, depth], photoRect) {
-    const w = 1 + depth * 1.75;
+    const w = 1 + depth * 1.45;
     return [
-      photoRect.x + (.49 + (x - .49) / w) * photoRect.width,
-      photoRect.y + (.46 + (y - .46) / w) * photoRect.height,
+      photoRect.x + (.505 + (x - .505) / w) * photoRect.width,
+      photoRect.y + (.49 + (y - .49) / w) * photoRect.height,
       w,
     ];
   }
@@ -99,38 +95,27 @@
     uniform sampler2D uScene;
     uniform mediump vec2 uSize;
     uniform vec4 uPhoto;
-    uniform float uBearing;
-    uniform float uHandle;
+    uniform float uAngle;
     varying mediump vec2 vUV;
-
     void main() {
       vec2 frag = vec2(gl_FragCoord.x, uSize.y - gl_FragCoord.y);
-      vec2 photoUV = (frag - uPhoto.xy) / uPhoto.zw;
-      float bearing = sin(uBearing);
-      vec3 scene = texture2D(uScene, photoUV + vec2(bearing * .0026, -.0009)).rgb;
-
+      vec2 uv = (frag - uPhoto.xy) / uPhoto.zw;
       float side = min(vUV.x, 1.0 - vUV.x);
       float end = min(vUV.y, 1.0 - vUV.y);
-      float edge = min(side, end * 2.95);
-      float frame = 1.0 - smoothstep(.032, .046, edge);
-      float reveal = smoothstep(.007, .016, edge) * (1.0 - smoothstep(.023, .039, edge));
-      float gasket = smoothstep(.034, .045, edge) * (1.0 - smoothstep(.047, .065, edge));
-
-      float sky = 1.0 - smoothstep(.01, .78, vUV.y);
-      float glintAxis = vUV.x + vUV.y * .60 + bearing * .36;
-      float glint = smoothstep(.17, .32, glintAxis) * (1.0 - smoothstep(.40, .79, glintAxis));
-      float grazing = abs(bearing);
-      vec3 glass = scene * mix(vec3(.82, .88, .91), vec3(.63, .73, .81), grazing * .58);
-      glass += vec3(.18, .24, .28) * (.13 * sky + glint * (.07 + grazing * .16));
-      glass *= 1.0 - gasket * .41;
-
-      vec3 aluminum = mix(vec3(.074, .085, .092), vec3(.25, .26, .25), reveal * (.54 + .46 * sky));
-      float handleX = 1.0 - smoothstep(.012, .023, abs(vUV.x - .10));
-      float handleY = 1.0 - smoothstep(.05, .061, abs(vUV.y - .59));
-      float handle = handleX * handleY * uHandle;
-      vec3 finish = mix(glass, aluminum, frame);
-      finish = mix(finish, mix(vec3(.075, .082, .084), vec3(.36, .37, .35), handleX), handle);
-      gl_FragColor = vec4(finish, 1.0);
+      float frame = 1.0 - min(smoothstep(.031, .055, side), smoothstep(.012, .022, end));
+      float glassEdge = max(1.0 - smoothstep(.052, .086, side), 1.0 - smoothstep(.023, .038, end));
+      vec2 refraction = vec2(sin(uAngle) * .009, -.001);
+      vec3 scene = texture2D(uScene, uv + refraction).rgb;
+      vec3 glass = scene * vec3(.79, .86, .90) + vec3(.022, .042, .055);
+      float reflection = smoothstep(.14, .18, vUV.x + vUV.y * .51) * (1.0 - smoothstep(.24, .46, vUV.x + vUV.y * .51));
+      glass += reflection * vec3(.053, .074, .088);
+      glass = mix(glass, glass * .82, glassEdge * .47);
+      float bevel = smoothstep(.005, .014, side) * (1.0 - smoothstep(.022, .036, side));
+      vec3 metal = vec3(.092, .087, .077) + bevel * vec3(.145, .124, .093);
+      float hinge = (1.0 - smoothstep(.012, .026, vUV.x)) *
+        max(1.0 - smoothstep(.016, .025, abs(vUV.y - .19)), 1.0 - smoothstep(.016, .025, abs(vUV.y - .79)));
+      metal = mix(metal, vec3(.43, .37, .30), hinge * .66);
+      gl_FragColor = vec4(mix(glass, metal, frame), 1.0);
     }
   `;
 
@@ -153,8 +138,7 @@
 
     const size = gl.getUniformLocation(program, "uSize");
     const photoUniform = gl.getUniformLocation(program, "uPhoto");
-    const bearing = gl.getUniformLocation(program, "uBearing");
-    const handle = gl.getUniformLocation(program, "uHandle");
+    const angle = gl.getUniformLocation(program, "uAngle");
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, photo);
@@ -193,8 +177,7 @@
             vertices.set(points[index], offset * 5);
             vertices.set(corners[index], offset * 5 + 3);
           });
-          gl.uniform1f(bearing, leaf.bearing);
-          gl.uniform1f(handle, Number(leaf.handle));
+          gl.uniform1f(angle, leaf.bearing);
           gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.DYNAMIC_DRAW);
           gl.drawArrays(gl.TRIANGLES, 0, 6);
         }
@@ -251,14 +234,13 @@
     } else {
       hero.removeAttribute("data-fold-ready");
       track.removeAttribute("data-pinned");
-      toggle.hidden = true;
     }
   }
 
   function tick(time) {
     const elapsed = lastTime ? Math.min(time - lastTime, 50) : 16;
     lastTime = time;
-    const response = manual || wide.matches ? 170 : 76;
+    const response = wide.matches ? 170 : 76;
     progress += (target - progress) * (1 - Math.exp(-elapsed / response));
     const settled = Math.abs(target - progress) < .001;
     if (settled) progress = target;
@@ -269,8 +251,6 @@
 
   function goTo(open, immediate = false) {
     target = clamp(open);
-    const openEnough = target >= .5;
-    label.textContent = openEnough ? toggle.dataset.closeLabel : toggle.dataset.openLabel;
     if (reduce.matches || immediate) {
       cancelAnimationFrame(frame);
       frame = 0;
@@ -283,20 +263,20 @@
   }
 
   function syncScroll(immediate = false) {
-    if (!renderer || reduce.matches || manual) return;
+    if (!renderer || reduce.matches) return;
     const pinned = track.hasAttribute("data-pinned");
     const distance = pinned
       ? Math.max(1, track.offsetHeight - hero.offsetHeight)
       : Math.min(205, Math.max(132, innerHeight * .22));
     const travelled = ease(clamp(-track.getBoundingClientRect().top / distance));
-    // On touch layouts the leaves start parked at the right jamb and travel left as the door closes.
-    goTo(pinned ? travelled : 1 - travelled, immediate);
+    // The original scene starts open and closes as the visitor scrolls.
+    goTo(1 - travelled, immediate);
   }
 
   function updateMode() {
     if (!renderer) return;
     track.toggleAttribute("data-pinned", wide.matches && !reduce.matches);
-    if (reduce.matches) goTo(manual ? target : 1, true);
+    if (reduce.matches) goTo(1, true);
     else syncScroll(true);
   }
 
@@ -311,22 +291,14 @@
     if (!renderer) return;
 
     hero.setAttribute("data-fold-ready", "");
-    toggle.hidden = false;
     renderer.resize();
     updateMode();
 
-    toggle.addEventListener("click", () => {
-      manual = true;
-      manualScrollY = window.scrollY;
-      goTo(target < .5 ? 1 : 0);
-    });
     let scrollFrame = 0;
     window.addEventListener("scroll", () => {
       if (scrollFrame || reduce.matches) return;
       scrollFrame = requestAnimationFrame(() => {
         scrollFrame = 0;
-        if (track.getBoundingClientRect().bottom < 0 ||
-            (!wide.matches && Math.abs(window.scrollY - manualScrollY) >= 24)) manual = false;
         syncScroll();
       });
     }, {passive: true});
