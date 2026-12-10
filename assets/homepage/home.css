@@ -517,8 +517,11 @@ button,.button {border-radius:999px}
 .assistant-sources a {display:block;max-width:100%;font-size:.73rem;color:var(--alwin-primary);text-decoration:underline;text-underline-offset:2px;word-break:normal;overflow-wrap:anywhere;line-height:1.55}
 
 /* The photo and folding canvas share a frame inside the hero card. */
+html.alwin-home {
+  --public-header-pad:clamp(7px,1vw,10px);
+}
 .hero {
-  --hero-top:calc(var(--public-header-height) + clamp(12px,2vw,24px));
+  --hero-top:var(--public-header-height);
   margin-block-start:var(--hero-top);
 }
 .hero-track[data-pinned]::after {
@@ -549,11 +552,12 @@ button,.button {border-radius:999px}
   inset:auto;
   z-index:0;
   aspect-ratio:3 / 2;
+  max-height:max(180px,calc(100svh - var(--hero-top) - 225px));
   overflow:hidden;
   border-radius:12px;
   transform:scaleX(-1);
 }
-.hero-main[data-motion-hero] .hero-media img {object-position:center;transform:none}
+.hero-main[data-motion-hero] .hero-media img {object-position:50% 46.09375%;transform:none}
 .hero-main[data-motion-hero]::before {display:none}
 .hero-media canvas {
   position:absolute;
@@ -615,7 +619,10 @@ button,.button {border-radius:999px}
 }
 .hero-foreground .hero-questions button:hover {background:var(--alwin-ice)}
 @media (min-width:800px) {
-  .hero-main[data-motion-hero] .hero-media {aspect-ratio:16 / 9}
+  .hero-main[data-motion-hero] .hero-media {
+    aspect-ratio:16 / 9;
+    max-height:max(240px,calc(100svh - var(--hero-top) - 188px));
+  }
 }
 @media (max-width:799px) {
   body[data-inline-alvino-visible] .assistant-launch:not(:focus):not([aria-expanded="true"]) {visibility:hidden}

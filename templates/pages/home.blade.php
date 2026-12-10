@@ -1,6 +1,6 @@
 @php use App\Support\PublicLanguage; @endphp
 <!doctype html>
-<html lang="{{ PublicLanguage::current() }}" dir="{{ PublicLanguage::text('rtl', 'ltr') }}">
+<html class="alwin-home" lang="{{ PublicLanguage::current() }}" dir="{{ PublicLanguage::text('rtl', 'ltr') }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,7 +10,7 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=28">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=29">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=13">
@@ -24,7 +24,7 @@
     <div class="hero-track" id="fold-track">
     <div class="hero-main" id="fold-hero" data-motion-hero>
       <figure class="hero-media" id="fold-view">
-        <img id="hero-photo" src="{{ asset('assets/homepage/hero-scene.webp') }}" alt="{{ PublicLanguage::text('فضای داخلی رو به تراس سنگی و تپه‌های دوردست', 'Interior opening onto a stone terrace and distant hills') }}" width="1536" height="1024" fetchpriority="high">
+        <img id="hero-photo" src="{{ asset('assets/homepage/hero-coast.webp') }}" alt="{{ PublicLanguage::text('فضای داخلی رو به تراس سنگی و ساحل', 'Interior opening onto a stone terrace and beach') }}" width="1536" height="1024" fetchpriority="high">
         <canvas id="fold-canvas" width="1536" height="1024" aria-hidden="true"></canvas>
         <figcaption><span>{{ PublicLanguage::text('درب آکاردئونی آلومینیومی', 'Aluminium folding door') }}</span><bdi lang="en" dir="ltr">FOLDING SYSTEM</bdi></figcaption>
       </figure>
