@@ -521,7 +521,6 @@ button,.button {border-radius:999px}
   --hero-top:calc(var(--public-header-height) + clamp(12px,2vw,24px));
   margin-block-start:var(--hero-top);
 }
-.hero-track {max-width:1020px;margin-inline:auto}
 .hero-track[data-pinned]::after {
   content:"";
   display:block;
@@ -535,7 +534,7 @@ button,.button {border-radius:999px}
   place-items:start center;
   gap:clamp(14px,2vw,24px);
   min-height:0;
-  padding:clamp(12px,2.2vw,24px);
+  padding:clamp(8px,1vw,14px);
   border:1px solid var(--alwin-line);
   border-radius:16px;
   background:var(--alwin-tint);
@@ -543,7 +542,7 @@ button,.button {border-radius:999px}
 }
 .hero-track[data-pinned] .hero-main {position:sticky;top:var(--hero-top)}
 .hero-main[data-motion-hero] .hero-media,.hero-foreground {
-  width:min(100%,900px,85svh);
+  width:100%;
 }
 .hero-main[data-motion-hero] .hero-media {
   position:relative;
@@ -615,6 +614,9 @@ button,.button {border-radius:999px}
   border-color:var(--alwin-line);
 }
 .hero-foreground .hero-questions button:hover {background:var(--alwin-ice)}
+@media (min-width:800px) {
+  .hero-main[data-motion-hero] .hero-media {aspect-ratio:16 / 9}
+}
 @media (max-width:799px) {
   body[data-inline-alvino-visible] .assistant-launch:not(:focus):not([aria-expanded="true"]) {visibility:hidden}
 }
