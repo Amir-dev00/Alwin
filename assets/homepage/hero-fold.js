@@ -8,8 +8,6 @@
   const view = hero.querySelector(".hero-media");
   const photo = view.querySelector("img");
   let canvas = view.querySelector("canvas");
-  const toggle = hero.querySelector("[data-fold-toggle]");
-  const label = toggle.querySelector("span");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const wide = matchMedia("(min-width: 800px) and (min-height: 640px) and (pointer: fine)");
   const aperture = { left: 254 / 1536, right: 1197 / 1536, top: 210 / 1024, bottom: 728 / 1024 };
@@ -23,8 +21,6 @@
   let target = 0;
   let frame = 0;
   let lastTime = 0;
-  let manual = false;
-  let manualScrollY = 0;
 
   // Alternate track and floating hinges. Every leaf retains its width as the concertina closes.
   function leaves(open) {
@@ -251,14 +247,13 @@
     } else {
       hero.removeAttribute("data-fold-ready");
       track.removeAttribute("data-pinned");
-      toggle.hidden = true;
     }
   }
 
   function tick(time) {
     const elapsed = lastTime ? Math.min(time - lastTime, 50) : 16;
     lastTime = time;
-    const response = manual || wide.matches ? 170 : 76;
+    const response = wide.matches ? 170 : 76;
     progress += (target - progress) * (1 - Math.exp(-elapsed / response));
     const settled = Math.abs(target - progress) < .001;
     if (settled) progress = target;
@@ -269,8 +264,6 @@
 
   function goTo(open, immediate = false) {
     target = clamp(open);
-    const openEnough = target >= .5;
-    label.textContent = openEnough ? toggle.dataset.closeLabel : toggle.dataset.openLabel;
     if (reduce.matches || immediate) {
       cancelAnimationFrame(frame);
       frame = 0;
@@ -283,7 +276,7 @@
   }
 
   function syncScroll(immediate = false) {
-    if (!renderer || reduce.matches || manual) return;
+    if (!renderer || reduce.matches) return;
     const pinned = track.hasAttribute("data-pinned");
     const distance = pinned
       ? Math.max(1, track.offsetHeight - hero.offsetHeight)
@@ -296,7 +289,7 @@
   function updateMode() {
     if (!renderer) return;
     track.toggleAttribute("data-pinned", wide.matches && !reduce.matches);
-    if (reduce.matches) goTo(manual ? target : 1, true);
+    if (reduce.matches) goTo(1, true);
     else syncScroll(true);
   }
 
@@ -311,22 +304,14 @@
     if (!renderer) return;
 
     hero.setAttribute("data-fold-ready", "");
-    toggle.hidden = false;
     renderer.resize();
     updateMode();
 
-    toggle.addEventListener("click", () => {
-      manual = true;
-      manualScrollY = window.scrollY;
-      goTo(target < .5 ? 1 : 0);
-    });
     let scrollFrame = 0;
     window.addEventListener("scroll", () => {
       if (scrollFrame || reduce.matches) return;
       scrollFrame = requestAnimationFrame(() => {
         scrollFrame = 0;
-        if (track.getBoundingClientRect().bottom < 0 ||
-            (!wide.matches && Math.abs(window.scrollY - manualScrollY) >= 24)) manual = false;
         syncScroll();
       });
     }, {passive: true});
