@@ -11,8 +11,8 @@
   let canvas = view.querySelector("canvas");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const wide = matchMedia("(min-width: 800px) and (min-height: 640px) and (pointer: fine)");
-  const aperture = { left: 428 / 1536, right: 1048 / 1536, top: 141 / 680, bottom: 483 / 680 };
-  const railClearance = 118 / 680;
+  const aperture = { left: 169 / 1536, right: 1367 / 1536, top: 164 / 676, bottom: 506 / 676 };
+  const railClearance = 136 / 676;
   const corners = [[0, 0], [1, 0], [1, 1], [0, 1]];
   const triangles = [0, 1, 2, 0, 2, 3];
   const pull = { u: .91, v: .58, halfLength: .062 };

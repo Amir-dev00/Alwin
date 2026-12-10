@@ -132,13 +132,17 @@ h1 span{color:var(--alwin-ice)}
   text-align:center;
 }
 .clients__viewport {
-  overflow:hidden;
+  /* The leftward loop must start at the physical left edge in either language. */
+  direction:ltr;
+  display:flex;
+  justify-content:flex-start;
+  overflow:clip;
   container-type:inline-size;
 }
 .clients__track {
   display:flex;
+  flex:none;
   width:max-content;
-  direction:ltr;
 }
 .clients__logos {
   flex:none;
@@ -634,7 +638,7 @@ html.alwin-home {
   display:grid;
   place-items:stretch center;
   width:100%;
-  aspect-ratio:3 / 2;
+  aspect-ratio:2 / 1;
   min-height:max(110px,26vw);
   background:var(--alwin-tint);
 }
@@ -751,7 +755,6 @@ html.alwin-home {
 }
 .hero-foreground .hero-questions button:hover {background:var(--alwin-ice)}
 @media (min-width:800px) {
-  .hero-visual {aspect-ratio:16 / 9}
   .hero-main[data-motion-hero] {
     max-height:max(calc(26vw + 205px),calc(100svh - var(--hero-top) - var(--dock-height) - var(--dock-edge) - 10px));
   }
