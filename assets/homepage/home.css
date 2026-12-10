@@ -119,6 +119,7 @@ h1 span{color:var(--alwin-ice)}
 .project-card i{position:absolute;inset:auto auto 15px 15px;display:grid;place-items:center;width:29px;height:29px;border:1px solid var(--alwin-line);border-radius:5px;color:var(--alwin-primary);font-style:normal}
 .clients {
   position:relative;
+  width:100%;
   margin-block-start:clamp(24px,4vw,42px);
   padding-block:14px 5px;
   border-block:1px solid var(--alwin-line);
@@ -134,10 +135,6 @@ h1 span{color:var(--alwin-ice)}
   overflow:hidden;
   container-type:inline-size;
 }
-.clients[data-animated] .clients__viewport {
-  --clients-fade:clamp(12px,4vw,48px);
-  mask-image:linear-gradient(to right,transparent,#000 var(--clients-fade),#000 calc(100% - var(--clients-fade)),transparent);
-}
 .clients__track {
   display:flex;
   width:max-content;
@@ -146,7 +143,6 @@ h1 span{color:var(--alwin-ice)}
 .clients__logos {
   flex:none;
   display:flex;
-  justify-content:space-around;
   min-width:100cqw;
   margin:0;
   padding:0;
@@ -155,13 +151,15 @@ h1 span{color:var(--alwin-ice)}
 .clients li {
   display:grid;
   place-items:center;
-  flex:0 0 clamp(146px,18vw,208px);
-  min-height:clamp(76px,10vw,104px);
-  padding:12px 19px;
+  flex:none;
+  width:max(clamp(198px,18vw,260px),calc(100cqw / var(--clients-slots, 1)));
+  min-height:clamp(88px,10vw,126px);
+  padding:13px clamp(12px,1.45vw,22px);
 }
 .clients img {
   width:100%;
-  height:clamp(34px,4.6vw,48px);
+  max-width:320px;
+  height:clamp(48px,5.8vw,80px);
   object-fit:contain;
 }
 .clients__pause {
@@ -193,7 +191,7 @@ h1 span{color:var(--alwin-ice)}
   border-left:8px solid currentColor;
 }
 .clients__pause-state:focus-visible + .clients__pause {outline:2px solid var(--alwin-blue);outline-offset:3px}
-.clients[data-animated] .clients__track {animation:clients-marquee 32s linear infinite}
+.clients[data-animated] .clients__track {animation:clients-marquee calc(var(--clients-slots) * 4s) linear infinite}
 .clients__pause-state:checked ~ .clients__viewport .clients__track {animation-play-state:paused}
 @keyframes clients-marquee {to {transform:translateX(-50%)}}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
@@ -202,10 +200,9 @@ h1 span{color:var(--alwin-ice)}
   .clients li:hover img {scale:1.16}
 }
 @media (prefers-reduced-motion:reduce) {
-  .clients__pause,.clients__pause-state,.clients__logos[aria-hidden] {display:none}
-  .clients[data-animated] .clients__viewport {mask-image:none}
+  .clients__pause,.clients__pause-state,.clients__logos[aria-hidden],.clients li[aria-hidden] {display:none}
   .clients__track {width:100%}
-  .clients__logos {width:100%;flex-wrap:wrap}
+  .clients__logos {width:100%;flex-wrap:wrap;justify-content:center}
 }
 .contact-section{margin-bottom:43px}
 .contact-band{position:relative;isolation:isolate;display:flex;justify-content:space-between;align-items:center;gap:21px;padding:33px 38px;border-radius:var(--radius);background:linear-gradient(120deg,var(--alwin-primary),var(--alwin-navy) 76%);color:#fff}
