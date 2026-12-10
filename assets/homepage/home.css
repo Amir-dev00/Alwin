@@ -569,6 +569,29 @@ html.alwin-home {
   pointer-events:none;
 }
 [data-fold-ready] .hero-media canvas {visibility:visible}
+.hero-fold-play {
+  position:absolute;
+  z-index:1;
+  display:grid;
+  place-items:center;
+  width:clamp(44px,6vw,54px);
+  aspect-ratio:1;
+  padding:0;
+  transform:translate(-50%,-50%) scaleX(-1);
+  border:1px solid rgb(var(--alwin-primary-rgb) / .35);
+  border-radius:50%;
+  background:rgb(237 247 255 / .78);
+  color:var(--alwin-navy);
+  opacity:.64;
+  transition:opacity .18s ease;
+}
+.hero-fold-play::before {
+  content:"";
+  margin-left:3px;
+  border-block:7px solid transparent;
+  border-left:11px solid currentColor;
+}
+.hero-fold-play:is(:hover,:focus-visible) {opacity:1}
 .hero-foreground {
   display:flex;
   flex-wrap:wrap;

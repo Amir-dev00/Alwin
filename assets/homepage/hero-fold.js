@@ -7,6 +7,7 @@
   const track = hero.parentElement;
   const view = hero.querySelector(".hero-media");
   const photo = view.querySelector("img");
+  const play = view.querySelector(".hero-fold-play");
   let canvas = view.querySelector("canvas");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const wide = matchMedia("(min-width: 800px) and (min-height: 640px) and (pointer: fine)");
@@ -22,6 +23,7 @@
   let target = 0;
   let frame = 0;
   let lastTime = 0;
+  let manual = false;
 
   // Alternate track and floating hinges, folding the leaves toward the terrace.
   function leaves(open) {
@@ -72,7 +74,15 @@
     const pixelHeight = Math.max(1, Math.round(height * scale));
     if (surface.width !== pixelWidth) surface.width = pixelWidth;
     if (surface.height !== pixelHeight) surface.height = pixelHeight;
-    return coverRect(photo, pixelWidth, pixelHeight);
+    const rect = coverRect(photo, pixelWidth, pixelHeight);
+    const [centerX, centerY] = project([
+      (aperture.left + aperture.right) / 2,
+      (aperture.top + aperture.bottom) / 2,
+      0,
+    ], rect);
+    play.style.left = `${100 * centerX / pixelWidth}%`;
+    play.style.top = `${100 * centerY / pixelHeight}%`;
+    return rect;
   }
 
   const vertexSource = `
@@ -263,6 +273,7 @@
     } else {
       hero.removeAttribute("data-fold-ready");
       track.removeAttribute("data-pinned");
+      play.hidden = true;
     }
   }
 
@@ -280,6 +291,7 @@
 
   function goTo(open, immediate = false) {
     target = clamp(open);
+    play.setAttribute("aria-label", target >= .5 ? play.dataset.closeLabel : play.dataset.openLabel);
     if (reduce.matches || immediate) {
       cancelAnimationFrame(frame);
       frame = 0;
@@ -292,7 +304,7 @@
   }
 
   function syncScroll(immediate = false) {
-    if (!renderer || reduce.matches) return;
+    if (!renderer || reduce.matches || manual) return;
     const pinned = track.hasAttribute("data-pinned");
     const distance = pinned
       ? Math.max(1, track.offsetHeight - hero.offsetHeight)
@@ -306,7 +318,7 @@
   function updateMode() {
     if (!renderer) return;
     track.toggleAttribute("data-pinned", wide.matches && !reduce.matches);
-    if (reduce.matches) goTo(1, true);
+    if (reduce.matches) goTo(manual ? target : 1, true);
     else syncScroll(true);
   }
 
@@ -323,10 +335,17 @@
     hero.setAttribute("data-fold-ready", "");
     renderer.resize();
     updateMode();
+    play.hidden = false;
+    play.addEventListener("click", () => {
+      manual = true;
+      goTo(target >= .5 ? 0 : 1);
+    });
 
     let scrollFrame = 0;
     window.addEventListener("scroll", () => {
-      if (scrollFrame || reduce.matches) return;
+      if (reduce.matches) return;
+      manual = false;
+      if (scrollFrame) return;
       scrollFrame = requestAnimationFrame(() => {
         scrollFrame = 0;
         syncScroll();

@@ -10,7 +10,7 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=31">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=32">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=13">
@@ -26,6 +26,10 @@
       <figure class="hero-media" id="fold-view">
         <img id="hero-photo" src="{{ asset('assets/homepage/hero-coast.webp') }}?v=4" alt="{{ PublicLanguage::text('فضای داخلی رو به تراس سنگی و ساحل', 'Interior opening onto a stone terrace and beach') }}" width="1536" height="1024" fetchpriority="high">
         <canvas id="fold-canvas" width="1536" height="1024" aria-hidden="true"></canvas>
+        <button class="hero-fold-play" type="button" aria-controls="fold-canvas"
+          aria-label="{{ PublicLanguage::text('بستن در آکاردئونی', 'Close the folding door') }}"
+          data-open-label="{{ PublicLanguage::text('باز کردن در آکاردئونی', 'Open the folding door') }}"
+          data-close-label="{{ PublicLanguage::text('بستن در آکاردئونی', 'Close the folding door') }}" hidden></button>
         <figcaption><span>{{ PublicLanguage::text('درب آکاردئونی آلومینیومی', 'Aluminium folding door') }}</span><bdi lang="en" dir="ltr">FOLDING SYSTEM</bdi></figcaption>
       </figure>
       <div class="hero-foreground">
@@ -176,6 +180,6 @@
   </form>
 </dialog>
 <script src="{{ asset('assets/homepage/home.js') }}?v=10" defer></script>
-<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=8" defer></script>
+<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=9" defer></script>
 </body>
 </html>
