@@ -10,7 +10,7 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=34">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=35">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=13">
@@ -25,7 +25,7 @@
     <div class="hero-main" id="fold-hero" data-motion-hero>
       <div class="hero-visual">
         <figure class="hero-media" id="fold-view">
-          <img id="hero-photo" src="{{ asset('assets/homepage/hero-coast.webp') }}?v=6" alt="{{ PublicLanguage::text('فضای داخلی رو به تراس سنگی و ساحل', 'Interior opening onto a stone terrace and beach') }}" width="1536" height="1024" fetchpriority="high">
+          <img id="hero-photo" src="{{ asset('assets/homepage/hero-coast.webp') }}?v=7" alt="{{ PublicLanguage::text('فضای داخلی رو به تراس سنگی و ساحل', 'Interior opening onto a stone terrace and beach') }}" width="1536" height="680" fetchpriority="high">
           <canvas id="fold-canvas" width="1536" height="1024" aria-hidden="true"></canvas>
           <button class="hero-fold-play" type="button" aria-controls="fold-canvas"
             aria-label="{{ PublicLanguage::text('بستن در آکاردئونی', 'Close the folding door') }}"
@@ -42,7 +42,7 @@
         <section class="hero-assistant" aria-labelledby="hero-assistant-title">
           <div class="hero-assistant-head">
             <span class="frame-avatar hero-avatar" aria-hidden="true">@include('pages.home-avatar')</span>
-            <div class="hero-assistant-intro"><h2 id="hero-assistant-title">{{ PublicLanguage::text('با آلوینو بپرسید', 'Ask Alvino') }}</h2><p>{{ PublicLanguage::text('راهنمای آلوین برای انتخاب سیستم و استعلام', 'ALWIN’s product and quotation guide') }}</p></div>
+            <div class="hero-assistant-intro"><h2 id="hero-assistant-title">{{ PublicLanguage::text('دستیار آلوینو', 'Alvino AI') }}</h2><p>{{ PublicLanguage::text('راهنمای آلوین برای انتخاب سیستم و استعلام', 'ALWIN’s product and quotation guide') }}</p></div>
           </div>
           <form class="hero-composer" id="hero-assistant-form" hidden>
             <label class="sr-only" for="hero-assistant-input">{{ PublicLanguage::text('سؤال شما از آلوینو', 'Your question for Alvino') }}</label>
@@ -182,6 +182,6 @@
   </form>
 </dialog>
 <script src="{{ asset('assets/homepage/home.js') }}?v=10" defer></script>
-<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=10" defer></script>
+<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=11" defer></script>
 </body>
 </html>

@@ -11,7 +11,8 @@
   let canvas = view.querySelector("canvas");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const wide = matchMedia("(min-width: 800px) and (min-height: 640px) and (pointer: fine)");
-  const aperture = { left: 259 / 1536, right: 1190 / 1536, top: 217 / 1024, bottom: 727 / 1024 };
+  const aperture = { left: 428 / 1536, right: 1048 / 1536, top: 141 / 680, bottom: 483 / 680 };
+  const railClearance = 118 / 680;
   const corners = [[0, 0], [1, 0], [1, 1], [0, 1]];
   const triangles = [0, 1, 2, 0, 2, 3];
   const pull = { u: .91, v: .58, halfLength: .062 };
@@ -59,12 +60,15 @@
   }
 
   function coverRect(element, width, height) {
-    const [x, y] = getComputedStyle(element).objectPosition.split(" ").map(parseFloat);
     const scale = Math.max(width / element.naturalWidth, height / element.naturalHeight);
     const photoWidth = element.naturalWidth * scale;
     const photoHeight = element.naturalHeight * scale;
-    return { x: (width - photoWidth) * x / 100, y: (height - photoHeight) * y / 100,
-      width: photoWidth, height: photoHeight };
+    const excessHeight = Math.max(0, photoHeight - height);
+    // Bias the crop toward the furnishings without cutting off the top rail.
+    const cropTop = Math.min(excessHeight * .60, photoHeight * railClearance);
+    const verticalPosition = excessHeight ? 100 * cropTop / excessHeight : 50;
+    element.style.objectPosition = `50% ${verticalPosition}%`;
+    return { x: (width - photoWidth) / 2, y: -cropTop, width: photoWidth, height: photoHeight };
   }
 
   function resize(surface) {
