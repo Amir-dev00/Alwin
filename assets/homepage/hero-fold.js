@@ -268,7 +268,8 @@
     const distance = pinned
       ? Math.max(1, track.offsetHeight - hero.offsetHeight)
       : Math.min(205, Math.max(132, innerHeight * .22));
-    const travelled = ease(clamp(-track.getBoundingClientRect().top / distance));
+    const start = pinned ? parseFloat(getComputedStyle(hero).top) : 0;
+    const travelled = ease(clamp((start - track.getBoundingClientRect().top) / distance));
     // The original scene starts open and closes as the visitor scrolls.
     goTo(1 - travelled, immediate);
   }
