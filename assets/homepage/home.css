@@ -527,7 +527,7 @@ html.alwin-home {
 .hero-track[data-pinned]::after {
   content:"";
   display:block;
-  height:clamp(210px, 42svh, 390px);
+  height:clamp(160px,35svh,250px);
   pointer-events:none;
 }
 
@@ -665,6 +665,9 @@ html.alwin-home {
 .hero-foreground .hero-questions button:hover {background:rgb(255 255 255 / .18)}
 @media (min-width:800px) {
   .hero-visual {aspect-ratio:16 / 9}
+  .hero-track[data-pinned]::after {height:clamp(210px,42svh,390px)}
+  .hero-main[data-motion-hero] .hero-media {width:min(100%,208cqh)}
+  .hero-main[data-motion-hero] .hero-media img {object-position:50% 65%}
 }
 .assistant-launch {left:auto;right:max(15px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:0;min-height:84px;min-width:78px;padding:1px 7px 7px;background:rgb(var(--alwin-primary-rgb) / .93);box-shadow:0 10px 28px #172b4552;border-radius:27px}
 .assistant-launch:hover,.assistant-launch[aria-expanded=true] {transform:translateY(-2px);background:var(--alwin-hover)}

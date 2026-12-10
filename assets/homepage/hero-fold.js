@@ -25,20 +25,20 @@
   let lastTime = 0;
   let manual = false;
 
-  // Alternate track and floating hinges, folding the leaves toward the terrace.
+  // Alternate track and floating hinges, folding the leaves toward the room.
   function leaves(open) {
     const count = 6;
     const angle = open * Math.PI * .454;
     const width = (aperture.right - aperture.left) / count;
     const travel = Math.cos(angle) * width;
-    const depth = Math.sin(angle) * width;
+    const depth = -Math.sin(angle) * width;
     const hinge = index => [aperture.right - index * travel, index % 2 ? depth : 0];
     return Array.from({length: count}, (_, offset) => {
       const index = count - 1 - offset;
       const [right, far] = hinge(index);
       const [left, near] = hinge(index + 1);
       return {
-        bearing: index % 2 ? -angle : angle,
+        bearing: index % 2 ? angle : -angle,
         // The free leaf sits on the right after the scene is mirrored.
         hasPull: index === count - 1,
         points: [
@@ -217,7 +217,8 @@
       },
       draw(open) {
         ctx.clearRect(0, 0, surface.width, surface.height);
-        for (const leaf of leaves(open)) {
+        // Paint from the fixed jamb to the free edge for the inward fold.
+        for (const leaf of leaves(open).reverse()) {
           const [[x, y], ...rest] = leaf.points.map(point => project(point, rect));
           const light = ctx.createLinearGradient(x, y, rest[1][0], rest[1][1]);
           light.addColorStop(0, "rgba(147, 195, 220, .16)");
@@ -303,23 +304,20 @@
     }
   }
 
-  function syncScroll(immediate = false) {
+  function syncScroll() {
     if (!renderer || reduce.matches || manual) return;
-    const pinned = track.hasAttribute("data-pinned");
-    const distance = pinned
-      ? Math.max(1, track.offsetHeight - hero.offsetHeight)
-      : Math.min(205, Math.max(132, innerHeight * .22));
-    const start = pinned ? parseFloat(getComputedStyle(hero).top) : 0;
+    // Close just before the sticky hero releases, even after a fast swipe.
+    const distance = Math.max(1, track.offsetHeight - hero.offsetHeight - 24);
+    const start = parseFloat(getComputedStyle(hero).top);
     const travelled = ease(clamp((start - track.getBoundingClientRect().top) / distance));
-    // The original scene starts open and closes as the visitor scrolls.
-    goTo(1 - travelled, immediate);
+    goTo(1 - travelled, true);
   }
 
   function updateMode() {
     if (!renderer) return;
-    track.toggleAttribute("data-pinned", wide.matches && !reduce.matches);
+    track.toggleAttribute("data-pinned", !reduce.matches);
     if (reduce.matches) goTo(manual ? target : 1, true);
-    else syncScroll(true);
+    else syncScroll();
   }
 
   function start() {
@@ -353,11 +351,11 @@
     }, {passive: true});
 
     new ResizeObserver(() => {
-      renderer?.resize();
-      renderer?.draw(progress);
-      syncScroll(true);
+      if (!renderer) return;
+      renderer.resize();
+      if (manual || reduce.matches) renderer.draw(progress);
+      else syncScroll();
     }).observe(view);
-    wide.addEventListener("change", updateMode);
     reduce.addEventListener("change", updateMode);
   }
 
