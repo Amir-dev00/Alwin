@@ -532,11 +532,12 @@ html.alwin-home {
 }
 
 .hero-main[data-motion-hero] {
-  grid-template-columns:minmax(0,1fr);
-  grid-template-rows:auto auto;
-  place-items:start center;
-  gap:clamp(14px,2vw,24px);
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:clamp(10px,1.3vw,18px);
   min-height:0;
+  max-height:max(390px,calc(100svh - var(--hero-top) - var(--dock-height) - var(--dock-edge) - 10px));
   padding:clamp(8px,1vw,14px);
   padding-right:clamp(3px,.3vw,5px);
   border:1px solid var(--alwin-line);
@@ -545,20 +546,27 @@ html.alwin-home {
   box-shadow:none;
 }
 .hero-track[data-pinned] .hero-main {position:sticky;top:var(--hero-top)}
-.hero-main[data-motion-hero] .hero-media,.hero-foreground {
-  width:100%;
+.hero-visual {
+  display:grid;
+  place-items:stretch center;
+  container-type:size;
+  aspect-ratio:3 / 2;
+  min-height:110px;
+  border-radius:12px;
+  background:var(--alwin-tint);
 }
 .hero-main[data-motion-hero] .hero-media {
   position:relative;
   inset:auto;
   z-index:0;
-  aspect-ratio:3 / 2;
-  max-height:max(180px,38vw,calc(100svh - var(--hero-top) - 225px));
+  width:min(100%,250cqh);
+  height:auto;
+  aspect-ratio:auto;
   overflow:hidden;
   border-radius:12px;
   transform:scaleX(-1);
 }
-.hero-main[data-motion-hero] .hero-media img {object-position:50% 40%;transform:none}
+.hero-main[data-motion-hero] .hero-media img {object-position:50% 44%;transform:none}
 .hero-main[data-motion-hero]::before {display:none}
 .hero-media canvas {
   position:absolute;
@@ -593,11 +601,13 @@ html.alwin-home {
 }
 .hero-fold-play:is(:hover,:focus-visible) {opacity:1}
 .hero-foreground {
+  flex:none;
   display:flex;
   flex-wrap:wrap;
-  align-items:flex-start;
+  align-items:center;
   justify-content:space-between;
-  gap:clamp(14px,2vw,24px);
+  gap:clamp(10px,1.5vw,20px);
+  padding-inline:clamp(4px,1vw,12px);
 }
 .hero-foreground .hero-copy {
   align-self:start;
@@ -624,29 +634,37 @@ html.alwin-home {
 .hero-foreground .hero-assistant {
   flex:1 1 260px;
   min-width:0;
-  max-width:440px;
+  max-width:480px;
   margin:0;
-  padding:0;
-  border:0;
-  background:none;
-  box-shadow:none;
+  padding:clamp(10px,1.15vw,15px);
+  border:1px solid rgb(var(--alwin-blue-rgb) / .42);
+  border-radius:18px;
+  background:radial-gradient(ellipse at 82% 0%,rgb(var(--alwin-blue-rgb) / .28),transparent 64%),
+    linear-gradient(135deg,var(--alwin-navy),var(--alwin-primary));
+  box-shadow:0 6px 16px rgb(var(--alwin-navy-rgb) / .18),inset 0 1px 0 #ffffff28;
   backdrop-filter:none;
 }
 .hero-foreground .hero-assistant::before {display:none}
-.hero-foreground .hero-assistant h2 {color:var(--alwin-ink)}
-.hero-foreground .hero-assistant p {color:var(--alwin-muted)}
+.hero-foreground .hero-assistant-head {min-height:0;margin-block-end:8px}
+.hero-foreground .hero-avatar {
+  width:clamp(37px,4vw,44px);
+  height:clamp(37px,4vw,44px);
+  border-radius:11px;
+}
+.hero-foreground .hero-assistant h2 {color:var(--alwin-white)}
+.hero-foreground .hero-assistant p {color:var(--alwin-ice)}
+.hero-foreground .hero-composer {background:var(--alwin-white);box-shadow:none}
+.hero-foreground .hero-composer input {min-height:32px}
+.hero-foreground .hero-composer button {width:34px;height:34px}
 .hero-foreground .hero-questions button {
   white-space:normal;
-  color:var(--alwin-primary);
-  background:var(--alwin-white);
-  border-color:var(--alwin-line);
+  color:var(--alwin-ice);
+  background:rgb(255 255 255 / .08);
+  border-color:rgb(204 238 255 / .42);
 }
-.hero-foreground .hero-questions button:hover {background:var(--alwin-ice)}
+.hero-foreground .hero-questions button:hover {background:rgb(255 255 255 / .18)}
 @media (min-width:800px) {
-  .hero-main[data-motion-hero] .hero-media {
-    aspect-ratio:16 / 9;
-    max-height:max(240px,38vw,calc(100svh - var(--hero-top) - 188px));
-  }
+  .hero-visual {aspect-ratio:16 / 9}
 }
 .assistant-launch {left:auto;right:max(15px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:0;min-height:84px;min-width:78px;padding:1px 7px 7px;background:rgb(var(--alwin-primary-rgb) / .93);box-shadow:0 10px 28px #172b4552;border-radius:27px}
 .assistant-launch:hover,.assistant-launch[aria-expanded=true] {transform:translateY(-2px);background:var(--alwin-hover)}
