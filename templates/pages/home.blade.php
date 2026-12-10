@@ -10,7 +10,7 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=40">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=41">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=16">
@@ -59,6 +59,7 @@
             </section>
           </div>
         </div>
+        @include('partials.partners-marquee')
         <div class="service-strip wrap" aria-label="{{ PublicLanguage::text('خدمات آلوین', 'ALWIN services') }}">
           <div><i class="service-icon measure" aria-hidden="true"></i><span>{{ PublicLanguage::text('بازدید و اندازه‌گیری', 'Site visit and measurement') }}</span></div>
           <div><i class="service-icon draft" aria-hidden="true"></i><span>{{ PublicLanguage::text('طراحی مطابق ابعاد پروژه', 'Made-to-measure design') }}</span></div>
@@ -68,8 +69,6 @@
       </div>
     </div>
   </section>
-
-  @include('partials.partners-marquee')
 
   <section class="wrap systems-section" id="systems" aria-labelledby="systems-title">
     <header class="section-head">
