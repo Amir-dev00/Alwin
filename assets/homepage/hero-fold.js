@@ -4,7 +4,8 @@
   const hero = document.querySelector("[data-motion-hero]");
   if (!hero) return;
 
-  const track = hero.parentElement;
+  const stage = hero.parentElement;
+  const track = stage.parentElement;
   const view = hero.querySelector(".hero-media");
   const photo = view.querySelector("img");
   const play = view.querySelector(".hero-fold-play");
@@ -317,20 +318,21 @@
     }
   }
 
-  function syncScroll() {
+  function syncScroll(force = false) {
     if (!renderer || reduce.matches || manual) return;
     // Close just before the sticky hero releases, even after a fast swipe.
-    const distance = Math.max(1, track.offsetHeight - hero.offsetHeight - 24);
-    const start = parseFloat(getComputedStyle(hero).top);
+    const distance = Math.max(1, track.offsetHeight - stage.offsetHeight - 16);
+    const start = parseFloat(getComputedStyle(stage).top);
     const travelled = ease(clamp((start - track.getBoundingClientRect().top) / distance));
-    goTo(1 - travelled, true);
+    const next = 1 - travelled;
+    if (force || next !== progress || next !== target) goTo(next, true);
   }
 
   function updateMode() {
     if (!renderer) return;
     track.toggleAttribute("data-pinned", !reduce.matches);
     if (reduce.matches) goTo(manual ? target : 1, true);
-    else syncScroll();
+    else syncScroll(true);
   }
 
   function start() {
@@ -368,7 +370,7 @@
       if (!renderer) return;
       renderer.resize();
       if (manual || reduce.matches) renderer.draw(progress);
-      else syncScroll();
+      else syncScroll(true);
     }).observe(view);
     reduce.addEventListener("change", updateMode);
   }
