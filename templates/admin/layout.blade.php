@@ -76,6 +76,12 @@
           </a>
 
           <div class="nav-group">سایت</div>
+          @if(auth()->user()?->isEditor())
+            <a href="{{ route('admin.reviews.index') }}" class="{{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}">
+              <span class="nav-ico" aria-hidden="true">★</span>
+              <span class="nav-label">رضایت مشتریان</span>
+            </a>
+          @endif
           <a href="{{ route('admin.inquiries.index') }}" class="{{ request()->routeIs('admin.inquiries.*') ? 'active' : '' }}">
             <span class="nav-ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H7l-3 3V5z"/></svg>

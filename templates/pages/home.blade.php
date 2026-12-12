@@ -10,7 +10,7 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=53">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=54">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=16">
@@ -142,6 +142,8 @@
     </div>
   </section>
 
+  @include('partials.customer-reviews')
+
   <section class="wrap contact-section" id="contact" aria-labelledby="contact-title">
     <div class="contact-band"><div><p class="eyebrow">{{ PublicLanguage::text('مشاوره و برآورد پروژه', 'Project advice and estimates') }}</p><h2 id="contact-title">{{ PublicLanguage::text('برای پروژه‌تان استعلام بگیرید', 'Get a quote for your project') }}</h2><p>{{ PublicLanguage::text('مدل و ابعاد تقریبی را وارد کنید یا درباره انتخاب سیستم با کارشناسان آلوین تماس بگیرید.', 'Enter the system and approximate dimensions, or speak to ALWIN for help choosing.') }}</p></div><div class="contact-actions"><a class="button inverse rolling-action quote-trigger" href="/contact">@include('partials.button-roll-label', ['label' => PublicLanguage::text('استعلام قیمت', 'Request a quote')]) <span aria-hidden="true" class="diag-arrow"></span></a><a class="button on-dark rolling-action" href="tel:+989909777090"><svg class="contact-phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 3H4.6C3.7 3 3 3.7 3 4.6A16.4 16.4 0 0 0 19.4 21c.9 0 1.6-.7 1.6-1.6v-2.6l-4.1-1.6-1.6 2a13 13 0 0 1-8.5-8.5l2-1.6L7.2 3Z"/></svg>@include('partials.button-roll-label', ['label' => PublicLanguage::digits('۰۹۹۰۹۷۷۷۰۹۰'), 'direction' => 'ltr'])</a></div></div>
   </section>
@@ -190,5 +192,6 @@
 <script src="{{ asset('assets/homepage/home.js') }}?v=18" defer></script>
 <script src="{{ asset('assets/homepage/hero-fold.js') }}?v=18" defer></script>
 <script src="{{ asset('assets/js/public-interactions.js') }}?v=1" defer></script>
+<script src="{{ asset('assets/homepage/customer-reviews.js') }}" defer></script>
 </body>
 </html>

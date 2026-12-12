@@ -4,6 +4,7 @@ use App\Controllers\Admin\ActivityLogController;
 use App\Controllers\Admin\ArticleController as AdminArticleController;
 use App\Controllers\Admin\AuthController;
 use App\Controllers\Admin\ContactInquiryController;
+use App\Controllers\Admin\CustomerReviewController as AdminCustomerReviewController;
 use App\Controllers\Admin\DashboardController;
 use App\Controllers\Admin\MediaController;
 use App\Controllers\Admin\NavigationController;
@@ -21,6 +22,7 @@ use App\Controllers\Web\AboutController;
 use App\Controllers\Web\ArticleController;
 use App\Controllers\Web\ContactController;
 use App\Controllers\Web\HomeController;
+use App\Controllers\Web\CustomerReviewController;
 use App\Controllers\Web\ProductCatalogController;
 use App\Controllers\Web\ProjectCatalogController;
 use App\Controllers\Web\SearchController;
@@ -37,6 +39,8 @@ Route::middleware(SetPublicLanguage::class)->group(function (): void {
     }
 
     Route::get('/', HomeController::class)->name('home');
+    Route::post('/customer-reviews', [CustomerReviewController::class, 'store'])
+        ->middleware('throttle:5,1')->name('customer-reviews.store');
     Route::get('/about', AboutController::class)->name('about');
     Route::get('/products', ProductCatalogController::class)->name('products');
     Route::get('/projects', [ProjectCatalogController::class, 'index'])->name('projects.index');
@@ -75,6 +79,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware(['auth', 'admin.active'])->group(function () {
         Route::post('logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/', DashboardController::class)->name('dashboard');
+
+        Route::get('reviews', [AdminCustomerReviewController::class, 'index'])->name('reviews.index');
+        Route::post('reviews/{review}/status', [AdminCustomerReviewController::class, 'update'])->name('reviews.update');
 
         Route::get('inquiries', [ContactInquiryController::class, 'index'])->name('inquiries.index');
         Route::post('inquiries/{inquiry}/toggle', [ContactInquiryController::class, 'toggle'])->name('inquiries.toggle');
