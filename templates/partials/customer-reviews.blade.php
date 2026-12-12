@@ -34,12 +34,6 @@
       <p>{{ PublicLanguage::text('تجربه مشتریان از پروژه‌های آلوین', 'What customers say about their ALWIN projects') }}</p>
     </div>
     <div class="customer-reviews__actions">
-      @if($reviewCount)
-        <button class="customer-reviews__pause" type="button" aria-controls="customer-reviews-track" aria-pressed="false" hidden>
-          <span aria-hidden="true">Ⅱ</span>
-          <span class="sr-only">{{ PublicLanguage::text('توقف حرکت نظرها', 'Pause scrolling reviews') }}</span>
-        </button>
-      @endif
       <button class="button action-pill customer-reviews__open" data-review-open type="button" aria-haspopup="dialog" aria-controls="customer-review-dialog">
         @include('partials.button-roll-label', ['label' => PublicLanguage::text('ثبت نظر', 'Write a review')])
       </button>

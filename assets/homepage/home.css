@@ -1071,16 +1071,6 @@ html[dir="rtl"] .customer-reviews__actions {order:1}
   line-height:1.45;
 }
 .customer-reviews__head p {margin-block-start:5px;color:var(--alwin-muted)}
-.customer-reviews__pause {
-  display:grid;
-  place-items:center;
-  flex:none;
-  width:40px;
-  height:40px;
-  border:1px solid var(--alwin-line);
-  background:var(--alwin-white);
-  color:var(--alwin-primary);
-}
 .customer-reviews__viewport {
   direction:ltr;
   container-type:inline-size;
@@ -1092,8 +1082,7 @@ html[dir="rtl"] .customer-reviews__actions {order:1}
   width:max-content;
   animation:customer-review-loop calc(var(--review-slots) * 9s) linear infinite;
 }
-.customer-reviews__viewport:focus-within .customer-reviews__track,
-.customer-reviews[data-paused] .customer-reviews__track {animation-play-state:paused}
+.customer-reviews__viewport:focus-within .customer-reviews__track {animation-play-state:paused}
 @keyframes customer-review-loop {to {transform:translateX(-50%)}}
 .customer-reviews__group {
   display:flex;
@@ -1291,13 +1280,12 @@ body:has(.customer-review-dialog[open]) {overflow:hidden}
   .customer-reviews__head p {font-size:.79rem;line-height:1.5}
   .customer-reviews__actions {gap:4px;flex-wrap:wrap}
   .customer-reviews__open.button {padding-inline:10px;font-size:.81rem}
-  .customer-reviews__pause {width:34px;height:34px}
   .customer-review-form__body,
   .customer-review-form__grid > label:has(select),
   .customer-review-form__grid > [data-review-project-name],
   .customer-review-form__rating {grid-column:1 / -1}
 }
 @media (prefers-reduced-motion:reduce) {
-  .customer-reviews__pause,.customer-reviews__group[aria-hidden],.review-card[data-duplicate] {display:none!important}
+  .customer-reviews__group[aria-hidden],.review-card[data-duplicate] {display:none!important}
   .customer-reviews__viewport {overflow-x:auto}
 }

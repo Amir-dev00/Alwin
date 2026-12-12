@@ -25,14 +25,4 @@
 
   select.addEventListener("change", setProjectField);
   setProjectField();
-
-  const pause = section.querySelector(".customer-reviews__pause");
-  if (pause) {
-    pause.hidden = false;
-    pause.addEventListener("click", () => {
-      const paused = section.toggleAttribute("data-paused");
-      pause.setAttribute("aria-pressed", String(paused));
-      pause.firstElementChild.textContent = paused ? "▶" : "Ⅱ";
-    });
-  }
 })();
