@@ -10,7 +10,8 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=4">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=64">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=65">
+<link rel="stylesheet" href="{{ asset('assets/css/calculator.css') }}?v=1">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=16">
@@ -100,7 +101,7 @@
           </div>
           <p class="motion-description" id="model-description">لنگه‌های متصل به هم کنار دهانه جمع می‌شوند. مناسب فضاهایی که به بازشوی وسیع نیاز دارند.</p>
           <p class="sr-only" id="motion-status" role="status"></p>
-          <div class="motion-actions"><button class="button outline rolling-action" id="motion-play" type="button"><span class="play-icon" aria-hidden="true"></span>@include('partials.button-roll-label', ['label' => PublicLanguage::text('پخش حرکت', 'Play motion'), 'labelId' => 'motion-play-label'])</button><a class="button action-pill quote-trigger" href="/contact" id="model-quote">@include('partials.button-roll-label', ['label' => PublicLanguage::text('استعلام این سیستم', 'Get a quote for this system')]) <span aria-hidden="true">←</span></a></div>
+          <div class="motion-actions"><button class="button outline rolling-action" id="motion-play" type="button"><span class="play-icon" aria-hidden="true"></span>@include('partials.button-roll-label', ['label' => PublicLanguage::text('پخش حرکت', 'Play motion'), 'labelId' => 'motion-play-label'])</button><a class="button action-pill" href="{{ route('contact', absolute: false) }}#contact-form" id="model-quote">@include('partials.button-roll-label', ['label' => PublicLanguage::text('استعلام این سیستم', 'Estimate this system'), 'labelId' => 'model-quote-label']) <span aria-hidden="true">←</span></a></div>
         </div>
         <div class="model-selection">
           <div class="model-picker" id="model-picker" role="group" aria-label="{{ PublicLanguage::text('انتخاب سیستم درب و پنجره', 'Choose a door or window system') }}"></div>
@@ -137,7 +138,7 @@
   </section>
 
   <section class="wrap contact-section" id="contact" aria-labelledby="contact-title">
-    <div class="contact-band"><div><p class="eyebrow">{{ PublicLanguage::text('مشاوره و برآورد پروژه', 'Project advice and estimates') }}</p><h2 id="contact-title">{{ PublicLanguage::text('برای پروژه‌تان استعلام بگیرید', 'Get a quote for your project') }}</h2><p>{{ PublicLanguage::text('مدل و ابعاد تقریبی را وارد کنید یا درباره انتخاب سیستم با کارشناسان آلوین تماس بگیرید.', 'Enter the system and approximate dimensions, or speak to ALWIN for help choosing.') }}</p></div><div class="contact-actions"><a class="button inverse rolling-action quote-trigger" href="/contact">@include('partials.button-roll-label', ['label' => PublicLanguage::text('استعلام قیمت', 'Request a quote')]) <span aria-hidden="true" class="diag-arrow"></span></a><a class="button on-dark rolling-action" href="tel:+989909777090"><svg class="contact-phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 3H4.6C3.7 3 3 3.7 3 4.6A16.4 16.4 0 0 0 19.4 21c.9 0 1.6-.7 1.6-1.6v-2.6l-4.1-1.6-1.6 2a13 13 0 0 1-8.5-8.5l2-1.6L7.2 3Z"/></svg>@include('partials.button-roll-label', ['label' => PublicLanguage::digits('۰۹۹۰۹۷۷۷۰۹۰'), 'direction' => 'ltr'])</a></div></div>
+    <div class="contact-band"><div><p class="eyebrow">{{ PublicLanguage::text('مشاوره و برآورد پروژه', 'Project advice and estimates') }}</p><h2 id="contact-title">{{ PublicLanguage::text('برای پروژه‌تان استعلام بگیرید', 'Get a quote for your project') }}</h2><p>{{ PublicLanguage::text('مدل و ابعاد تقریبی را وارد کنید یا درباره انتخاب سیستم با کارشناسان آلوین تماس بگیرید.', 'Enter the system and approximate dimensions, or speak to ALWIN for help choosing.') }}</p></div><div class="contact-actions"><a class="button inverse rolling-action" href="{{ route('contact', absolute: false) }}#contact-form" data-calculator-open>@include('partials.button-roll-label', ['label' => PublicLanguage::text('استعلام قیمت', 'Request a quote')]) <span aria-hidden="true" class="diag-arrow"></span></a><a class="button on-dark rolling-action" href="tel:+989909777090"><svg class="contact-phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 3H4.6C3.7 3 3 3.7 3 4.6A16.4 16.4 0 0 0 19.4 21c.9 0 1.6-.7 1.6-1.6v-2.6l-4.1-1.6-1.6 2a13 13 0 0 1-8.5-8.5l2-1.6L7.2 3Z"/></svg>@include('partials.button-roll-label', ['label' => PublicLanguage::digits('۰۹۹۰۹۷۷۷۰۹۰'), 'direction' => 'ltr'])</a></div></div>
   </section>
 </main>
 <footer class="site-footer">
@@ -171,17 +172,9 @@
   <div class="assistant-tools" id="assistant-tools" hidden><button type="button" class="web-switch" id="assistant-web" aria-pressed="false">{{ PublicLanguage::text('جست‌وجوی وب', 'Web search') }}</button><span id="assistant-tools-hint">{{ PublicLanguage::text('در صورت نیاز، آلوینو وب را هم بررسی می‌کند.', 'Alvino can consult the web when needed.') }}</span></div>
   <p class="assistant-disclosure" id="assistant-disclosure" hidden>{{ PublicLanguage::text('پاسخ آنلاین از طریق AvalAI آماده می‌شود. اطلاعات حساس وارد نکنید.', 'Online answers use AvalAI. Please omit sensitive information.') }}</p>
 </aside>
-<dialog id="quote-dialog" aria-labelledby="quote-title">
-  <div class="dialog-head"><h2 id="quote-title">{{ PublicLanguage::english() ? 'Project quote request' : ($calculatorCopy['calc_title'] ?? 'استعلام قیمت پروژه') }}</h2><button class="close-dialog" type="button" aria-label="{{ PublicLanguage::text('بستن', 'Close') }}" id="quote-close">×</button></div>
-  <p>{{ PublicLanguage::text('مشخصات را وارد کنید تا متن درخواست برای ارسال به ایمیل آلوین آماده شود.', 'Enter the project details to prepare an email to ALWIN.') }}</p>
-  <form id="quote-form">
-    <label for="quote-model">{{ PublicLanguage::text('سیستم موردنظر', 'System') }}</label><select id="quote-model" name="model"><option value="">{{ PublicLanguage::text('برای انتخاب مدل مشاوره می‌خواهم', 'Help me choose a system') }}</option></select>
-    <fieldset><legend>{{ PublicLanguage::text('ابعاد تقریبی دهانه به سانتی‌متر، در صورت اطلاع', 'Approximate opening dimensions in centimetres, if known') }}</legend><div class="dimensions"><div><label for="quote-width">{{ PublicLanguage::text('عرض', 'Width') }}</label><input id="quote-width" name="width" inputmode="decimal" maxlength="9" placeholder="{{ PublicLanguage::text('مثلاً ۳۲۰', 'e.g. 320') }}"></div><div><label for="quote-height">{{ PublicLanguage::text('ارتفاع', 'Height') }}</label><input id="quote-height" name="height" inputmode="decimal" maxlength="9" placeholder="{{ PublicLanguage::text('مثلاً ۲۴۰', 'e.g. 240') }}"></div></div></fieldset>
-    <label for="quote-notes">{{ PublicLanguage::text('توضیحات پروژه', 'Project details') }} <span>{{ PublicLanguage::text('اختیاری', 'Optional') }}</span></label><textarea id="quote-notes" name="notes" rows="3" maxlength="600" placeholder="{{ PublicLanguage::text('شهر پروژه، تعداد دهانه‌ها یا نیاز به بازدید', 'Location, number of openings, or whether you need a site visit') }}"></textarea>
-    <div class="dialog-actions"><button class="button primary rolling-action" type="submit">@include('partials.button-roll-label', ['label' => PublicLanguage::text('بازکردن برنامه ایمیل', 'Open email app')]) <span aria-hidden="true" class="diag-arrow"></span></button><a class="button action-pill action-pill--light" href="/products">@include('partials.button-roll-label', ['label' => PublicLanguage::text('محاسبه‌گر سایت آلوین', 'ALWIN estimate calculator')]) <span aria-hidden="true" class="diag-arrow out"></span></a></div>
-  </form>
-</dialog>
-<script src="{{ asset('assets/homepage/home.js') }}?v=20" defer></script>
+@include('partials.calculator')
+@include('partials.scripts')
+<script src="{{ asset('assets/homepage/home.js') }}?v=21" defer></script>
 <script src="{{ asset('assets/homepage/hero-fold.js') }}?v=18" defer></script>
 <script src="{{ asset('assets/js/public-interactions.js') }}?v=1" defer></script>
 <script src="{{ asset('assets/homepage/customer-reviews.js') }}?v=3" defer></script>

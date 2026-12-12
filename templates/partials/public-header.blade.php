@@ -32,7 +32,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.8 9l5.7 2-5.7 1.9L12 18.5l-1.9-5.6L4.5 11l5.6-2L12 3.5ZM19 15v5m-2.5-2.5h5"/></svg>
         <span>{{ PublicLanguage::text('دستیار هوش مصنوعی آلوینو', 'Alvino AI') }}</span>
       </a>
-      <a class="public-header__quote{{ $home ? ' quote-trigger' : '' }}" href="{{ route('contact', absolute: false) }}" aria-label="{{ PublicLanguage::text('استعلام قیمت', 'Get a quote') }}">
+      <a class="public-header__quote" href="{{ route('contact', absolute: false) }}#contact-form" data-calculator-open aria-label="{{ PublicLanguage::text('استعلام قیمت', 'Get a quote') }}">
         <span class="public-header__quote-full">{{ PublicLanguage::text('استعلام قیمت', 'Get a quote') }}</span>
         <span class="public-header__quote-short" aria-hidden="true">{{ PublicLanguage::text('استعلام', 'Quote') }}</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>

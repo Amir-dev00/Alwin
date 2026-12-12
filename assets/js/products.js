@@ -129,7 +129,7 @@
         <div class="product-card__body">
           <h3 class="product-card__title">${escapeHtml(item.title)}</h3>
           <div class="product-card__spacer" aria-hidden="true"></div>
-          <a href="/contact" class="product-card__cta">
+          <a href="/contact#contact-form" class="product-card__cta" data-calculator-open>
             <span>${english ? "Request a quote or place an order" : "استعلام و ثبت سفارش"}</span>
             <i class="fa-solid ${english ? "fa-arrow-right" : "fa-arrow-left"}" aria-hidden="true"></i>
           </a>

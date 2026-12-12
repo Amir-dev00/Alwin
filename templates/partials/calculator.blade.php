@@ -1,7 +1,7 @@
 @php
     $c = \App\Support\PublicLanguage::english() ? config('calculator_english') : ($calculatorCopy ?? []);
 @endphp
-<div id="alwin-calculator" class="alwin-calc" aria-hidden="true" role="dialog" aria-labelledby="calc-title">
+<div id="alwin-calculator" class="alwin-calc" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="calc-title">
   <div class="alwin-calc__backdrop"></div>
   <div class="alwin-calc__panel">
     <div class="alwin-calc__head">
@@ -57,8 +57,8 @@
           </div>
         </div>
         <div class="alwin-calc__fields alwin-calc__fields--dims alwin-calc__fields--compact">
-          <div class="alwin-calc__field"><label for="calc-width">{{ $c['calc_label_width'] ?? 'عرض (cm)' }}</label><input id="calc-width" type="number" min="1" inputmode="numeric" placeholder="{{ $c['calc_width_placeholder'] ?? '۱۲۰' }}"></div>
-          <div class="alwin-calc__field"><label for="calc-height">{{ $c['calc_label_height'] ?? 'ارتفاع (cm)' }}</label><input id="calc-height" type="number" min="1" inputmode="numeric" placeholder="{{ $c['calc_height_placeholder'] ?? '۱۵۰' }}"></div>
+          <div class="alwin-calc__field"><label for="calc-width">{{ $c['calc_label_width'] ?? 'عرض (cm)' }}</label><input id="calc-width" type="number" min="1" max="800" step="any" inputmode="decimal" placeholder="{{ $c['calc_width_placeholder'] ?? '۱۲۰' }}"></div>
+          <div class="alwin-calc__field"><label for="calc-height">{{ $c['calc_label_height'] ?? 'ارتفاع (cm)' }}</label><input id="calc-height" type="number" min="1" max="800" step="any" inputmode="decimal" placeholder="{{ $c['calc_height_placeholder'] ?? '۱۵۰' }}"></div>
         </div>
         <div class="alwin-calc__estimate alwin-calc__estimate--full">
           <div class="alwin-calc__estimate-top">
@@ -66,15 +66,16 @@
               <span class="alwin-calc__estimate-label">{{ $c['calc_estimate_label'] ?? 'برآورد قیمت' }}</span>
               <span class="alwin-calc__estimate-hint">{{ $c['calc_estimate_hint'] ?? 'تقریبی — تأیید نهایی پس از بازدید' }}</span>
             </div>
-            <span class="alwin-calc__estimate-value">—</span>
+            <span class="alwin-calc__estimate-value" role="status">—</span>
           </div>
           <div class="alwin-calc__estimate-qty">
             <label for="calc-quantity">{{ $c['calc_quantity_label'] ?? 'تعداد' }}</label>
-            <input id="calc-quantity" type="number" min="1" value="1">
+            <input id="calc-quantity" type="number" min="1" max="99" inputmode="numeric" value="1">
           </div>
           <div class="alwin-calc__breakdown" hidden></div>
         </div>
-        <p class="alwin-calc__inline-error" hidden></p>
+        <p class="alwin-calc__inline-error" role="status" hidden></p>
+        <button type="button" class="alwin-calc__estimate-retry alwin-calc__btn-next" hidden>{{ \App\Support\PublicLanguage::text('تلاش دوباره', 'Try again') }}</button>
       </div>
       <div class="alwin-calc__step-panel" data-step="5" hidden>
         <p class="alwin-calc__lead">{{ $c['calc_lead_5'] ?? 'برای دریافت مشاوره رایگان، اطلاعات تماس را وارد کنید' }}</p>
@@ -90,9 +91,7 @@
         <h3 class="alwin-calc__success-title">{{ $c['calc_success_title'] ?? 'درخواست شما ثبت شد' }}</h3>
         <p class="alwin-calc__success-text">{{ $c['calc_success_text'] ?? 'کارشناسان ALWIN به زودی با شما تماس می‌گیرند.' }}</p>
         <div class="alwin-calc__success-actions">
-          <button type="button" class="rr-btn hover-bg-theme alwin-calc__close-btn">
-            <span class="btn-wrap"><span class="text-one">{{ $c['calc_btn_close'] ?? 'بستن' }}</span><span class="text-two">{{ $c['calc_btn_close'] ?? 'بستن' }}</span></span>
-          </button>
+          <button type="button" class="alwin-calc__close-btn">{{ $c['calc_btn_close'] ?? 'بستن' }}</button>
         </div>
       </div>
     </div>

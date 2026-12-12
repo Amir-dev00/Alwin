@@ -67,7 +67,8 @@
     hardwareId: null,
     hardwareType: "tilt",
     estimateTimer: null,
-    lastPrice: null,
+    estimateRequest: null,
+    opener: null,
     lastQuote: null,
     modelFilter: "",
     subFilter: "",
@@ -116,51 +117,45 @@
     return cat?.label || "";
   }
 
-  function calcPrice() {
-    const model = getModel();
-    if (!model || !window.AlwinPrice) return null;
-    const w = parseFloat(els.width?.value);
-    const h = parseFloat(els.height?.value);
-    if (!w || !h) return null;
-    const quote = window.AlwinPrice.quote(
-      {
-        model_id: state.modelId,
-        width_cm: w,
-        height_cm: h,
-        quantity: parseInt(els.quantity?.value || "1", 10) || 1,
-        profile_id: state.profileId,
-        glass_id: state.glassId,
-        hardware_id: state.hardwareId,
-        hardware_type: state.hardwareType,
-      },
-      DATA
-    );
-    state.lastQuote = quote;
-    return quote.ok ? quote.total : null;
-  }
-
   async function loadCatalog() {
     try {
-      const res = await fetch(`${API}/pricing`, { headers: { Accept: "application/json" } });
+      const res = await fetch(`${API}/pricing`, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(7000) });
       if (!res.ok) return;
       const json = await res.json();
       Object.assign(DATA, json);
       DATA.modelImage = function (id) {
         const m = DATA.models && (DATA.models[id] || DATA.models[String(id)]);
         if (m && m.image) return m.image;
-        return "assets/img/pricing/" + id + ".webp";
+        return "/assets/img/pricing/" + id + ".webp";
       };
     } catch {
       /* static catalog */
     }
   }
 
-  async function boot() {
+  function boot() {
     els.root = document.getElementById("alwin-calculator");
     if (!els.root || !DATA) return;
-    await loadCatalog();
-    localizeCatalog();
-    init();
+    const ready = loadCatalog().then(() => {
+      localizeCatalog();
+      init();
+    });
+
+    document.addEventListener("click", async event => {
+      const trigger = event.target.closest?.("[data-calculator-open]");
+      if (!trigger || event.defaultPrevented || event.button !== 0 ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      await ready;
+      state.opener = trigger;
+      const modelId = Number(trigger.dataset.calcModel);
+      if (modelId && DATA.models[modelId]) {
+        openWithModel(modelId, trigger.dataset.calcMaterial, trigger.dataset.calcHardwareType);
+      } else {
+        open();
+      }
+      els.closeBtn.focus({preventScroll: true});
+    });
   }
 
   function init() {
@@ -194,6 +189,7 @@
     els.error = $(".alwin-calc__error", els.root);
     els.inlineError = $(".alwin-calc__inline-error", els.root);
     els.btnBack = $(".alwin-calc__btn-back", els.root);
+    els.retryEstimate = $(".alwin-calc__estimate-retry", els.root);
     els.btnNext = $(".alwin-calc__btn-next", els.root);
     els.btnSubmit = $(".alwin-calc__btn-submit", els.root);
     els.foot = $(".alwin-calc__foot", els.root);
@@ -202,24 +198,12 @@
     populateSelects();
     renderTabs();
 
-    document.querySelectorAll("[data-calculator-open]").forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        const modelId = btn.dataset.calcModel ? Number(btn.dataset.calcModel) : null;
-        const materialId = btn.dataset.calcMaterial || null;
-        if (modelId && (DATA.models[modelId] || DATA.models[String(modelId)])) {
-          openWithModel(modelId, materialId);
-        } else {
-          open();
-        }
-      });
-    });
-
     els.backdrop?.addEventListener("click", close);
     els.closeBtn?.addEventListener("click", close);
     els.successClose?.addEventListener("click", close);
     els.btnBack?.addEventListener("click", onBack);
     els.btnNext?.addEventListener("click", onNext);
+    els.retryEstimate?.addEventListener("click", scheduleEstimate);
     els.btnSubmit?.addEventListener("click", onSubmit);
 
     els.search?.addEventListener("input", () => {
@@ -233,7 +217,20 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && els.root.classList.contains("is-open")) close();
+      if (!els.root.classList.contains("is-open")) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+      }
+      if (e.key === "Tab") {
+        const focusable = $$("button, input, select", els.root)
+          .filter(field => !field.disabled && field.getClientRects().length > 0);
+        const edge = e.shiftKey ? focusable[0] : focusable.at(-1);
+        if (document.activeElement === edge) {
+          e.preventDefault();
+          (e.shiftKey ? focusable.at(-1) : focusable[0]).focus();
+        }
+      }
     });
   }
 
@@ -485,7 +482,7 @@
   function renderSummary() {
     const m = getModel();
     if (!m || !els.summary) return;
-    const price = state.lastPrice || calcPrice();
+    const price = state.lastQuote?.total;
     const profile = DATA.profiles.find((p) => p.id === state.profileId)?.name || "";
     const glass = DATA.glass.find((g) => g.id === state.glassId)?.name || "";
     const isScreen = m.family === "screen" || m.tab === "screens";
@@ -515,11 +512,12 @@
     els.root.classList.remove("is-open");
     els.root.setAttribute("aria-hidden", "true");
     document.body.classList.remove("alwin-calc-open");
+    cancelEstimate();
+    if (state.opener?.isConnected) state.opener.focus({preventScroll: true});
   }
 
   /**
-   * Opens the wizard pre-loaded with a specific model (used by the
-   * products page cards), jumping straight to the options/dimensions step.
+   * Finds the tab and category for a model selected outside the wizard.
    */
   function findModelLocation(modelId, materialId) {
     const order = [];
@@ -539,7 +537,7 @@
     return null;
   }
 
-  function openWithModel(modelId, materialId) {
+  function openWithModel(modelId, materialId, hardwareType) {
     const location = findModelLocation(modelId, materialId);
     if (!location) {
       open();
@@ -555,6 +553,7 @@
     state.categoryId = location.catId;
     state.modelId = Number(modelId);
     fillProfileSelect();
+    if (hardwareType && els.hardwareType) els.hardwareType.value = hardwareType;
 
     renderCategories();
     renderModels();
@@ -569,7 +568,7 @@
     state.tab = null;
     state.categoryId = null;
     state.modelId = null;
-    state.lastPrice = null;
+    cancelEstimate();
     state.modelFilter = "";
     state.subFilter = "";
     if (els.search) els.search.value = "";
@@ -580,6 +579,7 @@
     if (els.phone) els.phone.value = "";
     if (els.estimate) els.estimate.textContent = "—";
     if (els.error) els.error.textContent = "";
+    setEstimateError("");
     state.profileId = defaultProfileId(state.tab);
     state.glassId = DATA.glass[0]?.id;
     state.hardwareId = DATA.hardware?.[0]?.id;
@@ -623,7 +623,10 @@
 
     if (els.foot) els.foot.hidden = s === "success";
     if (els.btnBack) els.btnBack.hidden = s === 1 || s === "success";
-    if (els.btnNext) els.btnNext.hidden = s !== 4;
+    if (els.btnNext) {
+      els.btnNext.hidden = s !== 4;
+      els.btnNext.disabled = !state.lastQuote;
+    }
     if (els.btnSubmit) els.btnSubmit.hidden = s !== 5;
 
     if (s === 4) syncOptionVisibility();
@@ -635,59 +638,85 @@
   }
 
   function onNext() {
-    if (state.step !== 4) return;
-    if (!els.width?.value || !els.height?.value) {
-      if (els.inlineError) {
-        els.inlineError.textContent = t("calc_error_size", "لطفاً عرض و ارتفاع را وارد کنید.");
-        els.inlineError.hidden = false;
-      }
-      return;
-    }
-    if (els.inlineError) els.inlineError.hidden = true;
-    state.lastPrice = calcPrice();
-    goStep(5);
+    if (state.step === 4 && state.lastQuote) goStep(5);
+  }
+
+  function cancelEstimate() {
+    clearTimeout(state.estimateTimer);
+    state.estimateRequest?.abort();
+    state.estimateRequest = null;
+  }
+
+  function setEstimateError(message, retry = false) {
+    els.inlineError.textContent = message;
+    els.inlineError.hidden = !message;
+    els.retryEstimate.hidden = !retry;
+  }
+
+  function renderEstimate(price) {
+    els.estimate.textContent = price;
+    els.btnNext.disabled = !state.lastQuote;
+    renderBreakdown();
   }
 
   function scheduleEstimate() {
-    clearTimeout(state.estimateTimer);
-    state.estimateTimer = setTimeout(runEstimate, 200);
+    cancelEstimate();
+    state.lastQuote = null;
+    renderEstimate("—");
+    setEstimateError("");
+
+    if (!getModel() || !els.width.value || !els.height.value) return;
+    if (![els.width, els.height, els.quantity].every(field => field.validity.valid) || !els.quantity.value) {
+      setEstimateError(english
+        ? "Enter dimensions from 1 to 800 cm and a whole quantity from 1 to 99."
+        : "ابعاد را بین ۱ تا ۸۰۰ سانتی‌متر و تعداد را به صورت عدد صحیح بین ۱ تا ۹۹ وارد کنید.");
+      return;
+    }
+
+    const input = {
+      model_id: state.modelId,
+      width_cm: els.width.valueAsNumber,
+      height_cm: els.height.valueAsNumber,
+      quantity: els.quantity.valueAsNumber,
+      profile_id: state.profileId,
+      glass_id: state.glassId,
+      hardware_id: state.hardwareId,
+      hardware_type: state.hardwareType,
+    };
+    renderEstimate(english ? "Calculating…" : "در حال محاسبه…");
+    state.estimateTimer = setTimeout(() => runEstimate(input), 200);
   }
 
-  async function runEstimate() {
-    const price = calcPrice();
-    state.lastPrice = price;
-    if (els.estimate) els.estimate.textContent = formatPrice(price);
-    renderBreakdown();
-
-    if (!price || !getModel()) return;
-
+  async function runEstimate(input) {
+    const request = new AbortController();
+    state.estimateRequest = request;
     try {
       const res = await fetch(`${API}/calculator/estimate`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          product_type_id: state.modelId,
-          model_id: state.modelId,
-          width_cm: parseFloat(els.width.value),
-          height_cm: parseFloat(els.height.value),
-          quantity: parseInt(els.quantity?.value || "1", 10) || 1,
-          profile_id: state.profileId,
-          glass_id: state.glassId,
-          hardware_id: state.hardwareId,
-          hardware_type: state.hardwareType,
-        }),
+        signal: request.signal,
+        body: JSON.stringify(input),
       });
-      if (res.ok) {
-        const json = await res.json();
-        if (json.ok && json.total) {
-          state.lastPrice = json.total;
-          state.lastQuote = json;
-          if (els.estimate) els.estimate.textContent = formatPrice(json.total);
-          renderBreakdown();
-        }
+      if (!res.ok) throw new Error("estimate unavailable");
+      const quote = await res.json();
+      if (state.estimateRequest !== request) return;
+      if (!quote.ok || !(quote.total > 0)) {
+        renderEstimate("—");
+        setEstimateError(english
+          ? "This configuration has no online price. Try another option or contact ALWIN."
+          : "برای این مشخصات قیمت آنلاین در دسترس نیست. گزینه دیگری را انتخاب کنید یا با آلوین تماس بگیرید.");
+        return;
       }
+      state.lastQuote = quote;
+      renderEstimate(formatPrice(quote.total));
     } catch {
-      /* client estimate */
+      if (state.estimateRequest !== request) return;
+      renderEstimate("—");
+      setEstimateError(english
+        ? "The price could not be calculated. Please try again."
+        : "محاسبه قیمت انجام نشد. دوباره تلاش کنید.", true);
+    } finally {
+      if (state.estimateRequest === request) state.estimateRequest = null;
     }
   }
 
@@ -709,7 +738,7 @@
   }
 
   async function onSubmit() {
-    if (!getModel() || !els.name?.value?.trim() || !els.phone?.value?.trim()) {
+    if (!state.lastQuote || !getModel() || !els.name?.value?.trim() || !els.phone?.value?.trim()) {
       if (els.error) els.error.textContent = t("calc_error_contact", "لطفاً نام و شماره تماس را وارد کنید.");
       return;
     }
@@ -737,7 +766,7 @@
             glass: state.glassId,
             hardware: state.hardwareId,
             hardware_type: state.hardwareType,
-            estimate: state.lastPrice,
+            estimate: state.lastQuote.total,
           }),
         }),
       });

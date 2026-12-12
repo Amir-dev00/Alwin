@@ -525,21 +525,6 @@ html[dir="ltr"] .service-process__link::before {background:linear-gradient(90deg
 .footer-main ul{list-style:none;margin:0;padding:0}.footer-main li+li{margin-top:4px}
 .footer-main a:hover,.footer-bottom a:hover{color:var(--blue);text-decoration:underline}
 .footer-bottom{border-top:1px solid var(--alwin-line);padding:11px 0 calc(var(--dock-height) + var(--dock-edge) + 16px);font-size:.76rem}
-#quote-dialog{width:min(94vw,540px);max-height:90dvh;padding:23px 25px;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--alwin-paper);box-shadow:0 26px 100px #081c2e55}
-#quote-dialog::backdrop{background:#0b1c2bc0}
-.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
-.dialog-head h2{font-size:1.45rem;font-weight:850}
-.close-dialog{width:38px;height:38px;border:1px solid var(--alwin-line);border-radius:5px;background:#fff;color:var(--ink);font:500 24px/1 Arial}
-#quote-dialog p{color:var(--muted);font-size:.89rem;margin-bottom:13px}
-#quote-form label,#quote-form legend{display:block;margin:10px 0 3px;font-weight:700;font-size:.87rem}
-#quote-form label span{color:var(--muted);font-weight:400;font-size:.77rem}
-#quote-form input,#quote-form select,#quote-form textarea{display:block;width:100%;border:1px solid var(--alwin-line);border-radius:5px;background:#fff;color:var(--ink);padding:7px 9px;font-size:.9rem}
-#quote-form select,#quote-form input{min-height:42px}
-#quote-form textarea{resize:vertical}
-#quote-form fieldset{border:0;padding:0;margin:10px 0 0}
-#quote-form fieldset label{margin-top:3px}
-.dimensions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.dialog-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
 @media(max-width:1100px){.wrap{width:calc(100% - 54px)}.header-actions{gap:12px}.hero-main{min-height:475px}.hero-copy{padding:32px}}
 @media(max-width:850px){.wrap{width:calc(100% - 36px)}.header-phone bdi{display:none}.brand,.brand img{width:116px}.hero-main{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:410px}.hero-copy{padding:25px}.systems-section,.projects-section{padding-block:57px}.secondary-card .system-copy{padding:12px}.contact-band{padding:26px}}
 @media(max-width:660px){
@@ -577,7 +562,7 @@ html[dir="ltr"] .service-process__link::before {background:linear-gradient(90deg
   .motion-actions .button {min-height:34px;padding-inline:9px;font-size:.75rem}
 
   .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.project-card:last-child{grid-column:span 2}.project-card:last-child img{aspect-ratio:2.22}.project-card div{padding:7px 8px 9px 33px}.project-card h3{font-size:.91rem}.project-card i{width:22px;height:22px;inset:auto auto 9px 6px}.project-card span{font-size:.65rem}
-  .contact-section{margin-bottom:28px}.contact-band{padding:19px 13px;gap:14px;align-items:flex-start;flex-direction:column}.contact-band p:not(.eyebrow){font-size:.83rem}.contact-actions .button{padding-inline:10px;font-size:.81rem}.footer-main{grid-template-columns:1fr 1.3fr;gap:13px;padding:23px 0}.footer-main>div:first-child{grid-column:span 2}.footer-main .brand{margin-bottom:4px}.footer-main p,.footer-main ul{font-size:.76rem}.footer-bottom{font-size:.7rem}.dialog-actions .action-pill{font-size:.8rem}
+  .contact-section{margin-bottom:28px}.contact-band{padding:19px 13px;gap:14px;align-items:flex-start;flex-direction:column}.contact-band p:not(.eyebrow){font-size:.83rem}.contact-actions .button{padding-inline:10px;font-size:.81rem}.footer-main{grid-template-columns:1fr 1.3fr;gap:13px;padding:23px 0}.footer-main>div:first-child{grid-column:span 2}.footer-main .brand{margin-bottom:4px}.footer-main p,.footer-main ul{font-size:.76rem}.footer-bottom{font-size:.7rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
@@ -747,7 +732,7 @@ button,.button {border-radius:999px}
 .assistant-header h2 {font-size:.92rem}
 .assistant-header p {font-size:.68rem}
 .assistant-close {margin-inline-start:auto;flex:none;border-radius:50%;width:32px;height:32px}
-.assistant-prompts button,.assistant-composer button,.assistant-composer input,.close-dialog {border-radius:999px}
+.assistant-prompts button,.assistant-composer button,.assistant-composer input {border-radius:999px}
 .assistant-disclosure {padding-bottom:6px}
 @media (max-width:950px) {
   .hero-main {min-height:clamp(480px,65svh,640px)}

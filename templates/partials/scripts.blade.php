@@ -8,5 +8,4 @@ window.ALWIN_CONFIG = {
 {{ $extraScripts ?? $slot ?? '' }}
 <script defer src="{{ asset('assets/js/config.js') }}?v=4.8"></script>
 <script defer src="{{ asset('assets/js/pricing-data.js') }}?v=2.1"></script>
-<script defer src="{{ asset('assets/js/pricing-engine.js') }}?v=1.0"></script>
-<script defer src="{{ asset('assets/js/calculator.js') }}?v=2.4"></script>
+<script defer src="{{ asset('assets/js/calculator.js') }}?v=2.5"></script>

@@ -40,7 +40,8 @@
   <link rel="stylesheet" href="{{ asset('assets/vendor/fontawesome.min.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}?v={{ $assetV }}">
   <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=4">
-  <link rel="stylesheet" href="{{ asset('assets/css/alwin.css') }}?v=5.6">
+  <link rel="stylesheet" href="{{ asset('assets/css/alwin.css') }}?v=5.7">
+  <link rel="stylesheet" href="{{ asset('assets/css/calculator.css') }}?v=1">
   {{ $styles ?? '' }}
   <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v={{ $assetV }}">
   <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
