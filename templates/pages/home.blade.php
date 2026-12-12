@@ -10,11 +10,11 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=47">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=48">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=16">
-<link rel="stylesheet" href="{{ asset('assets/css/public-controls.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('assets/css/public-controls.css') }}?v=2">
 </head>
 <body id="top" data-alvino-endpoint="{{ url('/api/v1/alvino') }}">
 <a class="skip" href="#content">{{ PublicLanguage::text('رفتن به محتوا', 'Skip to content') }}</a>
@@ -87,11 +87,17 @@
     </div>
   </section>
 
-  <section class="operation-section" id="operation" aria-labelledby="operation-title">
-    <div class="wrap">
+  <section class="operation-section wrap" id="operation" aria-labelledby="operation-title">
+    <div class="operation-shell">
       <header class="section-head"><div><p class="eyebrow">{{ PublicLanguage::text('مقایسه مدل‌ها', 'Compare systems') }}</p><h2 id="operation-title">{{ PublicLanguage::text('هر سیستم چطور کار می‌کند؟', 'How does each system work?') }}</h2></div></header>
       <div class="operation-layout">
-        <div class="model-picker" id="model-picker" role="group" aria-label="انتخاب سیستم درب و پنجره"></div>
+        <div class="model-selection">
+          <div class="model-picker" id="model-picker" role="group" aria-label="{{ PublicLanguage::text('انتخاب سیستم درب و پنجره', 'Choose a door or window system') }}"></div>
+          <button class="button action-pill action-pill--light model-picker-toggle" id="model-picker-toggle" type="button" aria-controls="model-picker" aria-expanded="false" hidden>
+            <span id="model-picker-toggle-label">{{ PublicLanguage::text('مشاهده همه مدل‌ها', 'Show all models') }}</span>
+            <span class="model-picker-toggle__chevron" aria-hidden="true"></span>
+          </button>
+        </div>
         <div class="motion-panel" aria-labelledby="model-title">
           <div class="motion-top"><div><bdi class="system-en" lang="en" dir="ltr" id="model-en">FOLDING</bdi><h3 id="model-title">{{ PublicLanguage::text('سیستم آکاردئونی', 'Folding system') }}</h3></div><span class="motion-label" id="motion-label" hidden>{{ PublicLanguage::text('نمایش نصب', 'Installation') }}</span></div>
           <div class="motion-stage" id="motion-stage">
@@ -106,8 +112,15 @@
         </div>
       </div>
       <noscript><p>{{ PublicLanguage::text('برای مشاهده موشن سیستم‌ها، فایل را در مرورگری باز کنید که جاوااسکریپت فعال باشد.', 'Enable JavaScript to view the system animations.') }}</p></noscript>
-      <div class="other-products"><span>{{ PublicLanguage::text('تصاویر و جزئیات مدل‌ها', 'Model photos and details') }}</span><a class="button action-pill action-pill--light" href="/products">{{ PublicLanguage::text('کاتالوگ فعلی آلوین', 'ALWIN catalogue') }} <span aria-hidden="true" class="diag-arrow out"></span></a></div>
     </div>
+    <aside class="catalog-callout" aria-labelledby="catalog-callout-title">
+      <img class="catalog-callout__image" src="{{ asset('assets/homepage/system-lift-slide.webp') }}?v=2" width="900" height="600" alt="" loading="lazy">
+      <div class="catalog-callout__copy">
+        <h3 id="catalog-callout-title">{{ PublicLanguage::text('کاتالوگ آلوین', 'ALWIN catalogue') }}</h3>
+        <p>{{ PublicLanguage::text('عکس‌ها و مشخصات درب، پنجره و توری‌های آلوین را یک‌جا ببینید.', 'Browse photos and specifications for ALWIN doors, windows and screens.') }}</p>
+        <a class="button inverse" href="/products">{{ PublicLanguage::text('ورود به کاتالوگ', 'Browse the catalogue') }} <span aria-hidden="true" class="diag-arrow out"></span></a>
+      </div>
+    </aside>
   </section>
 
   <section class="wrap projects-section" id="projects" aria-labelledby="projects-title">
@@ -127,11 +140,11 @@
   </section>
 
   <section class="wrap contact-section" id="contact" aria-labelledby="contact-title">
-    <div class="contact-band"><div><p class="eyebrow">{{ PublicLanguage::text('مشاوره و برآورد پروژه', 'Project advice and estimates') }}</p><h2 id="contact-title">{{ PublicLanguage::text('برای پروژه‌تان استعلام بگیرید', 'Get a quote for your project') }}</h2><p>{{ PublicLanguage::text('مدل و ابعاد تقریبی را وارد کنید یا درباره انتخاب سیستم با کارشناسان آلوین تماس بگیرید.', 'Enter the system and approximate dimensions, or speak to ALWIN for help choosing.') }}</p></div><div class="contact-actions"><a class="button inverse quote-trigger" href="/contact">{{ PublicLanguage::text('آماده‌کردن استعلام', 'Prepare a quote request') }} <span aria-hidden="true" class="diag-arrow"></span></a><a class="button on-dark" href="tel:+989909777090"><span class="icon-phone" aria-hidden="true"></span><bdi dir="ltr">۰۹۹۰۹۷۷۷۰۹۰</bdi></a></div></div>
+    <div class="contact-band"><div><p class="eyebrow">{{ PublicLanguage::text('مشاوره و برآورد پروژه', 'Project advice and estimates') }}</p><h2 id="contact-title">{{ PublicLanguage::text('برای پروژه‌تان استعلام بگیرید', 'Get a quote for your project') }}</h2><p>{{ PublicLanguage::text('مدل و ابعاد تقریبی را وارد کنید یا درباره انتخاب سیستم با کارشناسان آلوین تماس بگیرید.', 'Enter the system and approximate dimensions, or speak to ALWIN for help choosing.') }}</p></div><div class="contact-actions"><a class="button inverse quote-trigger" href="/contact">{{ PublicLanguage::text('استعلام قیمت', 'Request a quote') }} <span aria-hidden="true" class="diag-arrow"></span></a><a class="button on-dark" href="tel:+989909777090"><svg class="contact-phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 3H4.6C3.7 3 3 3.7 3 4.6A16.4 16.4 0 0 0 19.4 21c.9 0 1.6-.7 1.6-1.6v-2.6l-4.1-1.6-1.6 2a13 13 0 0 1-8.5-8.5l2-1.6L7.2 3Z"/></svg><bdi dir="ltr">۰۹۹۰۹۷۷۷۰۹۰</bdi></a></div></div>
   </section>
 </main>
 <footer class="site-footer">
-  <div class="wrap"><div class="footer-main"><div><a class="brand" href="#top" aria-label="{{ PublicLanguage::text('آلوین، ابتدای صفحه', 'ALWIN, back to top') }}"><img src="{{ \App\Support\Site::mediaUrl($siteSettings['logo'] ?? null, 'assets/img/brand/logo.png') }}" alt="{{ PublicLanguage::text('آلوین', 'ALWIN') }}" width="155" height="46" loading="lazy"></a><p>{{ PublicLanguage::text('طراحی، تولید و نصب درب و پنجره و نمای شیشه‌ای', 'Design, manufacture, and installation of glazed doors, windows, and façades') }}</p></div><div><h2>{{ PublicLanguage::text('دسترسی سریع', 'Quick links') }}</h2><ul><li><a href="#systems">{{ PublicLanguage::text('سیستم‌ها', 'Systems') }}</a></li><li><a href="#projects">{{ PublicLanguage::text('پروژه‌ها', 'Projects') }}</a></li><li><a href="/about">{{ PublicLanguage::text('درباره آلوین', 'About ALWIN') }}</a></li><li><a href="/articles">{{ PublicLanguage::text('مقالات', 'Articles') }}</a></li></ul></div><div><h2>{{ PublicLanguage::text('ارتباط با آلوین', 'Contact ALWIN') }}</h2><ul><li><a href="tel:+989909777090"><bdi dir="ltr">۰۹۹۰۹۷۷۷۰۹۰</bdi></a></li><li><a href="mailto:info@alwinco.ir"><bdi dir="ltr">info@alwinco.ir</bdi></a></li><li>{{ PublicLanguage::text('تهران، بزرگراه اشرفی اصفهانی، ابتدای جلال آل‌احمد، پلاک ۱۸۲، ساختمان آوند، طبقه ۵', 'Avand Building, 5th floor, No. 182, Jalal Al-e Ahmad and Ashrafi Esfahani, Tehran') }}</li></ul></div></div><div class="footer-bottom"><span>{{ PublicLanguage::text('© آلوین. همه حقوق محفوظ است.', '© ALWIN. All rights reserved.') }}</span><a href="#top">{{ PublicLanguage::text('ابتدای صفحه', 'Back to top') }} <span aria-hidden="true">↑</span></a></div></div>
+  <div class="wrap"><div class="footer-main"><div><a class="brand" href="#top" aria-label="{{ PublicLanguage::text('آلوین، ابتدای صفحه', 'ALWIN, back to top') }}"><img src="{{ \App\Support\Site::mediaUrl($siteSettings['logo'] ?? null, 'assets/img/brand/logo.png') }}" alt="{{ PublicLanguage::text('آلوین', 'ALWIN') }}" width="155" height="46" loading="lazy"></a><p>{{ PublicLanguage::text('طراحی، تولید و نصب درب و پنجره و نمای شیشه‌ای', 'Design, manufacture, and installation of glazed doors, windows, and façades') }}</p></div><div><h2>{{ PublicLanguage::text('دسترسی سریع', 'Quick links') }}</h2><ul><li><a href="#systems">{{ PublicLanguage::text('سیستم‌ها', 'Systems') }}</a></li><li><a href="#projects">{{ PublicLanguage::text('پروژه‌ها', 'Projects') }}</a></li><li><a href="/about">{{ PublicLanguage::text('درباره آلوین', 'About ALWIN') }}</a></li><li><a href="/articles">{{ PublicLanguage::text('مقالات', 'Articles') }}</a></li></ul></div><div><h2>{{ PublicLanguage::text('ارتباط با آلوین', 'Contact ALWIN') }}</h2><ul><li><a href="tel:+989909777090"><bdi dir="ltr">۰۹۹۰۹۷۷۷۰۹۰</bdi></a></li><li><a href="mailto:info@alwinco.ir"><bdi dir="ltr">info@alwinco.ir</bdi></a></li><li>{{ PublicLanguage::text('تهران، بزرگراه اشرفی اصفهانی، ابتدای جلال آل‌احمد، پلاک ۱۸۲، ساختمان آوند، طبقه ۵', 'Avand Building, 5th floor, No. 182, Jalal Al-e Ahmad and Ashrafi Esfahani, Tehran') }}</li></ul></div></div><div class="footer-bottom">@include('partials.footer-legal')</div></div>
 </footer>
 
 @include('partials.public-dock')
@@ -171,7 +184,7 @@
     <div class="dialog-actions"><button class="button primary" type="submit">{{ PublicLanguage::text('بازکردن برنامه ایمیل', 'Open email app') }} <span aria-hidden="true" class="diag-arrow"></span></button><a class="button action-pill action-pill--light" href="/products">{{ PublicLanguage::text('محاسبه‌گر سایت آلوین', 'ALWIN estimate calculator') }} <span aria-hidden="true" class="diag-arrow out"></span></a></div>
   </form>
 </dialog>
-<script src="{{ asset('assets/homepage/home.js') }}?v=14" defer></script>
+<script src="{{ asset('assets/homepage/home.js') }}?v=15" defer></script>
 <script src="{{ asset('assets/homepage/hero-fold.js') }}?v=16" defer></script>
 </body>
 </html>
