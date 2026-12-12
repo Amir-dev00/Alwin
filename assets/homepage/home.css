@@ -1,5 +1,3 @@
-@font-face{font-family:Vazirmatn;src:url('arabic.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0600-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:Vazirmatn;src:url('latin.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-2199,U+2212}
 :root {
   color-scheme: light;
   --ink:var(--alwin-ink);--muted:var(--alwin-muted);--navy:var(--alwin-navy);--blue:var(--alwin-primary);--accent:var(--alwin-ice);
@@ -1098,14 +1096,26 @@ html.alwin-home {
  .assistant-panel {bottom:calc(var(--dock-edge) + 64px)}
 }
 
+.section-head.section-head--aligned {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  row-gap:0;
+}
+.section-head--aligned > .eyebrow {grid-column:1 / -1}
+.section-head.section-head--aligned > .action-pill {margin-block-start:5px}
+@media (max-width:480px) {
+  .section-head--aligned h2 {font-size:clamp(1.2rem,4.7vw,1.5rem)}
+}
+
 .customer-reviews {
   padding-block:clamp(34px,6vw,78px);
   margin-block-end:clamp(36px,6vw,76px);
   overflow:hidden;
   color:var(--alwin-navy);
-  background:radial-gradient(ellipse at 74% 0%,var(--alwin-ice),transparent 54%),
-    linear-gradient(155deg,var(--alwin-tint),var(--alwin-paper));
-  border-block:1px solid var(--alwin-line);
+  background:var(--alwin-ice);
+  background:color-mix(in srgb,var(--alwin-blue) 24%,var(--alwin-white));
+  border-block:1px solid rgb(var(--alwin-blue-rgb) / .32);
 }
 .customer-reviews__head {
   display:flex;

@@ -9,8 +9,8 @@
     <link rel="stylesheet" href="{{ asset('assets/css/about.css') }}?v=1.3">
   </x-slot:styles>
   <x-slot:scripts>
-    <script src="{{ asset('assets/js/about.js') }}?v=1.0"></script>
-    <script src="{{ asset('assets/js/contact.js') }}?v=1.3"></script>
+    <script src="{{ asset('assets/js/about.js') }}?v=1.0" defer></script>
+    <script src="{{ asset('assets/js/contact.js') }}?v=1.3" defer></script>
   </x-slot:scripts>
 
   @php

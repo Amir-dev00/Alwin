@@ -8,9 +8,9 @@ use App\Models\NavigationItem;
 use App\Models\Page;
 use App\Models\Partner;
 use App\Models\Product;
-use App\Models\ProductCategory;
 use App\Models\Project;
 use App\Models\Setting;
+use App\Support\PublicCatalog;
 use App\Support\Site;
 use App\Support\SiteCache;
 use Illuminate\Http\JsonResponse;
@@ -91,53 +91,12 @@ class SiteController extends Controller
 
     public function products(): JsonResponse
     {
-        $payload = Cache::remember(SiteCache::KEYS[1], 30, function () {
-            $products = Product::query()
-                ->with(['category', 'imageClose', 'imageOpen'])
-                ->where('status', 'published')
-                ->listed()
-                ->orderBy('sort_order')
-                ->get()
-                ->map->toPublicArray()
-                ->values();
-
-            $categories = ProductCategory::query()
-                ->where('is_active', true)
-                ->orderBy('sort_order')
-                ->pluck('name');
-
-            return [
-                'schema_version' => '1.1',
-                'summary' => [
-                    'product_count' => $products->count(),
-                    'categories' => $categories,
-                ],
-                'products' => $products,
-            ];
-        });
-
-        return response()->json($payload);
+        return response()->json(PublicCatalog::products());
     }
 
     public function projects(): JsonResponse
     {
-        $payload = Cache::remember(SiteCache::KEYS[2], 30, function () {
-            $projects = Project::query()
-                ->with('image')
-                ->where('status', 'published')
-                ->listed()
-                ->orderBy('sort_order')
-                ->get()
-                ->map->toPublicArray()
-                ->values();
-
-            return [
-                'projects' => $projects,
-                'project_count' => $projects->count(),
-            ];
-        });
-
-        return response()->json($payload);
+        return response()->json(PublicCatalog::projects());
     }
 
     public function project(string $slug): JsonResponse

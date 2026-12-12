@@ -9,8 +9,8 @@
 <title>{{ PublicLanguage::english() ? 'ALWIN | Aluminium doors, windows, and façades' : ($page?->seo_title ?: 'آلوین | سیستم‌های آلومینیومی درب، پنجره و نما') }}</title>
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
-<link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=57">
+<link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=4">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=58">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=16">
@@ -118,7 +118,7 @@
   @include('partials.featured-products')
 
   <section class="wrap projects-section" id="projects" aria-labelledby="projects-title">
-    <header class="section-head"><div><p class="eyebrow">{{ PublicLanguage::text('نمونه‌کارهای آلوین', 'Selected ALWIN work') }}</p><h2 id="projects-title">{{ PublicLanguage::english() ? 'Completed projects' : ($blocks['work_title'] ?? 'پروژه‌های اجراشده') }}</h2></div><a class="button action-pill action-pill--light" href="/projects">@include('partials.button-roll-label', ['label' => PublicLanguage::english() ? 'All projects' : ($blocks['work_all_button'] ?? 'همه پروژه‌ها')]) <span aria-hidden="true">←</span></a></header>
+    <header class="section-head section-head--aligned"><p class="eyebrow">{{ PublicLanguage::text('نمونه‌کارهای آلوین', 'Selected ALWIN work') }}</p><h2 id="projects-title">{{ PublicLanguage::english() ? 'Completed projects' : ($blocks['work_title'] ?? 'پروژه‌های اجراشده') }}</h2><a class="button action-pill action-pill--light" href="/projects">@include('partials.button-roll-label', ['label' => PublicLanguage::english() ? 'All projects' : ($blocks['work_all_button'] ?? 'همه پروژه‌ها')]) <span aria-hidden="true">←</span></a></header>
     <div class="project-grid">
       @foreach ($projects as $project)
         <a class="project-card" href="{{ route('projects.show', $project) }}">

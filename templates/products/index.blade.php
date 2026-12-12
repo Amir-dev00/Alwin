@@ -14,8 +14,9 @@
     <link rel="stylesheet" href="{{ asset('assets/css/products.css') }}?v=1.4">
   </x-slot:styles>
   <x-slot:scripts>
-    <script src="{{ asset('assets/js/products.js') }}?v=2.6"></script>
+    <script src="{{ asset('assets/js/products.js') }}?v=2.7" defer></script>
   </x-slot:scripts>
+  <script type="application/json" id="alwin-catalog-data">@json($catalog)</script>
   <script type="application/json" id="alwin-page-copy">{!! json_encode($pageCopy, JSON_UNESCAPED_UNICODE) !!}</script>
 
   <section class="interior-hero interior-hero--catalog" aria-labelledby="interior-title">

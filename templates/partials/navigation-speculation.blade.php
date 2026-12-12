@@ -1,20 +1,12 @@
 <script type="speculationrules">
 {
-  "prerender": [
-    {
-      "where": {
-        "href_matches": ["/products", "/projects", "/articles", "/about", "/contact"]
-      },
-      "eagerness": "moderate"
-    }
-  ],
-  "prefetch": [
-    {
-      "where": {
-        "href_matches": "/"
-      },
-      "eagerness": "moderate"
-    }
-  ]
+  "prefetch": [{
+    "where": { "selector_matches": "#main-nav a:not([aria-current='page'])" },
+    "eagerness": "eager"
+  }],
+  "prerender": [{
+    "where": { "selector_matches": "#main-nav a:not([aria-current='page'])" },
+    "eagerness": "moderate"
+  }]
 }
 </script>

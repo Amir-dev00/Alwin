@@ -236,17 +236,18 @@
     try {
       const api = (window.ALWIN_CONFIG && window.ALWIN_CONFIG.apiUrl) || "/api/v1";
       const urls = [api + "/projects", DATA_URL];
-      let data = null;
+      const initialCatalog = document.getElementById("alwin-catalog-data");
+      let data = initialCatalog ? JSON.parse(initialCatalog.textContent) : null;
       for (const url of urls) {
+        if (Array.isArray(data?.projects)) break;
         try {
           const res = await fetch(url, { headers: { Accept: "application/json" } });
           if (res.ok) {
             data = await res.json();
-            if (data && data.projects) break;
           }
         } catch (e) {}
       }
-      if (!data) throw new Error("no catalog");
+      if (!Array.isArray(data?.projects)) throw new Error("no catalog");
       PROJECTS = buildCatalog(data.projects || []);
       renderFilters();
       renderGrid();

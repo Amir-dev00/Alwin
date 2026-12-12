@@ -4,6 +4,7 @@ namespace App\Controllers\Web;
 
 use App\Controllers\Controller;
 use App\Models\Project;
+use App\Support\PublicCatalog;
 use App\Support\Site;
 use Illuminate\Contracts\View\View;
 
@@ -16,6 +17,7 @@ class ProjectCatalogController extends Controller
         return view('projects.index', [
             'page' => $page,
             'blocks' => $page?->blockMap() ?? [],
+            'catalog' => PublicCatalog::projects(),
             'projectCount' => Project::query()->where('status', 'published')->count(),
         ]);
     }

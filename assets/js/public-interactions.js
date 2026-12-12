@@ -60,6 +60,24 @@
     attributes: true, attributeFilter: textAttributes,
   });
 
+  const progress = document.querySelector(".progress-wrap");
+  if (progress) {
+    const ring = progress.querySelector("path");
+    ring.style.strokeDasharray = "1";
+    const updateProgress = () => {
+      const remaining = document.documentElement.scrollHeight - window.innerHeight;
+      ring.style.strokeDashoffset = remaining > 0 ? 1 - window.scrollY / remaining : 1;
+      progress.classList.toggle("active-progress", window.scrollY > 50);
+    };
+    window.addEventListener("scroll", updateProgress, {passive: true});
+    window.addEventListener("resize", updateProgress);
+    progress.addEventListener("click", () => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({top: 0, behavior: reducedMotion ? "instant" : "smooth"});
+    });
+    updateProgress();
+  }
+
   // Preserve the native tel: action on phones, including on iPadOS desktop-style browsers.
   const mobile = navigator.userAgentData?.mobile === true
     || /Android|iPhone|iPad|iPod|IEMobile|Windows Phone/i.test(navigator.userAgent)

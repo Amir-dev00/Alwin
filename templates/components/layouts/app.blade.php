@@ -35,18 +35,11 @@
   @endif
   {{ $head ?? '' }}
   <link rel="canonical" href="{{ url()->current() }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/x-icon" href="{{ $faviconUrl }}">
   <link rel="stylesheet" href="{{ asset('assets/vendor/bootstrap.min.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/vendor/fontawesome.min.css') }}">
-  <link rel="stylesheet" href="{{ asset('assets/vendor/swiper-bundle.min.css') }}">
-  <link rel="stylesheet" href="{{ asset('assets/vendor/meanmenu.min.css') }}">
-  <link rel="stylesheet" href="{{ asset('assets/vendor/magnific-popup.css') }}">
-  <link rel="stylesheet" href="{{ asset('assets/vendor/animate.min.css') }}">
   <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}?v={{ $assetV }}">
-  <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
+  <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=4">
   <link rel="stylesheet" href="{{ asset('assets/css/alwin.css') }}?v=5.6">
   {{ $styles ?? '' }}
   <link rel="stylesheet" href="{{ asset('assets/css/responsive.css') }}?v={{ $assetV }}">
@@ -60,7 +53,6 @@
   @include('partials.chrome')
   @include('partials.public-header', ['siteSettings' => $settings])
 
-  <div class="has-smooth" id="has_smooth"></div>
   <div id="smooth-wrapper">
     <div id="smooth-content">
       <main>
@@ -73,6 +65,6 @@
   @include('partials.public-dock')
   @include('partials.calculator')
   @include('partials.scripts', ['extraScripts' => $scripts ?? ''])
-<script src="{{ asset('assets/js/public-interactions.js') }}?v=1" defer></script>
+<script src="{{ asset('assets/js/public-interactions.js') }}?v=2" defer></script>
 </body>
 </html>
