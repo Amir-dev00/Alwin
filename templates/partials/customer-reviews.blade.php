@@ -1,6 +1,28 @@
 @php
   use App\Support\PublicLanguage;
   $english = PublicLanguage::english();
+  $sampleReviews = $customerReviews === [];
+  if ($sampleReviews) {
+    $examples = [
+      ['پروژه نمونه تراس', 'Sample terrace project', 5,
+       'بعد از نصب در آکاردئونی، تراس راحت‌تر به فضای نشیمن وصل شد. زمان‌بندی نصب هم از قبل مشخص بود.',
+       'The folding door made it easier to open the living area onto the terrace. The installation schedule was clear from the start.'],
+      ['پروژه نمونه بازسازی', 'Sample renovation project', 4,
+       'پنجره‌های جدید خیلی روان باز و بسته می‌شن. تیم نصب بعد از کار، روش تنظیم و نگهداری رو توضیح داد.',
+       'The new windows open and close smoothly. The installers explained how to adjust and maintain them.'],
+      ['پروژه نمونه ویلایی', 'Sample villa project', 5,
+       'برای انتخاب مدل و رنگ فریم چند گزینه بهمون معرفی شد. نتیجه با چیزی که برای نما در نظر داشتیم هماهنگ بود.',
+       'We were shown several options for the opening style and frame colour. The result matched the façade we had planned.'],
+      ['پروژه نمونه واحد مسکونی', 'Sample apartment project', 4,
+       'اندازه‌گیری دقیق بود و بعد از نصب هم برای بررسی رگلاژ پنجره‌ها پیگیری کردند.',
+       'The measurements were accurate, and the team followed up to check the window adjustments after installation.'],
+    ];
+    $customerReviews = array_map(fn ($item) => [
+      'project' => $item[$english ? 1 : 0],
+      'rating' => $item[2],
+      'review' => $item[$english ? 4 : 3],
+    ], $examples);
+  }
   $reviewCount = count($customerReviews);
   $reviewCopies = $reviewCount ? (int) ceil(6 / $reviewCount) : 0;
   $reviewErrors = $errors->getBag('customerReview');
@@ -11,12 +33,17 @@
       <h2 id="customer-reviews-title">{{ PublicLanguage::text('رضایت مشتریان', 'Customer reviews') }}</h2>
       <p>{{ PublicLanguage::text('تجربه مشتریان از پروژه‌های آلوین', 'What customers say about their ALWIN projects') }}</p>
     </div>
-    @if($reviewCount)
-      <button class="customer-reviews__pause" type="button" aria-controls="customer-reviews-track" aria-pressed="false" hidden>
-        <span aria-hidden="true">Ⅱ</span>
-        <span class="sr-only">{{ PublicLanguage::text('توقف حرکت نظرها', 'Pause scrolling reviews') }}</span>
+    <div class="customer-reviews__actions">
+      @if($reviewCount)
+        <button class="customer-reviews__pause" type="button" aria-controls="customer-reviews-track" aria-pressed="false" hidden>
+          <span aria-hidden="true">Ⅱ</span>
+          <span class="sr-only">{{ PublicLanguage::text('توقف حرکت نظرها', 'Pause scrolling reviews') }}</span>
+        </button>
+      @endif
+      <button class="button action-pill customer-reviews__open" data-review-open type="button" aria-haspopup="dialog" aria-controls="customer-review-dialog">
+        @include('partials.button-roll-label', ['label' => PublicLanguage::text('ثبت نظر', 'Write a review')])
       </button>
-    @endif
+    </div>
   </header>
 
   @if($reviewCount)
@@ -27,15 +54,23 @@
             @for($copy = 0; $copy < $reviewCopies; $copy++)
               @foreach($customerReviews as $item)
                 <li class="review-card" dir="{{ $english ? 'ltr' : 'rtl' }}" @if($copy) data-duplicate aria-hidden="true" @endif>
-                  <span class="review-card__stars" role="img" aria-label="{{ $english ? $item['rating'].' out of 5 stars' : $item['rating'].' از ۵ ستاره' }}">
-                    @for($star = 1; $star <= 5; $star++)
-                      <span @class(['review-card__star--filled' => $star <= $item['rating']]) aria-hidden="true">★</span>
-                    @endfor
-                  </span>
+                  <div class="review-card__top">
+                    <span class="review-card__stars" role="img" aria-label="{{ $english ? $item['rating'].' out of 5 stars' : $item['rating'].' از ۵ ستاره' }}">
+                      @for($star = 1; $star <= 5; $star++)
+                        <span @class(['review-card__star--filled' => $star <= $item['rating']]) aria-hidden="true">★</span>
+                      @endfor
+                    </span>
+                    @if($sampleReviews)
+                      <span class="review-card__sample">{{ PublicLanguage::text('نظر آزمایشی', 'Sample review') }}</span>
+                    @endif
+                  </div>
                   <blockquote dir="auto">{{ $item['review'] }}</blockquote>
                   <div class="review-card__byline">
-                    <span class="review-card__initial" aria-hidden="true">{{ mb_substr($item['first_name'], 0, 1) }}</span>
-                    <div><strong><bdi>{{ $item['first_name'].' '.$item['last_name'] }}</bdi></strong><span><bdi>{{ $item['project'] }}</bdi></span></div>
+                    <span class="review-card__initial" aria-hidden="true">{{ $sampleReviews ? '✦' : mb_substr($item['first_name'], 0, 1) }}</span>
+                    <div>
+                      <strong><bdi>{{ $sampleReviews ? PublicLanguage::text('مشتری نمونه', 'Sample customer') : $item['first_name'].' '.$item['last_name'] }}</bdi></strong>
+                      <span><bdi>{{ $item['project'] }}</bdi></span>
+                    </div>
                   </div>
                 </li>
               @endforeach
@@ -46,17 +81,19 @@
     </div>
   @endif
 
-  <div class="customer-reviews__form-wrap wrap">
-    <div class="customer-reviews__intro">
-      <span class="customer-reviews__emblem" aria-hidden="true">★</span>
-      <h3 id="write-review">{{ PublicLanguage::text('تجربه شما چه بود؟', 'How was your experience?') }}</h3>
-      <p>{{ $reviewCount ? PublicLanguage::text('پروژه‌تان را مشخص کنید، ستاره بدهید و تجربه‌تان را بنویسید.', 'Choose your project, leave a rating, and tell us about your experience.') : PublicLanguage::text('اولین تجربه را شما ثبت کنید.', 'Be the first to share your experience.') }}</p>
+  @if(session('customerReviewSaved'))
+    <p class="customer-review-form__notice customer-reviews__saved wrap" role="status">{{ PublicLanguage::text('نظر شما ثبت شد و پس از بررسی نمایش داده می‌شود.', 'Your review was received and will appear after moderation.') }}</p>
+  @endif
+  <dialog class="customer-review-dialog" id="customer-review-dialog" aria-labelledby="write-review" @if($reviewErrors->any()) data-review-errors @endif>
+    <div class="customer-review-dialog__head">
+      <div>
+        <h3 id="write-review">{{ PublicLanguage::text('ثبت نظر', 'Write a review') }}</h3>
+        <p>{{ PublicLanguage::text('پروژه‌تان را مشخص کنید، ستاره بدهید و تجربه‌تان را بنویسید.', 'Choose your project, leave a rating, and tell us about your experience.') }}</p>
+      </div>
+      <button type="button" class="customer-review-dialog__close" data-review-close aria-label="{{ PublicLanguage::text('بستن پنجره ثبت نظر', 'Close the review form') }}">×</button>
     </div>
-    <form class="customer-review-form" method="post" action="{{ route('customer-reviews.store') }}" aria-labelledby="write-review">
+    <form class="customer-review-form" method="post" action="{{ route('customer-reviews.store') }}">
       @csrf
-      @if(session('customerReviewSaved'))
-        <p class="customer-review-form__notice" role="status">{{ PublicLanguage::text('نظر شما ثبت شد و پس از بررسی نمایش داده می‌شود.', 'Your review was received and will appear after moderation.') }}</p>
-      @endif
       @if($reviewErrors->any())
         <ul class="customer-review-form__notice is-error" role="alert">
           @foreach($reviewErrors->all() as $error)
@@ -103,5 +140,5 @@
         <button class="button action-pill" type="submit">@include('partials.button-roll-label', ['label' => PublicLanguage::text('ثبت نظر', 'Submit review')])</button>
       </div>
     </form>
-  </div>
+  </dialog>
 </section>

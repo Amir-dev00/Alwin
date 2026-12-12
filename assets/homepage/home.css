@@ -1051,10 +1051,20 @@ html.alwin-home {
 }
 .customer-reviews__head {
   display:flex;
-  align-items:end;
+  align-items:center;
   justify-content:space-between;
   gap:12px;
 }
+.customer-reviews__actions {
+  display:flex;
+  flex:none;
+  align-items:center;
+  gap:8px;
+  order:-1;
+  direction:ltr;
+}
+html[dir="rtl"] .customer-reviews__actions {order:1}
+.customer-reviews__open {order:-1}
 .customer-reviews__head h2 {
   font-size:clamp(1.7rem,4vw,3rem);
   font-weight:850;
@@ -1111,6 +1121,15 @@ html.alwin-home {
   .customer-reviews__viewport:hover .customer-reviews__track {animation-play-state:paused}
   .review-card:hover {z-index:1;transform:scale(1.04);border-color:#9bbfdf;box-shadow:0 10px 24px rgb(var(--alwin-navy-rgb) / .16)}
 }
+.review-card__top {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.review-card__sample {
+  padding:2px 9px;
+  border-radius:999px;
+  background:var(--alwin-tint);
+  color:var(--alwin-primary);
+  font-size:.72rem;
+  font-weight:750;
+}
 .review-card__stars {
   align-self:flex-start;
   display:flex;
@@ -1148,40 +1167,47 @@ html.alwin-home {
   background:var(--alwin-tint);
   font-weight:850;
 }
-.customer-reviews__form-wrap {
-  display:grid;
-  grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);
-  margin-block-start:clamp(21px,4vw,42px);
+.customer-review-dialog {
+  width:min(calc(100% - 24px),640px);
+  max-height:calc(100dvh - 24px);
+  padding:0;
   border:1px solid var(--alwin-line);
-  border-radius:clamp(20px,3vw,34px);
-  overflow:hidden;
+  border-radius:24px;
+  overflow:auto;
+  overscroll-behavior:contain;
   background:var(--alwin-white);
-  box-shadow:0 14px 38px rgb(var(--alwin-navy-rgb) / .085);
+  color:var(--alwin-navy);
+  box-shadow:0 24px 80px rgb(var(--alwin-navy-rgb) / .32);
 }
-.customer-reviews__intro {
-  display:grid;
-  align-content:center;
-  justify-items:start;
-  gap:10px;
-  padding:clamp(22px,4.6vw,62px);
+.customer-review-dialog::backdrop {background:rgb(var(--alwin-navy-rgb) / .64)}
+body:has(.customer-review-dialog[open]) {overflow:hidden}
+.customer-review-dialog__head {
+  display:flex;
+  align-items:start;
+  justify-content:space-between;
+  gap:14px;
+  padding:clamp(17px,4vw,25px);
   color:var(--alwin-white);
   background:radial-gradient(ellipse at 90% 10%,#146ca8,transparent 58%),var(--alwin-navy);
 }
-.customer-reviews__emblem {
+.customer-review-dialog__head h3 {font-size:clamp(1.2rem,2.4vw,1.7rem);font-weight:850;line-height:1.45}
+.customer-review-dialog__head p {margin-block-start:5px;color:var(--alwin-ice);font-size:.86rem}
+.customer-review-dialog__close {
   display:grid;
   place-items:center;
-  width:52px;
-  height:52px;
-  border:1px solid rgb(255 255 255 / .35);
-  border-radius:16px;
+  flex:none;
+  width:38px;
+  height:38px;
+  padding:0;
+  border:1px solid rgb(255 255 255 / .4);
   background:rgb(255 255 255 / .09);
-  color:#ffdc91;
-  font-size:1.5rem;
+  color:var(--alwin-white);
+  font-size:1.55rem;
   line-height:1;
 }
-.customer-reviews__intro h3 {font-size:clamp(1.2rem,2.4vw,2rem);font-weight:850;line-height:1.45}
-.customer-reviews__intro p {max-width:31ch;color:var(--alwin-ice)}
-.customer-review-form {min-width:0;padding:clamp(18px,3.8vw,46px)}
+.customer-review-dialog__close:hover {background:rgb(255 255 255 / .22)}
+.customer-review-form {min-width:0;padding:clamp(15px,3.8vw,25px)}
+.customer-reviews__saved {margin:8px auto 0}
 .customer-review-form__grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -1260,10 +1286,12 @@ html.alwin-home {
   font-size:.875rem;
 }
 .customer-review-form__notice.is-error {background:#fff1f1;color:#872628;padding-inline-start:27px}
-@media (max-width:760px) {
-  .customer-reviews__form-wrap {grid-template-columns:minmax(0,1fr)}
-}
 @media (max-width:490px) {
+  .customer-reviews__head {align-items:start}
+  .customer-reviews__head p {font-size:.79rem;line-height:1.5}
+  .customer-reviews__actions {gap:4px;flex-wrap:wrap}
+  .customer-reviews__open.button {padding-inline:10px;font-size:.81rem}
+  .customer-reviews__pause {width:34px;height:34px}
   .customer-review-form__body,
   .customer-review-form__grid > label:has(select),
   .customer-review-form__grid > [data-review-project-name],
