@@ -1116,7 +1116,7 @@ html.alwin-home {
   overflow:hidden;
   color:var(--alwin-navy);
 }
-.customer-reviews__head.section-head {margin-block-end:0}
+.customer-reviews__head.section-head {margin-block-end:0;color:var(--ink)}
 .customer-reviews__viewport {
   direction:ltr;
   container-type:inline-size;
