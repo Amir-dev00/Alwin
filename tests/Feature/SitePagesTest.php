@@ -20,17 +20,17 @@ class SitePagesTest extends TestCase
     public function test_public_pages_render(): void
     {
         $this->get('/')->assertOk()->assertSee('ALWIN');
-        $this->get('/about')->assertOk()->assertSee('callingForm');
+        $this->get('/about')->assertStatus(301)->assertRedirect('/contact#about');
         $this->get('/products')->assertOk();
         $this->get('/projects')->assertOk();
         $this->get('/articles')->assertOk();
-        $this->get('/contact')->assertOk()->assertSee('contactForm');
+        $this->get('/contact')->assertOk()->assertSeeInOrder(['id="contactForm"', 'id="about"', 'id="callingForm"'], false);
     }
 
     public function test_legacy_html_urls_redirect(): void
     {
         $this->get('/index.html')->assertRedirect('/');
-        $this->get('/about.html')->assertRedirect('/about');
+        $this->get('/about.html')->assertRedirect('/contact#about');
         $this->get('/services.html')->assertRedirect('/products');
         $this->get('/contact.html')->assertRedirect('/contact');
         $this->get('/portfolio.html')->assertRedirect('/projects');

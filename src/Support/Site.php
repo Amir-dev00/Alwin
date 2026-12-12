@@ -58,6 +58,9 @@ final class Site
         if ($url === '' || $url === '/') {
             return route('home');
         }
+        if (in_array($url, ['about', '/about', 'about.html', '/about.html'], true)) {
+            return route('contact').'#about';
+        }
         if (str_starts_with($url, 'http://') || str_starts_with($url, 'https://') || str_starts_with($url, 'mailto:') || str_starts_with($url, 'tel:') || str_starts_with($url, '#')) {
             return $url;
         }
@@ -65,8 +68,6 @@ final class Site
         $map = [
             'index.html' => 'home',
             '/index.html' => 'home',
-            'about.html' => 'about',
-            '/about.html' => 'about',
             'services.html' => 'products',
             '/services.html' => 'products',
             'portfolio.html' => 'projects.index',

@@ -42,6 +42,7 @@ Route::middleware(SetPublicLanguage::class)->group(function (): void {
     Route::post('/customer-reviews', [CustomerReviewController::class, 'store'])
         ->middleware('throttle:5,1')->name('customer-reviews.store');
     Route::get('/about', AboutController::class)->name('about');
+    Route::get('/about.html', AboutController::class);
     Route::get('/products', ProductCatalogController::class)->name('products');
     Route::get('/projects', [ProjectCatalogController::class, 'index'])->name('projects.index');
     Route::get('/projects/{project:slug}', [ProjectCatalogController::class, 'show'])->name('projects.show');
@@ -53,7 +54,6 @@ Route::middleware(SetPublicLanguage::class)->group(function (): void {
 });
 
 Route::permanentRedirect('/index.html', '/');
-Route::permanentRedirect('/about.html', '/about');
 Route::permanentRedirect('/services.html', '/products');
 Route::permanentRedirect('/contact.html', '/contact');
 Route::permanentRedirect('/portfolio.html', '/projects');

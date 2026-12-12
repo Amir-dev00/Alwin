@@ -333,13 +333,13 @@ for (const [model, [title, shortName, english]] of Object.entries(o)) {
   k.set(model, button);
   button.addEventListener("click", () => {
     oq(model);
+    playModelMotion({opening: true});
     if (!compactComparison.matches) return;
     const stage = t("motion-stage");
     const header = document.querySelector(".public-header");
     if (stage.getBoundingClientRect().top < (header?.getBoundingClientRect().bottom ?? 0)) {
       stage.scrollIntoView({block: "nearest", behavior: "instant"});
     }
-    if (!U.matches) n.click();
   });
   C.add(new Option(compareText(title, english), model));
 }
@@ -356,18 +356,29 @@ if (extraModels.length) {
   });
 }
 document.querySelectorAll("[data-show]").forEach(link => {
-  link.addEventListener("click", () => oq(link.dataset.show, {focus: true}));
+  link.addEventListener("click", () => {
+    oq(link.dataset.show, {focus: true});
+    playModelMotion({opening: true});
+  });
 });
-n.addEventListener("click", () => {
+function playModelMotion({opening = false} = {}) {
   cancelAnimationFrame(b);
   b = 0;
   S.textContent = "";
   const installation = m === "curtain";
   const from = installation ? 0 : W;
-  const target = installation ? 1 : 1 - motionTarget;
+  const target = opening || installation ? 1 : 1 - motionTarget;
   motionTarget = target;
 
   if (U.matches) {
+    if (opening) {
+      G(1);
+      D();
+      S.textContent = installation
+        ? compareText("نمایش هر سه مرحلهٔ نصب کامل شد.","All three installation stages are complete.")
+        : motionStatus(1);
+      return;
+    }
     let step = target;
     if (installation) step = W >= 1 ? 0 : Math.min(1, (Math.round(W * 3) + 1) / 3);
     if (m === "tilt") step = W === 0 ? .26 : W < 1 ? 1 : 0;
@@ -403,7 +414,8 @@ n.addEventListener("click", () => {
   }
 
   b = requestAnimationFrame(animate);
-}),
+}
+n.addEventListener("click", () => playModelMotion());
 U.addEventListener("change",()=>oq(m)),oq("fold");function sV(q,V){Tq=q,V&&(C.value=V),Q.showModal(),C.focus()}document.querySelectorAll(".quote-trigger").forEach(q=>{q.addEventListener("click",V=>{typeof Q.showModal!="function"||V.metaKey||V.ctrlKey||V.shiftKey||V.altKey||(V.preventDefault(),sV(q,q.dataset.model))})}),t("quote-close").addEventListener("click",()=>Q.close()),Q.addEventListener("close",()=>Tq?.focus({preventScroll:!0}));function OV(q){return q.trim().replace(/[۰-۹٠-٩]/g,V=>String(V.charCodeAt(0)&15)).replace("\u066B",".")}let Mq=[t("quote-width"),t("quote-height")];Mq.forEach(q=>q.addEventListener("input",()=>{Mq.forEach(V=>V.setCustomValidity(""))})),t("quote-form").addEventListener("submit",q=>{q.preventDefault();let V=Mq.map(i=>OV(i.value));if(Mq.forEach((i,M)=>{let p=V[M],F=p===""||/^\d+(?:\.\d+)?$/.test(p)&&Number(p)>0;i.setCustomValidity(F?"":"\u0627\u0628\u0639\u0627\u062F \u0631\u0627 \u0628\u0647\u200C\u0635\u0648\u0631\u062A \u0639\u062F\u062F \u0645\u062B\u0628\u062A \u0648\u0627\u0631\u062F \u06A9\u0646\u06CC\u062F.")}),!q.currentTarget.reportValidity())return;let A=C.value?o[C.value][0]:"\u0646\u06CC\u0627\u0632 \u0628\u0647 \u0645\u0634\u0627\u0648\u0631\u0647 \u0628\u0631\u0627\u06CC \u0627\u0646\u062A\u062E\u0627\u0628 \u0645\u062F\u0644",[T,E]=V,s=t("quote-notes").value.trim(),a=i=>i?`${Number(i).toLocaleString("fa-IR",{maximumFractionDigits:4})} \u0633\u0627\u0646\u062A\u06CC\u200C\u0645\u062A\u0631`:"\u0646\u0627\u0645\u0634\u062E\u0635",B=["\u0633\u0644\u0627\u0645\u060C \u0628\u0631\u0627\u06CC \u067E\u0631\u0648\u0698\u0647\u200C\u0627\u0645 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0628\u0631\u0622\u0648\u0631\u062F \u0642\u06CC\u0645\u062A \u062F\u0627\u0631\u0645.","",`\u0633\u06CC\u0633\u062A\u0645: ${A}`,`\u0639\u0631\u0636: ${a(T)}`,`\u0627\u0631\u062A\u0641\u0627\u0639: ${a(E)}`,s?`\u062A\u0648\u0636\u06CC\u062D\u0627\u062A: ${s}`:"","","\u0628\u0627 \u062A\u0634\u06A9\u0631"],r=encodeURIComponent("\u0627\u0633\u062A\u0639\u0644\u0627\u0645 \u0642\u06CC\u0645\u062A \u067E\u0631\u0648\u0698\u0647 \u0622\u0644\u0648\u06CC\u0646"),l=encodeURIComponent(B.join(`\r
 `));window.location.href=`mailto:info@alwinco.ir?subject=${r}&body=${l}`});let tq=t("assistant-panel"),nV=t("assistant-close"),HV=t("assistant-mode"),PV=t("assistant-disclosure"),lV=t("assistant-tools"),pq=t("assistant-web"),$V=t("assistant-tools-hint"),rq=t("assistant-thread"),Sq=t("assistant-status"),_V=t("assistant-form"),iq=t("assistant-input"),qA=t("assistant-send"),hV=Array.from(tq.querySelectorAll(".assistant-prompts button")),cV=t("hero-assistant-form"),Dq=t("hero-assistant-input"),VA=t("hero-assistant-send"),gV=t("hero-questions"),uV=Array.from(gV.querySelectorAll("button")),wV=[...hV,...uV,qA,VA],sq=[],Lq=/^https?:$/.test(location.protocol)?new URL(document.body.dataset.alvinoEndpoint,location.href):null,RV=!1,jq=!1,Cq,mq=!1,QV=null;function Nq(q){jq=q,pq.setAttribute("aria-pressed",String(q)),$V.textContent=q?"\u0628\u0631\u0627\u06CC \u067E\u0631\u0633\u0634 \u0628\u0639\u062F\u06CC\u060C \u062C\u0633\u062A\u200C\u0648\u062C\u0648\u06CC \u0648\u0628 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0645\u06CC\u200C\u0634\u0648\u062F.":"\u062F\u0631 \u0635\u0648\u0631\u062A \u0646\u06CC\u0627\u0632\u060C \u0622\u0644\u0648\u06CC\u0646\u0648 \u0648\u0628 \u0631\u0627 \u0647\u0645 \u0628\u0631\u0631\u0633\u06CC \u0645\u06CC\u200C\u06A9\u0646\u062F."}pq.addEventListener("click",()=>Nq(!jq));function Xq(q,V=!1){RV=q,HV.textContent=q?"\u0645\u0634\u0627\u0648\u0631 \u0622\u0646\u0644\u0627\u06CC\u0646 \u0622\u0644\u0648\u06CC\u0646 \xB7 AvalAI":"\u0631\u0627\u0647\u0646\u0645\u0627\u06CC \u0622\u0641\u0644\u0627\u06CC\u0646 \u0645\u062D\u0635\u0648\u0644\u0627\u062A \u0648 \u0627\u0633\u062A\u0639\u0644\u0627\u0645",PV.hidden=!q,lV.hidden=!(q&&V),lV.hidden&&Nq(!1)}function UV(){return Cq||(Cq=(async()=>{if(!Lq){Xq(!1);return}try{let q=await fetch(Lq,{headers:{Accept:"application/json"},signal:AbortSignal.timeout(2500)});if(q.ok&&q.headers.get("content-type")?.includes("application/json")){let V=await q.json();Xq(V.live===!0,V.web===!0);return}}catch{}Xq(!1)})(),Cq)}
 const headerAlvino = document.querySelector("[data-alvino-header]");

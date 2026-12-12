@@ -4,15 +4,6 @@
     $officePhones = Site::lines($siteSettings['office_phones'] ?? null, "021-44245247\n021-44245429\n021-44252799");
     $factoryPhones = Site::lines($siteSettings['factory_phones'] ?? null, "021-65583141\n021-65583140");
 @endphp
-<x-layouts.app :page="$page" cms-page="about" body-class="body-wrapper body-digital-agency body-about">
-  <x-slot:styles>
-    <link rel="stylesheet" href="{{ asset('assets/css/about.css') }}?v=1.3">
-  </x-slot:styles>
-  <x-slot:scripts>
-    <script src="{{ asset('assets/js/about.js') }}?v=1.0" defer></script>
-    <script src="{{ asset('assets/js/contact.js') }}?v=1.3" defer></script>
-  </x-slot:scripts>
-
   @php
     $formCopy = [
         'err_name' => (PublicLanguage::english() ? 'Enter your full name.' : ($blocks['callback_err_name'] ?? 'نام را کامل وارد کنید.')),
@@ -24,13 +15,13 @@
         'phone' => $siteSettings['phone_display'] ?? ($siteSettings['phone'] ?? '۰۹۹۰۹۷۷۷۰۹۰'),
     ];
   @endphp
-  <script type="application/json" id="alwin-form-copy">{!! json_encode($formCopy, JSON_UNESCAPED_UNICODE) !!}</script>
+  <script type="application/json" id="alwin-callback-copy">@json($formCopy)</script>
 
-  <section class="interior-hero interior-hero--about" aria-labelledby="interior-title">
-    <img class="interior-hero__image" src="{{ asset('assets/homepage/folding.webp') }}" alt="" width="1280" height="850" fetchpriority="high">
+  <section id="about" class="interior-hero interior-hero--about" aria-labelledby="about-intro-title">
+    <img class="interior-hero__image" src="{{ asset('assets/homepage/folding.webp') }}" alt="" width="1280" height="850" loading="lazy" decoding="async">
     <div class="interior-hero__body about-hero__inner">
       <p class="about-hero__legal" data-cms="legal_name">{{ $blocks['legal_name'] ?? 'شرکت بهینه گستر نمای آفتاب' }}</p>
-      <h1 id="interior-title" class="about-hero__title" data-cms="hero_title">{{ PublicLanguage::english() ? 'Manufacturing doors and windows since 2013' : ($blocks['hero_title'] ?? 'از ثبت ۱۳۹۲ تا تولید حرفه‌ای در و پنجره') }}</h1>
+      <h2 id="about-intro-title" class="about-hero__title" data-cms="hero_title">{{ PublicLanguage::english() ? 'Manufacturing doors and windows since 2013' : ($blocks['hero_title'] ?? 'از ثبت ۱۳۹۲ تا تولید حرفه‌ای در و پنجره') }}</h2>
       <p class="about-hero__lead" data-cms="hero_lead">{{ PublicLanguage::english() ? 'ALWIN manufactures uPVC and aluminium doors, windows, and screens, and represents established profile brands.' : ($blocks['hero_lead'] ?? 'آلوین با مدرن‌ترین ماشین‌آلات روز دنیا، تولید در و پنجره‌های UPVC، آلومینیوم و انواع توری را آغاز کرد — و مسیر کیفیت را با نمایندگی برندهای معتبر ادامه داد.') }}</p>
       <div class="about-hero__actions">
         <a href="#calling-form" class="rr-btn hover-bg-theme">
@@ -283,4 +274,3 @@
       </div>
     </div>
   </section>
-</x-layouts.app>

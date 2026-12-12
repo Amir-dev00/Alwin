@@ -5,24 +5,19 @@
 (function () {
   "use strict";
 
-  function formCopy() {
-    var el = document.getElementById("alwin-form-copy");
+  function formTranslator(id) {
+    var copy = {};
+    var el = document.getElementById(id);
     if (el) {
       try {
-        return JSON.parse(el.textContent || "{}") || {};
+        copy = JSON.parse(el.textContent || "{}") || {};
       } catch (_) {}
     }
-    return {};
-  }
-
-  function t(key, fallback) {
-    var copy = formCopy();
-    var value = copy[key];
-    if (value == null || value === "") return fallback;
-    if (String(value).indexOf("{phone}") !== -1) {
+    return function (key, fallback) {
+      var value = copy[key];
+      if (value == null || value === "") return fallback;
       return String(value).replace("{phone}", copy.phone || "");
-    }
-    return value;
+    };
   }
 
   function apiBase() {
@@ -96,6 +91,7 @@
     var form = document.getElementById("callingForm");
     if (!form || form.dataset.bound) return;
     form.dataset.bound = "1";
+    var t = formTranslator("alwin-callback-copy");
     var statusEl = document.getElementById("callingFormStatus");
     var submitBtn = document.getElementById("callingFormSubmit");
     var nameEl = document.getElementById("calling-name");
@@ -156,6 +152,7 @@
     var form = document.getElementById("contactForm");
     if (!form || form.dataset.bound) return;
     form.dataset.bound = "1";
+    var t = formTranslator("alwin-form-copy");
 
     var statusEl = document.getElementById("contactFormStatus");
     var submitBtn = document.getElementById("contactFormSubmit");

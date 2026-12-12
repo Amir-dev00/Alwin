@@ -72,7 +72,7 @@
 .interior-hero .section-title-wrapper,
 .interior-hero .page-title-wrapper { max-width: none; margin: 0; }
 
-.interior-hero #interior-title {
+.interior-hero :is(#interior-title, #about-intro-title) {
   max-width: 17ch;
   margin: 0;
   color: var(--alwin-gray-light);
@@ -164,7 +164,7 @@
   font-size: clamp(.66rem, 1vw, .83rem);
 }
 
-.alwin-public-inner :is(#product-catalog, #project-collection, #contact-form, #calling-form, #about-story) { scroll-margin-block-start: 22px; }
+.alwin-public-inner :is(#product-catalog, #project-collection, #contact-form, #calling-form, #about, #about-story) { scroll-margin-block-start: 22px; }
 .alwin-public-inner :is(.products-filter-area, .portfolio-filter-area) {
   position: relative;
   background: transparent;
@@ -339,7 +339,7 @@
   .interior-hero--journal, .interior-hero--contact { min-height: 420px; }
   .interior-hero::after { background: linear-gradient(0deg, var(--alwin-navy) 0%, rgb(var(--alwin-navy-rgb) / .95) 34%, rgb(var(--alwin-navy-rgb) / .64) 68%, rgb(var(--alwin-navy-rgb) / .08) 100%); transform: none; }
   .interior-hero__body { width: 100%; padding: clamp(17px, 6vw, 36px); padding-top: 100px; }
-  .interior-hero #interior-title { font-size: clamp(1.98rem, 8.2vw, 3rem); }
+  .interior-hero :is(#interior-title, #about-intro-title) { font-size: clamp(1.98rem, 8.2vw, 3rem); }
   .interior-hero :is(.products-hero-meta, .portfolio-hero-meta, .about-hero__facts) { margin-top: 21px; }
   .interior-hero :is(.products-hero-stat, .portfolio-hero-stat, .about-hero__fact) { min-height: 67px; }
   .alwin-public-inner .products-filter { align-items: stretch; }

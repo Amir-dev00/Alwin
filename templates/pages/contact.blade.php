@@ -10,9 +10,11 @@
 <x-layouts.app :page="$page" cms-page="contact" body-class="body-wrapper body-digital-agency body-contact">
   <x-slot:styles>
     <link rel="stylesheet" href="{{ asset('assets/css/contact.css') }}?v=1.1">
+    <link rel="stylesheet" href="{{ asset('assets/css/about.css') }}?v=1.3">
   </x-slot:styles>
   <x-slot:scripts>
-    <script src="{{ asset('assets/js/contact.js') }}?v=1.3" defer></script>
+    <script src="{{ asset('assets/js/contact.js') }}?v=1.4" defer></script>
+    <script src="{{ asset('assets/js/about.js') }}?v=1.0" defer></script>
   </x-slot:scripts>
 
   @php
@@ -47,6 +49,12 @@
           <span class="btn-wrap">
             <span class="text-one" data-cms="cta_form">{{ PublicLanguage::english() ? 'Send a message' : ($blocks['cta_form'] ?? 'ارسال پیام') }}</span>
             <span class="text-two" data-cms="cta_form">{{ PublicLanguage::english() ? 'Send a message' : ($blocks['cta_form'] ?? 'ارسال پیام') }}</span>
+          </span>
+        </a>
+        <a href="#about" class="rr-btn rr-btn--ghost">
+          <span class="btn-wrap">
+            <span class="text-one">{{ PublicLanguage::text('درباره آلوین', 'About ALWIN') }}</span>
+            <span class="text-two">{{ PublicLanguage::text('درباره آلوین', 'About ALWIN') }}</span>
           </span>
         </a>
       </div>
@@ -196,4 +204,6 @@
     </div>
     <span class="contact-office__watermark" aria-hidden="true">ALWIN</span>
   </section>
+
+  @include('partials.about-content', ['blocks' => $aboutBlocks])
 </x-layouts.app>

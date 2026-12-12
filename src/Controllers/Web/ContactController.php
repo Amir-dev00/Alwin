@@ -15,6 +15,7 @@ class ContactController extends Controller
         return view('pages.contact', [
             'page' => $page,
             'blocks' => $page?->blockMap() ?? [],
+            'aboutBlocks' => Site::page('about')?->blockMap() ?? [],
         ]);
     }
 }

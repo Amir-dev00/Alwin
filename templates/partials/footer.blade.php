@@ -6,7 +6,7 @@
     $phone = $settings['phone'] ?? '09909777090';
     $logoUrl = Site::mediaUrl($settings['logo'] ?? null, 'assets/img/brand/logo.png');
     $englishLinks = [
-        '/' => 'Home', '/about' => 'About ALWIN', '/products' => 'Products',
+        '/' => 'Home', '/about' => 'About ALWIN', '/contact#about' => 'About ALWIN', '/products' => 'Products',
         '/projects' => 'Projects', '/articles' => 'Articles', '/contact' => 'Contact',
     ];
     $social = [
@@ -45,7 +45,12 @@
           <h2 class="alwin-footer__title">{{ PublicLanguage::english() ? 'Quick links' : ($settings['footer_links_title'] ?? 'دسترسی سریع') }}</h2>
           <ul class="alwin-footer__links">
             @foreach($footerNav as $item)
-              <li><a href="{{ $item->href }}">{{ PublicLanguage::english() ? ($englishLinks[(parse_url($item->href, PHP_URL_PATH) ?: '/')] ?? $item->label) : $item->label }}</a></li>
+              @php
+                  $path = parse_url($item->href, PHP_URL_PATH) ?: '/';
+                  $fragment = parse_url($item->href, PHP_URL_FRAGMENT);
+                  $linkKey = $fragment ? $path.'#'.$fragment : $path;
+              @endphp
+              <li><a href="{{ $item->href }}">{{ PublicLanguage::english() ? ($englishLinks[$linkKey] ?? $englishLinks[$path] ?? $item->label) : $item->label }}</a></li>
             @endforeach
           </ul>
           <button type="button" class="alwin-footer__estimate" data-calculator-open>

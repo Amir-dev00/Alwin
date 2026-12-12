@@ -3,18 +3,13 @@
 namespace App\Controllers\Web;
 
 use App\Controllers\Controller;
-use App\Support\Site;
-use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 class AboutController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(Request $request): RedirectResponse
     {
-        $page = Site::page('about');
-
-        return view('pages.about', [
-            'page' => $page,
-            'blocks' => $page?->blockMap() ?? [],
-        ]);
+        return redirect()->to(route('contact', $request->query()).'#about', 301);
     }
 }
