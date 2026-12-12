@@ -17,12 +17,6 @@
 @if ($clientLogos->isNotEmpty())
   <section class="clients" aria-labelledby="clients-title" @if ($animateClients) data-animated style="--clients-slots:{{ $cycles * $clientCount }}" @endif>
     <h2 id="clients-title">{{ PublicLanguage::english() ? 'Selected clients' : ($blocks['clients_marquee_title'] ?? 'برخی از مشتریان ما') }}</h2>
-    @if ($animateClients)
-      <input class="clients__pause-state sr-only" id="clients-pause" type="checkbox">
-      <label class="clients__pause" for="clients-pause">
-        <span class="sr-only">{{ PublicLanguage::text('توقف حرکت لوگوی مشتریان', 'Pause client logos') }}</span>
-      </label>
-    @endif
     <div class="clients__viewport">
       <div class="clients__track">
         @foreach (range(1, $animateClients ? 2 : 1) as $pass)

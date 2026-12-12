@@ -1,4 +1,208 @@
-(()=>{"use strict";let o={fold:["\u0633\u06CC\u0633\u062A\u0645 \u0622\u06A9\u0627\u0631\u062F\u0626\u0648\u0646\u06CC","\u0622\u06A9\u0627\u0631\u062F\u0626\u0648\u0646\u06CC","FOLDING","\u0644\u0646\u06AF\u0647\u200C\u0647\u0627\u06CC \u0645\u062A\u0635\u0644 \u0628\u0647 \u0647\u0645 \u06A9\u0646\u0627\u0631 \u062F\u0647\u0627\u0646\u0647 \u062C\u0645\u0639 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F. \u0645\u0646\u0627\u0633\u0628 \u0641\u0636\u0627\u0647\u0627\u06CC\u06CC \u06A9\u0647 \u0628\u0647 \u0628\u0627\u0632\u0634\u0648\u06CC \u0648\u0633\u06CC\u0639 \u0646\u06CC\u0627\u0632 \u062F\u0627\u0631\u0646\u062F."],lift:["\u0644\u06CC\u0641\u062A\u200C\u0627\u0646\u062F\u200C\u0627\u0633\u0644\u0627\u06CC\u062F","\u0644\u06CC\u0641\u062A\u200C\u0627\u0646\u062F\u200C\u0627\u0633\u0644\u0627\u06CC\u062F","LIFT & SLIDE","\u0644\u0646\u06AF\u0647\u200C\u06CC \u0645\u062A\u062D\u0631\u06A9 \u0627\u0628\u062A\u062F\u0627 \u0627\u0632 \u062D\u0627\u0644\u062A \u0646\u0634\u0633\u062A\u0647 \u0628\u0627\u0644\u0627 \u0645\u06CC\u200C\u0622\u06CC\u062F \u0648 \u0628\u0639\u062F \u0631\u0648\u06CC \u0631\u06CC\u0644 \u062F\u0631 \u0627\u0645\u062A\u062F\u0627\u062F \u0644\u0646\u06AF\u0647\u200C\u06CC \u062B\u0627\u0628\u062A \u062D\u0631\u06A9\u062A \u0645\u06CC\u200C\u06A9\u0646\u062F."],volks:["\u0633\u06CC\u0633\u062A\u0645 \u0641\u0648\u0644\u06A9\u0633\u200C\u0648\u0627\u06AF\u0646\u06CC","\u0641\u0648\u0644\u06A9\u0633\u200C\u0648\u0627\u06AF\u0646\u06CC","PARALLEL SLIDE","\u0644\u0646\u06AF\u0647 \u0627\u0628\u062A\u062F\u0627 \u0627\u0632 \u0635\u0641\u062D\u0647\u200C\u06CC \u0642\u0627\u0628 \u0641\u0627\u0635\u0644\u0647 \u0645\u06CC\u200C\u06AF\u06CC\u0631\u062F \u0648 \u0633\u067E\u0633 \u0645\u0648\u0627\u0632\u06CC \u0628\u0627 \u0644\u0646\u06AF\u0647\u200C\u06CC \u062B\u0627\u0628\u062A \u0631\u0648\u06CC \u0631\u06CC\u0644 \u062D\u0631\u06A9\u062A \u0645\u06CC\u200C\u06A9\u0646\u062F."],french:["\u067E\u0646\u062C\u0631\u0647 \u0641\u0631\u0627\u0646\u0633\u0648\u06CC","\u0641\u0631\u0627\u0646\u0633\u0648\u06CC","FRENCH","\u062F\u0648 \u0644\u0646\u06AF\u0647 \u0628\u0627 \u0644\u0648\u0644\u0627\u0647\u0627\u06CC \u062C\u0627\u0646\u0628\u06CC \u0628\u0627\u0632 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F \u0648 \u062F\u0647\u0627\u0646\u0647\u200C\u06CC \u0645\u06CC\u0627\u0646\u06CC \u0631\u0627 \u0622\u0632\u0627\u062F \u0645\u06CC\u200C\u06A9\u0646\u0646\u062F."],tilt:["\u067E\u0646\u062C\u0631\u0647 \u062F\u0648\u062D\u0627\u0644\u062A\u0647","\u062F\u0648\u062D\u0627\u0644\u062A\u0647","TILT & TURN","\u06CC\u06A9 \u0644\u0646\u06AF\u0647 \u0628\u0627 \u062A\u063A\u06CC\u06CC\u0631 \u0648\u0636\u0639\u06CC\u062A \u062F\u0633\u062A\u06AF\u06CC\u0631\u0647\u060C \u0627\u0632 \u0628\u0627\u0644\u0627 \u0628\u0631\u0627\u06CC \u062A\u0647\u0648\u06CC\u0647 \u06CC\u0627 \u0627\u0632 \u06A9\u0646\u0627\u0631 \u0628\u0631\u0627\u06CC \u0628\u0627\u0632\u0634\u062F\u0646 \u06A9\u0627\u0645\u0644 \u062D\u0631\u06A9\u062A \u0645\u06CC\u200C\u06A9\u0646\u062F."],slide:["\u067E\u0646\u062C\u0631\u0647 \u06A9\u0634\u0648\u06CC\u06CC","\u06A9\u0634\u0648\u06CC\u06CC","SLIDING","\u0644\u0646\u06AF\u0647\u200C\u06CC \u0645\u062A\u062D\u0631\u06A9 \u0631\u0648\u06CC \u0631\u06CC\u0644 \u0627\u0641\u0642\u06CC \u062C\u0627\u0628\u0647\u200C\u062C\u0627 \u0645\u06CC\u200C\u0634\u0648\u062F \u0648 \u062F\u0631 \u0627\u0645\u062A\u062F\u0627\u062F \u0644\u0646\u06AF\u0647\u200C\u06CC \u062B\u0627\u0628\u062A \u0642\u0631\u0627\u0631 \u0645\u06CC\u200C\u06AF\u06CC\u0631\u062F."],hinge:["\u067E\u0646\u062C\u0631\u0647 \u062A\u06A9\u200C\u062D\u0627\u0644\u062A\u0647","\u062A\u06A9\u200C\u062D\u0627\u0644\u062A\u0647","SIDE HUNG","\u06CC\u06A9 \u0644\u0646\u06AF\u0647 \u062D\u0648\u0644 \u0644\u0648\u0644\u0627\u06CC \u0639\u0645\u0648\u062F\u06CC \u06A9\u0646\u0627\u0631 \u0622\u0644\u0648\u06CC\u0646\u0648 \u0645\u06CC\u200C\u0686\u0631\u062E\u062F."],pivot:["\u067E\u0646\u062C\u0631\u0647 \u0645\u062D\u0648\u0631\u06CC","\u0645\u062D\u0648\u0631\u06CC","PIVOT","\u0644\u0646\u06AF\u0647 \u062D\u0648\u0644 \u0645\u062D\u0648\u0631\u06CC \u062F\u0631\u0648\u0646 \u0642\u0627\u0628 \u0645\u06CC\u200C\u0686\u0631\u062E\u062F. \u0627\u06CC\u0646 \u0646\u0645\u0627\u06CC\u0634\u060C \u06CC\u06A9 \u0646\u0645\u0648\u0646\u0647 \u0628\u0627 \u0645\u062D\u0648\u0631 \u0639\u0645\u0648\u062F\u06CC \u0631\u0627 \u0646\u0634\u0627\u0646 \u0645\u06CC\u200C\u062F\u0647\u062F."],curtain:["\u0646\u0645\u0627\u06CC \u06A9\u0631\u062A\u06CC\u0646\u200C\u0648\u0627\u0644","\u06A9\u0631\u062A\u06CC\u0646\u200C\u0648\u0627\u0644","CURTAIN WALL","\u0627\u0648\u0644 \u067E\u0631\u0648\u0641\u06CC\u0644\u200C\u0647\u0627\u06CC \u0639\u0645\u0648\u062F\u06CC \u0642\u0631\u0627\u0631 \u0645\u06CC\u200C\u06AF\u06CC\u0631\u0646\u062F\u060C \u0628\u0639\u062F \u0627\u0639\u0636\u0627\u06CC \u0627\u0641\u0642\u06CC \u0628\u0647 \u0622\u0646\u200C\u0647\u0627 \u0645\u062A\u0635\u0644 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F \u0648 \u062F\u0631 \u067E\u0627\u06CC\u0627\u0646 \u0634\u06CC\u0634\u0647\u200C\u0647\u0627 \u062F\u0631 \u0642\u0627\u0628\u200C\u0647\u0627 \u0646\u0635\u0628 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F."]},t=q=>document.getElementById(q),u=t("model-picker"),R=t("motion-canvas"),n=t("motion-play"),e=t("motion-steps"),S=t("motion-status"),Q=t("quote-dialog"),C=t("quote-model"),U=window.matchMedia("(prefers-reduced-motion: reduce)"),k=new Map,K=Array.from(e.children),H=["\u067E\u0631\u0648\u0641\u06CC\u0644\u200C\u0647\u0627\u06CC \u0639\u0645\u0648\u062F\u06CC","\u067E\u0631\u0648\u0641\u06CC\u0644\u200C\u0647\u0627\u06CC \u0627\u0641\u0642\u06CC","\u0646\u0635\u0628 \u0634\u06CC\u0634\u0647\u200C\u0647\u0627"],m="fold",W=0,b=0,Tq;function x(q,V,A,T=!1){let E=q.getContext("2d");if(!E)return;E.setTransform(q.width/720,0,0,q.height/330,0,0),E.clearRect(0,0,720,330),E.lineJoin="round",E.lineCap="round";let s="#204455",a="#177ea6",B=T?10:4,r=69,l=258,i=121,M=599,p=(i+M)/2;function F(h,c,g=s,w=B){E.beginPath(),E.moveTo(...h[0]);for(let Y of h.slice(1))E.lineTo(...Y);E.closePath(),c&&(E.fillStyle=c,E.fill()),g&&(E.strokeStyle=g,E.lineWidth=w,E.stroke())}function f(h,c,g,w,Y=s,X=B){E.beginPath(),E.moveTo(h,c),E.lineTo(g,w),E.strokeStyle=Y,E.lineWidth=X,E.stroke()}function Uq(h,c,g,w,Y="rgba(136,194,215,.46)",X=s){F([[h,c],[h+g,c],[h+g,c+w],[h,c+w]],Y,X)}function Eq(h,c,g){if(T||Math.abs(h-g)<14)return;let w=Math.sign(g-h);f(h,c,g,c,a,2.4),f(g,c,g-9*w,c-6,a,2.4),f(g,c,g-9*w,c+6,a,2.4)}if(!T){let h=E.createLinearGradient(0,258,0,302);h.addColorStop(0,"rgba(59,96,113,.20)"),h.addColorStop(1,"rgba(59,96,113,0)"),F([[i,258],[M,258],[645,300],[75,300]],h,null),f(85,277,635,277,"#9bb6bf",1.3)}if(V==="curtain"){let h=(M-i)/5,c=(l-r)/3,g=Math.min(1,A*3),w=Math.min(1,Math.max(0,A*3-1)),Y=Math.min(1,Math.max(0,A*3-2)),X=T?10:4.5;if(T||(E.setLineDash([6,7]),Uq(i,r,M-i,l-r,null,"#8ba9b6"),E.setLineDash([])),Y>0)for(let I=0;I<3;I+=1)for(let z=0;z<5;z+=1){let Aq=I*5+z,rV=Math.max(0,Math.min(1,Y*1.8-Aq*.051));if(rV<=0)continue;let Jq=i+z*h,Fq=r+I*c-(1-rV)*11,gA=`rgba(${I===1?"91,157,184":"125,183,204"},${rV*.67})`;F([[Jq+2,Fq+2],[Jq+h-2,Fq+2],[Jq+h-2,Fq+c-2],[Jq+2,Fq+c-2]],gA,null)}for(let I=0;I<=5&&g>0;I+=1){let z=i+I*h,Aq=Math.min(1,Math.max(0,g*1.65-I*.13));Aq>0&&f(z,l,z,l-(l-r)*Aq,s,X)}for(let I=0;I<=3&&w>0;I+=1){let z=r+I*c,Aq=Math.min(1,Math.max(0,w*1.6-I*.18));Aq>0&&f(i,z,i+(M-i)*Aq,z,s,X)}return}Uq(i,r,M-i,l-r,"rgba(252,255,255,.52)"),T||f(i,l+7,M,l+7,"#7898a4",2);let Bq="rgba(130,192,218,.47)",Zq="rgba(170,213,225,.42)",_=T?s:"#245267";if(V==="fold"){let h=(M-i)/5,c=M,g=0;for(let w=0;w<5;w+=1){let Y=c-h*(1-.77*A),X=w%2===0?29*A:0;F([[c,r+g],[Y,r+X],[Y,l-X*.45],[c,l-g*.45]],w%2===0?Bq:Zq,_),c=Y,g=X}Eq(T?i:i+67,170,i+67+125*A)}else if(V==="lift"||V==="slide"||V==="volks"){let h=(M-i)/2,c=V==="slide"?A:Math.min(1,Math.max(0,(A-.23)/.77)),g=V==="slide"?0:Math.min(1,A/.23)*(V==="lift"?-12:14);Uq(p,r,h,l-r,Zq,_),V==="volks"&&f(i+9,l+12,M-9,l+12,"#638c9c",T?7:2);let w=i+(h-15)*c;Uq(w,r+g,h,l-r,Bq,_),f(w+24,163+g,w+24,182+g,s,T?11:4),Eq(i+56,170,i+56+110*c),V==="lift"&&A>0&&A<.34&&!T&&(f(i-21,l,i-21,l-27,a,2.5),f(i-21,l-27,i-27,l-18,a,2.5),f(i-21,l-27,i-15,l-18,a,2.5))}else if(V==="french"||V==="hinge"){let h=V==="french",g=(h?(M-i)/2:M-i)*(1-.74*A),w=A*(h?30:43);F([[i,r],[i+g,r-w],[i+g,l+w],[i,l]],Bq,_),h&&F([[M,r],[M-g,r-w],[M-g,l+w],[M,l]],Zq,_),Eq(p-27,170,p-27-113*A),h&&Eq(p+27,170,p+27+113*A)}else if(V==="tilt"){let h=A<.5?2*A:0,c=A<.5?0:(A-.5)*2,g=p-i;Uq(p,r,M-p,l-r,Zq,_);let w=Math.sin(h*Math.PI)*34,Y=g*(1-.7*c);F([[i-w*.55,r+w],[i+Y+w*.55,r+w-c*32],[i+Y,l+c*30],[i,l]],Bq,_),Eq(p-24,170,p-24-108*c)}else if(V==="pivot"){let h=(M-i)*.5*(1-.68*A),c=A*38;F([[p-h,r-c],[p+h,r+c],[p+h,l-c],[p-h,l+c]],Bq,_),E.setLineDash([8,7]),f(p,r-15,p,l+15,a,T?7:2),E.setLineDash([]),Eq(p+32,174,p+32+105*A)}}function G(q){if(W=q,x(R,m,q),m!=="curtain")return;let V=q===0?-1:Math.min(2,Math.ceil(q*3)-1);K.forEach((A,T)=>{A.toggleAttribute("data-active",T===V),T===V?A.setAttribute("aria-current","step"):A.removeAttribute("aria-current")})}function D(){let q="\u067E\u062E\u0634 \u062D\u0631\u06A9\u062A";m==="curtain"?U.matches?q=W>=1?"\u0634\u0631\u0648\u0639 \u0627\u0632 \u0627\u0628\u062A\u062F\u0627":"\u0645\u0631\u062D\u0644\u0647 \u0628\u0639\u062F":q=W>=1?"\u062A\u06A9\u0631\u0627\u0631 \u0645\u0631\u0627\u062D\u0644 \u0646\u0635\u0628":"\u067E\u062E\u0634 \u0645\u0631\u0627\u062D\u0644 \u0646\u0635\u0628":U.matches?q=W>=1?"\u0646\u0645\u0627\u06CC\u0634 \u062D\u0627\u0644\u062A \u0628\u0633\u062A\u0647":"\u0646\u0645\u0627\u06CC\u0634 \u062D\u0627\u0644\u062A \u0628\u0627\u0632":W>=1&&(q="\u062A\u06A9\u0631\u0627\u0631 \u062D\u0631\u06A9\u062A"),t("motion-play-label").textContent=q}function oq(q,{focus:V=!1}={}){cancelAnimationFrame(b),b=0,m=q;let[A,,T,E]=o[q];t("model-title").textContent=A,t("model-en").textContent=T,t("model-description").textContent=E,t("motion-label").textContent=q==="curtain"?"\u0646\u0645\u0627\u06CC\u0634 \u0646\u0635\u0628":"\u0646\u0645\u0627\u06CC\u0634 \u0628\u0627\u0632\u0634\u0648",t("model-quote").dataset.model=q,e.hidden=q!=="curtain",R.setAttribute("aria-label",`\u0646\u0645\u0627\u06CC \u0634\u0645\u0627\u062A\u06CC\u06A9 ${q==="curtain"?"\u0646\u0635\u0628":"\u0628\u0627\u0632\u0634\u062F\u0646"} ${A}`),k.forEach((s,a)=>s.setAttribute("aria-pressed",String(a===q))),G(0),D(),V&&k.get(q).focus({preventScroll:!0})}Object.entries(o).forEach(([q,V])=>{let A=document.createElement("button"),T=document.createElement("canvas"),E=document.createElement("span");A.className="model-option",A.type="button",A.setAttribute("aria-controls","motion-stage"),T.width=108,T.height=68,T.setAttribute("aria-hidden","true"),E.textContent=V[1],A.append(T,E),u.append(A),x(T,q,q==="curtain"?1:q==="tilt"?.26:.74,!0),k.set(q,A),A.addEventListener("click",()=>oq(q)),C.add(new Option(document.documentElement.lang==="en"?V[2]:V[0],q))}),document.querySelectorAll("[data-show]").forEach(q=>{q.addEventListener("click",()=>oq(q.dataset.show,{focus:!0}))}),n.addEventListener("click",()=>{if(cancelAnimationFrame(b),b=0,S.textContent="",U.matches){let T=W>=1?0:m==="curtain"?Math.min(1,(Math.round(W*3)+1)/3):1;G(T),S.textContent=m==="curtain"&&T>0?H[Math.round(T*3)-1]:t("motion-play-label").textContent,D();return}let q=m==="curtain"?3500:m==="tilt"?2550:1850,V;G(0),t("motion-play-label").textContent="\u067E\u062E\u0634 \u0627\u0632 \u0627\u0628\u062A\u062F\u0627";function A(T){V===void 0&&(V=T);let E=Math.min(1,(T-V)/q);G(m==="curtain"||m==="tilt"?E:1-(1-E)**3),E<1?b=requestAnimationFrame(A):(b=0,D(),S.textContent=m==="curtain"?"\u0646\u0645\u0627\u06CC\u0634 \u0647\u0631 \u0633\u0647 \u0645\u0631\u062D\u0644\u0647\u200C\u06CC \u0646\u0635\u0628 \u06A9\u0627\u0645\u0644 \u0634\u062F.":"\u0646\u0645\u0627\u06CC\u0634 \u062D\u0631\u06A9\u062A \u0628\u0627\u0632\u0634\u0648 \u06A9\u0627\u0645\u0644 \u0634\u062F.")}b=requestAnimationFrame(A)}),U.addEventListener("change",()=>oq(m)),oq("fold");function sV(q,V){Tq=q,V&&(C.value=V),Q.showModal(),C.focus()}document.querySelectorAll(".quote-trigger").forEach(q=>{q.addEventListener("click",V=>{typeof Q.showModal!="function"||V.metaKey||V.ctrlKey||V.shiftKey||V.altKey||(V.preventDefault(),sV(q,q.dataset.model))})}),t("quote-close").addEventListener("click",()=>Q.close()),Q.addEventListener("close",()=>Tq?.focus({preventScroll:!0}));function OV(q){return q.trim().replace(/[۰-۹٠-٩]/g,V=>String(V.charCodeAt(0)&15)).replace("\u066B",".")}let Mq=[t("quote-width"),t("quote-height")];Mq.forEach(q=>q.addEventListener("input",()=>{Mq.forEach(V=>V.setCustomValidity(""))})),t("quote-form").addEventListener("submit",q=>{q.preventDefault();let V=Mq.map(i=>OV(i.value));if(Mq.forEach((i,M)=>{let p=V[M],F=p===""||/^\d+(?:\.\d+)?$/.test(p)&&Number(p)>0;i.setCustomValidity(F?"":"\u0627\u0628\u0639\u0627\u062F \u0631\u0627 \u0628\u0647\u200C\u0635\u0648\u0631\u062A \u0639\u062F\u062F \u0645\u062B\u0628\u062A \u0648\u0627\u0631\u062F \u06A9\u0646\u06CC\u062F.")}),!q.currentTarget.reportValidity())return;let A=C.value?o[C.value][0]:"\u0646\u06CC\u0627\u0632 \u0628\u0647 \u0645\u0634\u0627\u0648\u0631\u0647 \u0628\u0631\u0627\u06CC \u0627\u0646\u062A\u062E\u0627\u0628 \u0645\u062F\u0644",[T,E]=V,s=t("quote-notes").value.trim(),a=i=>i?`${Number(i).toLocaleString("fa-IR",{maximumFractionDigits:4})} \u0633\u0627\u0646\u062A\u06CC\u200C\u0645\u062A\u0631`:"\u0646\u0627\u0645\u0634\u062E\u0635",B=["\u0633\u0644\u0627\u0645\u060C \u0628\u0631\u0627\u06CC \u067E\u0631\u0648\u0698\u0647\u200C\u0627\u0645 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0628\u0631\u0622\u0648\u0631\u062F \u0642\u06CC\u0645\u062A \u062F\u0627\u0631\u0645.","",`\u0633\u06CC\u0633\u062A\u0645: ${A}`,`\u0639\u0631\u0636: ${a(T)}`,`\u0627\u0631\u062A\u0641\u0627\u0639: ${a(E)}`,s?`\u062A\u0648\u0636\u06CC\u062D\u0627\u062A: ${s}`:"","","\u0628\u0627 \u062A\u0634\u06A9\u0631"],r=encodeURIComponent("\u0627\u0633\u062A\u0639\u0644\u0627\u0645 \u0642\u06CC\u0645\u062A \u067E\u0631\u0648\u0698\u0647 \u0622\u0644\u0648\u06CC\u0646"),l=encodeURIComponent(B.join(`\r
+(()=>{"use strict";let o={fold:["\u0633\u06CC\u0633\u062A\u0645 \u0622\u06A9\u0627\u0631\u062F\u0626\u0648\u0646\u06CC","\u0622\u06A9\u0627\u0631\u062F\u0626\u0648\u0646\u06CC","FOLDING","\u0644\u0646\u06AF\u0647\u200C\u0647\u0627\u06CC \u0645\u062A\u0635\u0644 \u0628\u0647 \u0647\u0645 \u06A9\u0646\u0627\u0631 \u062F\u0647\u0627\u0646\u0647 \u062C\u0645\u0639 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F. \u0645\u0646\u0627\u0633\u0628 \u0641\u0636\u0627\u0647\u0627\u06CC\u06CC \u06A9\u0647 \u0628\u0647 \u0628\u0627\u0632\u0634\u0648\u06CC \u0648\u0633\u06CC\u0639 \u0646\u06CC\u0627\u0632 \u062F\u0627\u0631\u0646\u062F."],lift:["\u0644\u06CC\u0641\u062A\u200C\u0627\u0646\u062F\u200C\u0627\u0633\u0644\u0627\u06CC\u062F","\u0644\u06CC\u0641\u062A\u200C\u0627\u0646\u062F\u200C\u0627\u0633\u0644\u0627\u06CC\u062F","LIFT & SLIDE","\u0644\u0646\u06AF\u0647\u200C\u06CC \u0645\u062A\u062D\u0631\u06A9 \u0627\u0628\u062A\u062F\u0627 \u0627\u0632 \u062D\u0627\u0644\u062A \u0646\u0634\u0633\u062A\u0647 \u0628\u0627\u0644\u0627 \u0645\u06CC\u200C\u0622\u06CC\u062F \u0648 \u0628\u0639\u062F \u0631\u0648\u06CC \u0631\u06CC\u0644 \u062F\u0631 \u0627\u0645\u062A\u062F\u0627\u062F \u0644\u0646\u06AF\u0647\u200C\u06CC \u062B\u0627\u0628\u062A \u062D\u0631\u06A9\u062A \u0645\u06CC\u200C\u06A9\u0646\u062F."],volks:["\u0633\u06CC\u0633\u062A\u0645 \u0641\u0648\u0644\u06A9\u0633\u200C\u0648\u0627\u06AF\u0646\u06CC","\u0641\u0648\u0644\u06A9\u0633\u200C\u0648\u0627\u06AF\u0646\u06CC","PARALLEL SLIDE","\u0644\u0646\u06AF\u0647 \u0627\u0628\u062A\u062F\u0627 \u0627\u0632 \u0635\u0641\u062D\u0647\u200C\u06CC \u0642\u0627\u0628 \u0641\u0627\u0635\u0644\u0647 \u0645\u06CC\u200C\u06AF\u06CC\u0631\u062F \u0648 \u0633\u067E\u0633 \u0645\u0648\u0627\u0632\u06CC \u0628\u0627 \u0644\u0646\u06AF\u0647\u200C\u06CC \u062B\u0627\u0628\u062A \u0631\u0648\u06CC \u0631\u06CC\u0644 \u062D\u0631\u06A9\u062A \u0645\u06CC\u200C\u06A9\u0646\u062F."],french:["\u067E\u0646\u062C\u0631\u0647 \u0641\u0631\u0627\u0646\u0633\u0648\u06CC","\u0641\u0631\u0627\u0646\u0633\u0648\u06CC","FRENCH","\u062F\u0648 \u0644\u0646\u06AF\u0647 \u0628\u0627 \u0644\u0648\u0644\u0627\u0647\u0627\u06CC \u062C\u0627\u0646\u0628\u06CC \u0628\u0627\u0632 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F \u0648 \u062F\u0647\u0627\u0646\u0647\u200C\u06CC \u0645\u06CC\u0627\u0646\u06CC \u0631\u0627 \u0622\u0632\u0627\u062F \u0645\u06CC\u200C\u06A9\u0646\u0646\u062F."],tilt:["\u067E\u0646\u062C\u0631\u0647 \u062F\u0648\u062D\u0627\u0644\u062A\u0647","\u062F\u0648\u062D\u0627\u0644\u062A\u0647","TILT & TURN","\u06CC\u06A9 \u0644\u0646\u06AF\u0647 \u0628\u0627 \u062A\u063A\u06CC\u06CC\u0631 \u0648\u0636\u0639\u06CC\u062A \u062F\u0633\u062A\u06AF\u06CC\u0631\u0647\u060C \u0627\u0632 \u0628\u0627\u0644\u0627 \u0628\u0631\u0627\u06CC \u062A\u0647\u0648\u06CC\u0647 \u06CC\u0627 \u0627\u0632 \u06A9\u0646\u0627\u0631 \u0628\u0631\u0627\u06CC \u0628\u0627\u0632\u0634\u062F\u0646 \u06A9\u0627\u0645\u0644 \u062D\u0631\u06A9\u062A \u0645\u06CC\u200C\u06A9\u0646\u062F."],slide:["\u067E\u0646\u062C\u0631\u0647 \u06A9\u0634\u0648\u06CC\u06CC","\u06A9\u0634\u0648\u06CC\u06CC","SLIDING","\u0644\u0646\u06AF\u0647\u200C\u06CC \u0645\u062A\u062D\u0631\u06A9 \u0631\u0648\u06CC \u0631\u06CC\u0644 \u0627\u0641\u0642\u06CC \u062C\u0627\u0628\u0647\u200C\u062C\u0627 \u0645\u06CC\u200C\u0634\u0648\u062F \u0648 \u062F\u0631 \u0627\u0645\u062A\u062F\u0627\u062F \u0644\u0646\u06AF\u0647\u200C\u06CC \u062B\u0627\u0628\u062A \u0642\u0631\u0627\u0631 \u0645\u06CC\u200C\u06AF\u06CC\u0631\u062F."],hinge:["\u067E\u0646\u062C\u0631\u0647 \u062A\u06A9\u200C\u062D\u0627\u0644\u062A\u0647","\u062A\u06A9\u200C\u062D\u0627\u0644\u062A\u0647","SIDE HUNG","\u06CC\u06A9 \u0644\u0646\u06AF\u0647 \u062D\u0648\u0644 \u0644\u0648\u0644\u0627\u06CC \u0639\u0645\u0648\u062F\u06CC \u06A9\u0646\u0627\u0631 \u0622\u0644\u0648\u06CC\u0646\u0648 \u0645\u06CC\u200C\u0686\u0631\u062E\u062F."],pivot:["\u067E\u0646\u062C\u0631\u0647 \u0645\u062D\u0648\u0631\u06CC","\u0645\u062D\u0648\u0631\u06CC","PIVOT","\u0644\u0646\u06AF\u0647 \u062D\u0648\u0644 \u0645\u062D\u0648\u0631\u06CC \u062F\u0631\u0648\u0646 \u0642\u0627\u0628 \u0645\u06CC\u200C\u0686\u0631\u062E\u062F. \u0627\u06CC\u0646 \u0646\u0645\u0627\u06CC\u0634\u060C \u06CC\u06A9 \u0646\u0645\u0648\u0646\u0647 \u0628\u0627 \u0645\u062D\u0648\u0631 \u0639\u0645\u0648\u062F\u06CC \u0631\u0627 \u0646\u0634\u0627\u0646 \u0645\u06CC\u200C\u062F\u0647\u062F."],curtain:["\u0646\u0645\u0627\u06CC \u06A9\u0631\u062A\u06CC\u0646\u200C\u0648\u0627\u0644","\u06A9\u0631\u062A\u06CC\u0646\u200C\u0648\u0627\u0644","CURTAIN WALL","\u0627\u0648\u0644 \u067E\u0631\u0648\u0641\u06CC\u0644\u200C\u0647\u0627\u06CC \u0639\u0645\u0648\u062F\u06CC \u0642\u0631\u0627\u0631 \u0645\u06CC\u200C\u06AF\u06CC\u0631\u0646\u062F\u060C \u0628\u0639\u062F \u0627\u0639\u0636\u0627\u06CC \u0627\u0641\u0642\u06CC \u0628\u0647 \u0622\u0646\u200C\u0647\u0627 \u0645\u062A\u0635\u0644 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F \u0648 \u062F\u0631 \u067E\u0627\u06CC\u0627\u0646 \u0634\u06CC\u0634\u0647\u200C\u0647\u0627 \u062F\u0631 \u0642\u0627\u0628\u200C\u0647\u0627 \u0646\u0635\u0628 \u0645\u06CC\u200C\u0634\u0648\u0646\u062F."]},t=q=>document.getElementById(q),u=t("model-picker"),R=t("motion-canvas"),n=t("motion-play"),e=t("motion-steps"),S=t("motion-status"),Q=t("quote-dialog"),C=t("quote-model"),U=window.matchMedia("(prefers-reduced-motion: reduce)"),k=new Map,K=Array.from(e.children),H=["\u067E\u0631\u0648\u0641\u06CC\u0644\u200C\u0647\u0627\u06CC \u0639\u0645\u0648\u062F\u06CC","\u067E\u0631\u0648\u0641\u06CC\u0644\u200C\u0647\u0627\u06CC \u0627\u0641\u0642\u06CC","\u0646\u0635\u0628 \u0634\u06CC\u0634\u0647\u200C\u0647\u0627"],m="fold",W=0,b=0,Tq;
+let motionTarget = 0;
+function motionFraction(value) {
+  return Math.min(1, Math.max(0, value));
+}
+
+function motionSashes(model, progress, {left, right, top, bottom}) {
+  const centre = (left + right) / 2;
+  const halfWidth = centre - left;
+  const height = bottom - top;
+
+  function sash(leftEdge, rightEdge, handle, pale = false, topOffset = 0) {
+    return {
+      corners: [
+        [leftEdge[0], top + topOffset, leftEdge[1]],
+        [rightEdge[0], top + topOffset, rightEdge[1]],
+        [rightEdge[0], bottom + topOffset, rightEdge[1]],
+        [leftEdge[0], bottom + topOffset, leftEdge[1]],
+      ],
+      handle,
+      pale,
+    };
+  }
+
+  function hinged(lo, hi, hingeSide, angle, handle, pale = false) {
+    const hinge = hingeSide === 'left' ? lo : hi;
+    const free = hingeSide === 'left' ? hi : lo;
+    const freeEdge = [
+      hinge + (free - hinge) * Math.cos(angle),
+      Math.abs(free - hinge) * Math.sin(angle),
+    ];
+    return hingeSide === 'left'
+      ? sash([hinge, 0], freeEdge, handle, pale)
+      : sash(freeEdge, [hinge, 0], handle, pale);
+  }
+
+  switch (model) {
+    case 'fold': {
+      const leafWidth = (right - left) / 3;
+      const angle = progress * 1.48;
+      // The three leaves share hinge lines, with the right jamb fixed.
+      const hinges = Array.from({length: 4}, (_, index) => [
+        right - index * leafWidth * Math.cos(angle),
+        index % 2 * leafWidth * Math.sin(angle),
+      ]);
+      return [
+        sash(hinges[1], hinges[0], null),
+        sash(hinges[2], hinges[1], null, true),
+        sash(hinges[3], hinges[2], .16),
+      ];
+    }
+    case 'lift':
+    case 'slide':
+    case 'volks': {
+      // Lift-and-slide first raises the sash. Parallel-slide first offsets it from the frame.
+      const unseat = model === 'slide' ? 0 : motionFraction(progress / .24);
+      const travel = model === 'slide' ? progress : motionFraction((progress - .24) / .76);
+      const offset = halfWidth * travel;
+      const depth = model === 'volks' ? 39 * unseat : 0;
+      const rise = model === 'lift' ? -10 * unseat : 0;
+      return [
+        sash([centre, 0], [right, 0], null, true),
+        sash([left + offset, depth], [centre + offset, depth], .13, false, rise),
+      ];
+    }
+    case 'hinge':
+      return [hinged(left, right, 'right', 1.48 * progress, .12)];
+    case 'french': {
+      const angle = 1.5 * progress;
+      return [
+        hinged(left, centre, 'left', angle, .84),
+        hinged(centre, right, 'right', angle, .16, true),
+      ];
+    }
+    case 'tilt': {
+      if (progress >= .52) {
+        return [hinged(left, right, 'right', 1.48 * motionFraction((progress - .56) / .44), .12)];
+      }
+      // The sash tips on its bottom hinges, then seats before switching to side hinges.
+      const tilt = Math.sin(Math.PI * progress / .52) * .32;
+      const y = bottom - height * Math.cos(tilt);
+      const z = height * Math.sin(tilt);
+      return [{
+        corners: [[left, y, z], [right, y, z], [right, bottom, 0], [left, bottom, 0]],
+        handle: .12,
+      }];
+    }
+    case 'pivot': {
+      const angle = 1.42 * progress;
+      const offset = halfWidth * Math.cos(angle);
+      const depth = halfWidth * Math.sin(angle);
+      return [sash([centre - offset, -depth], [centre + offset, depth], .87)];
+    }
+    default:
+      return [];
+  }
+}
+
+function x(q,V,A,T=!1){let E=q.getContext("2d");if(!E)return;E.setTransform(q.width/720,0,0,q.height/330,0,0),E.clearRect(0,0,720,330),E.lineJoin="round",E.lineCap="round";let s="#204455",a="#177ea6",B=T?10:4,r=69,l=258,i=121,M=599,p=(i+M)/2;function F(h,c,g=s,w=B){E.beginPath(),E.moveTo(...h[0]);for(let Y of h.slice(1))E.lineTo(...Y);E.closePath(),c&&(E.fillStyle=c,E.fill()),g&&(E.strokeStyle=g,E.lineWidth=w,E.stroke())}function f(h,c,g,w,Y=s,X=B){E.beginPath(),E.moveTo(h,c),E.lineTo(g,w),E.strokeStyle=Y,E.lineWidth=X,E.stroke()}function Uq(h,c,g,w,Y="rgba(136,194,215,.46)",X=s){F([[h,c],[h+g,c],[h+g,c+w],[h,c+w]],Y,X)}if(!T){let h=E.createLinearGradient(0,258,0,302);h.addColorStop(0,"rgba(59,96,113,.20)"),h.addColorStop(1,"rgba(59,96,113,0)"),F([[i,258],[M,258],[645,300],[75,300]],h,null),f(85,277,635,277,"#9bb6bf",1.3)}if(V==="curtain"){let h=(M-i)/5,c=(l-r)/3,g=Math.min(1,A*3),w=Math.min(1,Math.max(0,A*3-1)),Y=Math.min(1,Math.max(0,A*3-2)),X=T?10:4.5;if(T||(E.setLineDash([6,7]),Uq(i,r,M-i,l-r,null,"#8ba9b6"),E.setLineDash([])),Y>0)for(let I=0;I<3;I+=1)for(let z=0;z<5;z+=1){let Aq=I*5+z,rV=Math.max(0,Math.min(1,Y*1.8-Aq*.051));if(rV<=0)continue;let Jq=i+z*h,Fq=r+I*c-(1-rV)*11,gA=`rgba(${I===1?"91,157,184":"125,183,204"},${rV*.67})`;F([[Jq+2,Fq+2],[Jq+h-2,Fq+2],[Jq+h-2,Fq+c-2],[Jq+2,Fq+c-2]],gA,null)}for(let I=0;I<=5&&g>0;I+=1){let z=i+I*h,Aq=Math.min(1,Math.max(0,g*1.65-I*.13));Aq>0&&f(z,l,z,l-(l-r)*Aq,s,X)}for(let I=0;I<=3&&w>0;I+=1){let z=r+I*c,Aq=Math.min(1,Math.max(0,w*1.6-I*.18));Aq>0&&f(i,z,i+(M-i)*Aq,z,s,X)}return}Uq(i,r,M-i,l-r,"rgba(252,255,255,.52)"),T||f(i,l+7,M,l+7,"#7898a4",2);
+  const glazing = "rgba(130,192,218,.47)";
+  const lightGlazing = "rgba(170,213,225,.42)";
+  const profile = T ? s : "#245267";
+  const opening = {left:i+4, right:M-4, top:r+4, bottom:l-4};
+
+  function project([px, py, depth]) {
+    const scale = 1320 / (1320 - depth);
+    const middleY = (r + l) / 2;
+    return [p + (px - p) * scale, middleY + (py - middleY) * scale];
+  }
+
+  if (V === "volks") {
+    f(i+9,l+12,M-9,l+12,"#638c9c",T?7:2);
+  }
+  for (const {corners, handle, pale} of motionSashes(V, A, opening)) {
+    F(corners.map(project), pale ? lightGlazing : glazing, profile);
+    if (!T && handle !== null) {
+      const [topLeft, topRight, , bottomLeft] = corners;
+      const point = y => project(topLeft.map((value, axis) =>
+        value + (topRight[axis] - value) * handle + (bottomLeft[axis] - value) * y
+      ));
+      const [ax, ay] = point(.47);
+      const [bx, by] = point(.56);
+      f(ax, ay, bx, by, s, 3.5);
+    }
+  }
+  if (V === "pivot") {
+    E.setLineDash([8,7]);
+    f(p,r-15,p,l+15,a,T?7:2);
+    E.setLineDash([]);
+  }
+  if (V === "lift" && A > 0 && A < .24 && !T) {
+    f(i-21,l,i-21,l-27,a,2.5);
+    f(i-21,l-27,i-27,l-18,a,2.5);
+    f(i-21,l-27,i-15,l-18,a,2.5);
+  }
+}
+function G(q){if(W=q,x(R,m,q),m!=="curtain")return;let V=q===0?-1:Math.min(2,Math.ceil(q*3)-1);K.forEach((A,T)=>{A.toggleAttribute("data-active",T===V),T===V?A.setAttribute("aria-current","step"):A.removeAttribute("aria-current")})}function compareText(fa, en) {
+  return document.documentElement.lang === "en" ? en : fa;
+}
+function D() {
+  let label;
+  if (m === "curtain") {
+    label = U.matches
+      ? (W >= 1 ? compareText("شروع از ابتدا","Start over") : compareText("مرحله بعد","Next step"))
+      : (W >= 1 ? compareText("تکرار مراحل نصب","Replay installation") : compareText("پخش مراحل نصب","Play installation"));
+  } else {
+    label = W >= 1
+      ? compareText("بستن پنجره","Close window")
+      : compareText("باز کردن پنجره","Open window");
+  }
+  t("motion-play-label").textContent = label;
+}
+function windowMotionStatus(open) {
+  return open
+    ? compareText("پنجره باز شد.","Window opened.")
+    : compareText("پنجره بسته شد.","Window closed.");
+}
+function oq(q,{focus:V=!1}={}){cancelAnimationFrame(b),b=0,m=q,motionTarget=0;let[A,,T,E]=o[q];t("model-title").textContent=A,t("model-en").textContent=T,t("model-description").textContent=E,t("motion-label").textContent=q==="curtain"?"\u0646\u0645\u0627\u06CC\u0634 \u0646\u0635\u0628":"\u0646\u0645\u0627\u06CC\u0634 \u0628\u0627\u0632\u0634\u0648",t("model-quote").dataset.model=q,e.hidden=q!=="curtain",R.setAttribute("aria-label",`\u0646\u0645\u0627\u06CC \u0634\u0645\u0627\u062A\u06CC\u06A9 ${q==="curtain"?"\u0646\u0635\u0628":"\u0628\u0627\u0632\u0634\u062F\u0646"} ${A}`),k.forEach((s,a)=>s.setAttribute("aria-pressed",String(a===q))),G(0),D(),V&&k.get(q).focus({preventScroll:!0})}Object.entries(o).forEach(([q,V])=>{let A=document.createElement("button"),T=document.createElement("canvas"),E=document.createElement("span");A.className="model-option",A.type="button",A.setAttribute("aria-controls","motion-stage"),T.width=108,T.height=68,T.setAttribute("aria-hidden","true"),E.textContent=V[1],A.append(T,E),u.append(A),x(T,q,q==="curtain"?1:q==="tilt"?.26:.74,!0),k.set(q,A),A.addEventListener("click",()=>oq(q)),C.add(new Option(document.documentElement.lang==="en"?V[2]:V[0],q))}),document.querySelectorAll("[data-show]").forEach(q=>{q.addEventListener("click",()=>oq(q.dataset.show,{focus:!0}))}),n.addEventListener("click", () => {
+  cancelAnimationFrame(b);
+  b = 0;
+  S.textContent = "";
+  const installation = m === "curtain";
+  const from = installation ? 0 : W;
+  const target = installation ? 1 : 1 - motionTarget;
+  motionTarget = target;
+
+  if (U.matches) {
+    const step = installation ? (W >= 1 ? 0 : Math.min(1, (Math.round(W * 3) + 1) / 3)) : target;
+    G(step);
+    D();
+    S.textContent = installation
+      ? (step ? H[Math.round(step * 3) - 1] : compareText("مراحل نصب به ابتدا برگشت.","Installation reset."))
+      : windowMotionStatus(target);
+    return;
+  }
+
+  if (installation) {
+    G(0);
+  } else {
+    t("motion-play-label").textContent = target
+      ? compareText("بستن پنجره","Close window")
+      : compareText("باز کردن پنجره","Open window");
+  }
+  const duration = Math.max(200, (installation ? 3500 : m === "tilt" ? 2800 : 1850) * Math.abs(target - from));
+  let startTime;
+
+  function animate(time) {
+    startTime ??= time;
+    const elapsed = motionFraction((time - startTime) / duration);
+    const progress = installation ? elapsed : elapsed ** 2 * (3 - 2 * elapsed);
+    G(elapsed === 1 ? target : from + (target - from) * progress);
+    if (elapsed < 1) {
+      b = requestAnimationFrame(animate);
+      return;
+    }
+    b = 0;
+    D();
+    S.textContent = installation
+      ? compareText("نمایش هر سه مرحلهٔ نصب کامل شد.","All three installation stages are complete.")
+      : windowMotionStatus(target);
+  }
+
+  b = requestAnimationFrame(animate);
+}),
+U.addEventListener("change",()=>oq(m)),oq("fold");function sV(q,V){Tq=q,V&&(C.value=V),Q.showModal(),C.focus()}document.querySelectorAll(".quote-trigger").forEach(q=>{q.addEventListener("click",V=>{typeof Q.showModal!="function"||V.metaKey||V.ctrlKey||V.shiftKey||V.altKey||(V.preventDefault(),sV(q,q.dataset.model))})}),t("quote-close").addEventListener("click",()=>Q.close()),Q.addEventListener("close",()=>Tq?.focus({preventScroll:!0}));function OV(q){return q.trim().replace(/[۰-۹٠-٩]/g,V=>String(V.charCodeAt(0)&15)).replace("\u066B",".")}let Mq=[t("quote-width"),t("quote-height")];Mq.forEach(q=>q.addEventListener("input",()=>{Mq.forEach(V=>V.setCustomValidity(""))})),t("quote-form").addEventListener("submit",q=>{q.preventDefault();let V=Mq.map(i=>OV(i.value));if(Mq.forEach((i,M)=>{let p=V[M],F=p===""||/^\d+(?:\.\d+)?$/.test(p)&&Number(p)>0;i.setCustomValidity(F?"":"\u0627\u0628\u0639\u0627\u062F \u0631\u0627 \u0628\u0647\u200C\u0635\u0648\u0631\u062A \u0639\u062F\u062F \u0645\u062B\u0628\u062A \u0648\u0627\u0631\u062F \u06A9\u0646\u06CC\u062F.")}),!q.currentTarget.reportValidity())return;let A=C.value?o[C.value][0]:"\u0646\u06CC\u0627\u0632 \u0628\u0647 \u0645\u0634\u0627\u0648\u0631\u0647 \u0628\u0631\u0627\u06CC \u0627\u0646\u062A\u062E\u0627\u0628 \u0645\u062F\u0644",[T,E]=V,s=t("quote-notes").value.trim(),a=i=>i?`${Number(i).toLocaleString("fa-IR",{maximumFractionDigits:4})} \u0633\u0627\u0646\u062A\u06CC\u200C\u0645\u062A\u0631`:"\u0646\u0627\u0645\u0634\u062E\u0635",B=["\u0633\u0644\u0627\u0645\u060C \u0628\u0631\u0627\u06CC \u067E\u0631\u0648\u0698\u0647\u200C\u0627\u0645 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0628\u0631\u0622\u0648\u0631\u062F \u0642\u06CC\u0645\u062A \u062F\u0627\u0631\u0645.","",`\u0633\u06CC\u0633\u062A\u0645: ${A}`,`\u0639\u0631\u0636: ${a(T)}`,`\u0627\u0631\u062A\u0641\u0627\u0639: ${a(E)}`,s?`\u062A\u0648\u0636\u06CC\u062D\u0627\u062A: ${s}`:"","","\u0628\u0627 \u062A\u0634\u06A9\u0631"],r=encodeURIComponent("\u0627\u0633\u062A\u0639\u0644\u0627\u0645 \u0642\u06CC\u0645\u062A \u067E\u0631\u0648\u0698\u0647 \u0622\u0644\u0648\u06CC\u0646"),l=encodeURIComponent(B.join(`\r
 `));window.location.href=`mailto:info@alwinco.ir?subject=${r}&body=${l}`});let tq=t("assistant-panel"),nV=t("assistant-close"),HV=t("assistant-mode"),PV=t("assistant-disclosure"),lV=t("assistant-tools"),pq=t("assistant-web"),$V=t("assistant-tools-hint"),rq=t("assistant-thread"),Sq=t("assistant-status"),_V=t("assistant-form"),iq=t("assistant-input"),qA=t("assistant-send"),hV=Array.from(tq.querySelectorAll(".assistant-prompts button")),cV=t("hero-assistant-form"),Dq=t("hero-assistant-input"),VA=t("hero-assistant-send"),gV=t("hero-questions"),uV=Array.from(gV.querySelectorAll("button")),wV=[...hV,...uV,qA,VA],sq=[],Lq=/^https?:$/.test(location.protocol)?new URL(document.body.dataset.alvinoEndpoint,location.href):null,RV=!1,jq=!1,Cq,mq=!1,QV=null;function Nq(q){jq=q,pq.setAttribute("aria-pressed",String(q)),$V.textContent=q?"\u0628\u0631\u0627\u06CC \u067E\u0631\u0633\u0634 \u0628\u0639\u062F\u06CC\u060C \u062C\u0633\u062A\u200C\u0648\u062C\u0648\u06CC \u0648\u0628 \u062F\u0631\u062E\u0648\u0627\u0633\u062A \u0645\u06CC\u200C\u0634\u0648\u062F.":"\u062F\u0631 \u0635\u0648\u0631\u062A \u0646\u06CC\u0627\u0632\u060C \u0622\u0644\u0648\u06CC\u0646\u0648 \u0648\u0628 \u0631\u0627 \u0647\u0645 \u0628\u0631\u0631\u0633\u06CC \u0645\u06CC\u200C\u06A9\u0646\u062F."}pq.addEventListener("click",()=>Nq(!jq));function Xq(q,V=!1){RV=q,HV.textContent=q?"\u0645\u0634\u0627\u0648\u0631 \u0622\u0646\u0644\u0627\u06CC\u0646 \u0622\u0644\u0648\u06CC\u0646 \xB7 AvalAI":"\u0631\u0627\u0647\u0646\u0645\u0627\u06CC \u0622\u0641\u0644\u0627\u06CC\u0646 \u0645\u062D\u0635\u0648\u0644\u0627\u062A \u0648 \u0627\u0633\u062A\u0639\u0644\u0627\u0645",PV.hidden=!q,lV.hidden=!(q&&V),lV.hidden&&Nq(!1)}function UV(){return Cq||(Cq=(async()=>{if(!Lq){Xq(!1);return}try{let q=await fetch(Lq,{headers:{Accept:"application/json"},signal:AbortSignal.timeout(2500)});if(q.ok&&q.headers.get("content-type")?.includes("application/json")){let V=await q.json();Xq(V.live===!0,V.web===!0);return}}catch{}Xq(!1)})(),Cq)}
 const headerAlvino = document.querySelector("[data-alvino-header]");
 let chatOpener;

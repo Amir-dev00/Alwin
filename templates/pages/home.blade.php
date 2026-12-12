@@ -10,7 +10,7 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=42">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=43">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=16">
@@ -77,15 +77,15 @@
     </header>
     <div class="system-grid">
       <article class="system-card feature-card" id="folding-system">
-        <div class="system-card-media">    <img src="{{ asset('assets/homepage/folding.webp') }}" alt="بازشوی آکاردئونی با آلوینو آلومینیومی تیره" width="840" height="560" loading="lazy"></div>
+        <div class="system-card-media">    <img src="{{ asset('assets/homepage/system-folding.webp') }}" alt="درب تاشوی آکاردئونی با پروفیل آلومینیومی سرمه‌ای" width="900" height="600" loading="lazy"></div>
         <div class="system-copy"><bdi class="system-en" lang="en" dir="ltr">FOLDING</bdi><h3>{{ PublicLanguage::text('سیستم آکاردئونی', 'Folding system') }}</h3><p>{{ PublicLanguage::text('برای بازکردن بخش بزرگی از دهانه، از تراس و حیاط تا فضاهای تجاری.', 'Open up a wide span for terraces, gardens, and commercial spaces.') }}</p><a class="text-link" href="#operation" data-show="fold">{{ PublicLanguage::text('مشاهده عملکرد', 'See how it works') }} <span aria-hidden="true">←</span></a></div>
       </article>
       <article class="system-card secondary-card" id="lift-slide-system">
-        <div class="system-card-media">    <img src="{{ asset('assets/homepage/lift-slide.webp') }}" alt="درب شیشه‌ای لیفت‌اند‌اسلاید در یک دهانه عریض" width="900" height="600" loading="lazy"></div>
+        <div class="system-card-media">    <img src="{{ asset('assets/homepage/system-lift-slide.webp') }}" alt="درب شیشه‌ای لیفت‌اند‌اسلاید در یک دهانه عریض" width="900" height="600" loading="lazy"></div>
         <div class="system-copy"><bdi class="system-en" lang="en" dir="ltr">LIFT &amp; SLIDE</bdi><h3>{{ PublicLanguage::text('لیفت‌اند‌اسلاید', 'Lift & Slide') }}</h3><p>{{ PublicLanguage::text('لنگه‌های بزرگ شیشه‌ای که پس از بالا آمدن روی ریل حرکت می‌کنند.', 'Large glazed panels lift onto the track and slide open.') }}</p><a class="text-link" href="#operation" data-show="lift">{{ PublicLanguage::text('مشاهده عملکرد', 'See how it works') }} <span aria-hidden="true">←</span></a></div>
       </article>
       <article class="system-card secondary-card" id="curtain-wall-system">
-        <div class="system-card-media">    <img src="{{ asset('assets/homepage/curtain-wall.webp') }}" alt="نمای شیشه‌ای کرتین‌وال با شبکه پروفیل آلومینیومی" width="900" height="600" loading="lazy"></div>
+        <div class="system-card-media">    <img src="{{ asset('assets/homepage/system-curtain-wall.webp') }}" alt="نمای شیشه‌ای کرتین‌وال با شبکه پروفیل آلومینیومی" width="900" height="600" loading="lazy"></div>
         <div class="system-copy"><bdi class="system-en" lang="en" dir="ltr">CURTAIN WALL</bdi><h3>{{ PublicLanguage::text('نمای کرتین‌وال', 'Curtain Wall') }}</h3><p>{{ PublicLanguage::text('نمای شیشه‌ای ساختمان با سازه آلومینیومی و تقسیم‌بندی متناسب با پروژه.', 'A glazed façade with an aluminium frame configured for the project.') }}</p><a class="text-link" href="#operation" data-show="curtain">{{ PublicLanguage::text('مشاهده مراحل نصب', 'See installation steps') }} <span aria-hidden="true">←</span></a></div>
       </article>
     </div>
@@ -175,7 +175,7 @@
     <div class="dialog-actions"><button class="button primary" type="submit">{{ PublicLanguage::text('بازکردن برنامه ایمیل', 'Open email app') }} <span aria-hidden="true" class="diag-arrow"></span></button><a class="text-link" href="/products">{{ PublicLanguage::text('محاسبه‌گر سایت آلوین', 'ALWIN estimate calculator') }} <span aria-hidden="true" class="diag-arrow out"></span></a></div>
   </form>
 </dialog>
-<script src="{{ asset('assets/homepage/home.js') }}?v=10" defer></script>
+<script src="{{ asset('assets/homepage/home.js') }}?v=11" defer></script>
 <script src="{{ asset('assets/homepage/hero-fold.js') }}?v=15" defer></script>
 </body>
 </html>

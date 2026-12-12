@@ -124,7 +124,7 @@ h1 span{color:var(--alwin-ice)}
   border-block:1px solid var(--alwin-line);
 }
 .clients h2 {
-  margin-inline:46px;
+  margin-inline:12px;
   color:var(--alwin-navy);
   font-size:clamp(.98rem,2vw,1.3rem);
   font-weight:800;
@@ -165,37 +165,7 @@ h1 span{color:var(--alwin-ice)}
   height:clamp(48px,5.8vw,80px);
   object-fit:contain;
 }
-.clients__pause {
-  position:absolute;
-  z-index:1;
-  inset-block-start:10px;
-  inset-inline-end:4px;
-  display:grid;
-  place-items:center;
-  width:34px;
-  height:34px;
-  border:1px solid var(--alwin-line);
-  border-radius:50%;
-  color:var(--alwin-primary);
-  background:var(--alwin-tint);
-  cursor:pointer;
-}
-.clients__pause::before {
-  content:"";
-  width:9px;
-  height:10px;
-  border-inline:2px solid currentColor;
-}
-.clients__pause-state:checked + .clients__pause::before {
-  width:0;
-  height:0;
-  border:0;
-  border-block:5px solid transparent;
-  border-left:8px solid currentColor;
-}
-.clients__pause-state:focus-visible + .clients__pause {outline:2px solid var(--alwin-blue);outline-offset:3px}
-.clients[data-animated] .clients__track {animation:clients-marquee calc(var(--clients-slots) * 4s) linear infinite}
-.clients__pause-state:checked ~ .clients__viewport .clients__track {animation-play-state:paused}
+.clients[data-animated] .clients__track {animation:clients-marquee calc(var(--clients-slots) * 5s) linear infinite}
 @keyframes clients-marquee {to {transform:translateX(-50%)}}
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .clients__viewport:hover .clients__track {animation-play-state:paused}
@@ -203,7 +173,7 @@ h1 span{color:var(--alwin-ice)}
   .clients li:hover img {scale:1.16}
 }
 @media (prefers-reduced-motion:reduce) {
-  .clients__pause,.clients__pause-state,.clients__logos[aria-hidden],.clients li[aria-hidden] {display:none}
+  .clients__logos[aria-hidden],.clients li[aria-hidden] {display:none}
   .clients__track {width:100%}
   .clients__logos {width:100%;flex-wrap:wrap;justify-content:center}
 }
@@ -720,8 +690,7 @@ html.alwin-home {
   max-width:480px;
   margin:0;
   padding:clamp(10px,1.15vw,15px);
-  border:1px solid var(--alwin-line);
-  border-inline-start:3px solid var(--alwin-primary);
+  border:3px solid var(--alwin-primary);
   border-radius:18px;
   background:linear-gradient(145deg,var(--alwin-white) 40%,var(--alwin-tint));
   box-shadow:0 7px 22px rgb(var(--alwin-navy-rgb) / .09);
