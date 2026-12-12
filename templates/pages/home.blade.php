@@ -64,7 +64,6 @@
   </section>
 
   @include('partials.partners-marquee')
-  @include('partials.service-process')
 
   <section class="wrap systems-section" id="systems" aria-labelledby="systems-title">
     <header class="section-head">
@@ -114,6 +113,8 @@
       <noscript><p>{{ PublicLanguage::text('برای مشاهده موشن سیستم‌ها، فایل را در مرورگری باز کنید که جاوااسکریپت فعال باشد.', 'Enable JavaScript to view the system animations.') }}</p></noscript>
     </div>
   </section>
+
+  @include('partials.service-process')
 
   @include('partials.customer-reviews')
 
