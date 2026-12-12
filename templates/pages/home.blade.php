@@ -10,11 +10,11 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=51">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=52">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=16">
-<link rel="stylesheet" href="{{ asset('assets/css/public-controls.css') }}?v=3">
+<link rel="stylesheet" href="{{ asset('assets/css/public-controls.css') }}?v=4">
 </head>
 <body id="top" data-alvino-endpoint="{{ url('/api/v1/alvino') }}">
 <a class="skip" href="#content">{{ PublicLanguage::text('رفتن به محتوا', 'Skip to content') }}</a>
@@ -87,17 +87,10 @@
     </div>
   </section>
 
-  <section class="operation-section wrap" id="operation" aria-labelledby="operation-title">
+  <section class="operation-section" id="operation" aria-labelledby="operation-title">
     <div class="operation-shell">
       <header class="section-head"><div><p class="eyebrow">{{ PublicLanguage::text('مقایسه مدل‌ها', 'Compare systems') }}</p><h2 id="operation-title">{{ PublicLanguage::text('هر سیستم چطور کار می‌کند؟', 'How does each system work?') }}</h2></div></header>
       <div class="operation-layout">
-        <div class="model-selection">
-          <div class="model-picker" id="model-picker" role="group" aria-label="{{ PublicLanguage::text('انتخاب سیستم درب و پنجره', 'Choose a door or window system') }}"></div>
-          <button class="button action-pill action-pill--light model-picker-toggle" id="model-picker-toggle" type="button" aria-controls="model-picker" aria-expanded="false" hidden>
-            @include('partials.button-roll-label', ['label' => PublicLanguage::text('مشاهده همه مدل‌ها', 'Show all models'), 'labelId' => 'model-picker-toggle-label'])
-            <span class="model-picker-toggle__chevron" aria-hidden="true"></span>
-          </button>
-        </div>
         <div class="motion-panel" aria-labelledby="model-title">
           <div class="motion-top"><div><bdi class="system-en" lang="en" dir="ltr" id="model-en">FOLDING</bdi><h3 id="model-title">{{ PublicLanguage::text('سیستم آکاردئونی', 'Folding system') }}</h3></div><span class="motion-label" id="motion-label" hidden>{{ PublicLanguage::text('نمایش نصب', 'Installation') }}</span></div>
           <div class="motion-stage" id="motion-stage">
@@ -109,6 +102,13 @@
           <p class="motion-description" id="model-description">لنگه‌های متصل به هم کنار دهانه جمع می‌شوند. مناسب فضاهایی که به بازشوی وسیع نیاز دارند.</p>
           <p class="sr-only" id="motion-status" role="status"></p>
           <div class="motion-actions"><button class="button outline rolling-action" id="motion-play" type="button"><span class="play-icon" aria-hidden="true"></span>@include('partials.button-roll-label', ['label' => PublicLanguage::text('پخش حرکت', 'Play motion'), 'labelId' => 'motion-play-label'])</button><a class="button action-pill quote-trigger" href="/contact" id="model-quote">@include('partials.button-roll-label', ['label' => 'استعلام این سیستم']) <span aria-hidden="true">←</span></a></div>
+        </div>
+        <div class="model-selection">
+          <div class="model-picker" id="model-picker" role="group" aria-label="{{ PublicLanguage::text('انتخاب سیستم درب و پنجره', 'Choose a door or window system') }}"></div>
+          <button class="button action-pill action-pill--light model-picker-toggle" id="model-picker-toggle" type="button" aria-controls="model-picker" aria-expanded="false" hidden>
+            @include('partials.button-roll-label', ['label' => PublicLanguage::text('مشاهده همه مدل‌ها', 'Show all models'), 'labelId' => 'model-picker-toggle-label'])
+            <span class="model-picker-toggle__chevron" aria-hidden="true"></span>
+          </button>
         </div>
       </div>
       <noscript><p>{{ PublicLanguage::text('برای مشاهده موشن سیستم‌ها، فایل را در مرورگری باز کنید که جاوااسکریپت فعال باشد.', 'Enable JavaScript to view the system animations.') }}</p></noscript>
@@ -187,7 +187,8 @@
     <div class="dialog-actions"><button class="button primary rolling-action" type="submit">@include('partials.button-roll-label', ['label' => PublicLanguage::text('بازکردن برنامه ایمیل', 'Open email app')]) <span aria-hidden="true" class="diag-arrow"></span></button><a class="button action-pill action-pill--light" href="/products">@include('partials.button-roll-label', ['label' => PublicLanguage::text('محاسبه‌گر سایت آلوین', 'ALWIN estimate calculator')]) <span aria-hidden="true" class="diag-arrow out"></span></a></div>
   </form>
 </dialog>
-<script src="{{ asset('assets/homepage/home.js') }}?v=16" defer></script>
+<script src="{{ asset('assets/homepage/home.js') }}?v=17" defer></script>
 <script src="{{ asset('assets/homepage/hero-fold.js') }}?v=16" defer></script>
+<script src="{{ asset('assets/js/public-interactions.js') }}?v=1" defer></script>
 </body>
 </html>

@@ -275,13 +275,15 @@ function motionStatus(open) {
 }
 
 const initialModelCount = 9;
+const compactComparison = matchMedia("(max-width:660px)");
 const modelPickerToggle = t("model-picker-toggle");
 const extraModels = [];
 let modelsExpanded = false;
 
 function setModelsExpanded(expanded) {
   modelsExpanded = expanded;
-  extraModels.forEach(button => { button.hidden = !expanded; });
+  extraModels.forEach(button => { button.hidden = compactComparison.matches && !expanded; });
+  modelPickerToggle.hidden = !compactComparison.matches || !extraModels.length;
   modelPickerToggle.setAttribute("aria-expanded", String(expanded));
   setRollingLabel("model-picker-toggle-label", expanded
     ? compareText("نمایش مدل‌های کمتر", "Show fewer models")
@@ -329,12 +331,24 @@ for (const [model, [title, shortName, english]] of Object.entries(o)) {
   u.append(button);
   x(thumbnail, model, model === "curtain" ? 1 : model === "tilt" ? .26 : .74, true);
   k.set(model, button);
-  button.addEventListener("click", () => oq(model));
+  button.addEventListener("click", () => {
+    oq(model);
+    if (!compactComparison.matches) return;
+    const stage = t("motion-stage");
+    const header = document.querySelector(".public-header");
+    if (stage.getBoundingClientRect().top < (header?.getBoundingClientRect().bottom ?? 0)) {
+      stage.scrollIntoView({block: "nearest", behavior: "instant"});
+    }
+    if (!U.matches) n.click();
+  });
   C.add(new Option(compareText(title, english), model));
 }
 if (extraModels.length) {
   setModelsExpanded(false);
-  modelPickerToggle.hidden = false;
+  compactComparison.addEventListener("change", () => {
+    setModelsExpanded(modelsExpanded);
+    if (k.get(m).hidden) setModelsExpanded(true);
+  });
   modelPickerToggle.addEventListener("click", () => {
     const expanded = !modelsExpanded;
     setModelsExpanded(expanded);

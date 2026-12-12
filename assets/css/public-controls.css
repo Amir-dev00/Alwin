@@ -66,3 +66,34 @@ html[dir="rtl"] .footer-legal__credit {direction:rtl}
   .footer-legal__rights {grid-area:1 / 1}
   .footer-legal__credit {grid-area:2 / 1}
 }
+
+.public-phone-feedback,
+.public-copy-field {
+  position:fixed;
+  z-index:2000;
+}
+.public-phone-feedback {
+  inset-inline:0;
+  inset-block-end:calc(var(--dock-height,60px) + var(--dock-edge,14px) + 10px);
+  width:max-content;
+  max-width:calc(100% - 24px);
+  margin-inline:auto;
+  padding:0;
+  border-radius:12px;
+  pointer-events:none;
+}
+.public-phone-feedback.is-visible {
+  padding:8px 16px;
+  background:var(--alwin-navy);
+  color:var(--alwin-white);
+  box-shadow:0 6px 20px rgb(var(--alwin-navy-rgb) / .2);
+  font-size:.875rem;
+  font-weight:700;
+  pointer-events:auto;
+}
+.public-copy-field {
+  inset:0 auto auto 0;
+  width:1px;
+  height:1px;
+  opacity:0;
+}
