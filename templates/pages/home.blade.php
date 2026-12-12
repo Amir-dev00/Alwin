@@ -10,7 +10,7 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=43">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=44">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=16">
@@ -60,15 +60,11 @@
           </div>
         </div>
         @include('partials.partners-marquee')
-        <div class="service-strip wrap" aria-label="{{ PublicLanguage::text('خدمات آلوین', 'ALWIN services') }}">
-          <div><i class="service-icon measure" aria-hidden="true"></i><span>{{ PublicLanguage::text('بازدید و اندازه‌گیری', 'Site visit and measurement') }}</span></div>
-          <div><i class="service-icon draft" aria-hidden="true"></i><span>{{ PublicLanguage::text('طراحی مطابق ابعاد پروژه', 'Made-to-measure design') }}</span></div>
-          <div><i class="service-icon install" aria-hidden="true"></i><span>{{ PublicLanguage::text('ساخت و نصب تخصصی', 'Manufacture and installation') }}</span></div>
-          <div><i class="service-icon support" aria-hidden="true"></i><span>{{ PublicLanguage::text('گارانتی و خدمات پس از فروش', 'Warranty and after-sales support') }}</span></div>
-        </div>
       </div>
     </div>
   </section>
+
+  @include('partials.service-process')
 
   <section class="wrap systems-section" id="systems" aria-labelledby="systems-title">
     <header class="section-head">
@@ -175,7 +171,7 @@
     <div class="dialog-actions"><button class="button primary" type="submit">{{ PublicLanguage::text('بازکردن برنامه ایمیل', 'Open email app') }} <span aria-hidden="true" class="diag-arrow"></span></button><a class="text-link" href="/products">{{ PublicLanguage::text('محاسبه‌گر سایت آلوین', 'ALWIN estimate calculator') }} <span aria-hidden="true" class="diag-arrow out"></span></a></div>
   </form>
 </dialog>
-<script src="{{ asset('assets/homepage/home.js') }}?v=11" defer></script>
+<script src="{{ asset('assets/homepage/home.js') }}?v=12" defer></script>
 <script src="{{ asset('assets/homepage/hero-fold.js') }}?v=15" defer></script>
 </body>
 </html>
