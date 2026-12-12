@@ -52,7 +52,7 @@
   <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
   <link rel="stylesheet" href="{{ asset('assets/css/interiors.css') }}?v=2">
   <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=16">
-  <link rel="stylesheet" href="{{ asset('assets/css/public-controls.css') }}?v=2">
+  <link rel="stylesheet" href="{{ asset('assets/css/public-controls.css') }}?v=3">
   @include('partials.navigation-speculation')
 </head>
 <body class="{{ $bodyClass }} alwin-public-inner">
