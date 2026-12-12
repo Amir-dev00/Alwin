@@ -45,7 +45,7 @@
           <h2 class="alwin-footer__title">{{ PublicLanguage::english() ? 'Quick links' : ($settings['footer_links_title'] ?? 'دسترسی سریع') }}</h2>
           <ul class="alwin-footer__links">
             @foreach($footerNav as $item)
-              <li><a href="{{ $item->href }}">{{ PublicLanguage::english() ? ($englishLinks[parse_url($item->href, PHP_URL_PATH)] ?? $item->label) : $item->label }}</a></li>
+              <li><a href="{{ $item->href }}">{{ PublicLanguage::english() ? ($englishLinks[(parse_url($item->href, PHP_URL_PATH) ?: '/')] ?? $item->label) : $item->label }}</a></li>
             @endforeach
           </ul>
           <button type="button" class="alwin-footer__estimate" data-calculator-open>

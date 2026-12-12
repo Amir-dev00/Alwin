@@ -96,7 +96,7 @@
           <div class="trust-badge">
             <span class="icon"><i class="fa-solid fa-award"></i></span>
             <h3 data-cms="trust_1_title">{{ (PublicLanguage::english() ? 'Established profile brands' : ($blocks['trust_1_title'] ?? 'پروفیل معتبر اروپایی')) }}</h3>
-            <p data-cms="trust_1_text">{{ (PublicLanguage::english() ? 'We use profiles from ویستابست، وین‌تک، پلاس پن and وین پلاس that meet European standards.' : ($blocks['trust_1_text'] ?? 'تولید با پروفیل‌های ویستابست، وینتک، پلاس پن و وین پلاس با استاندارد اروپایی.')) }}</p>
+            <p data-cms="trust_1_text">{{ (PublicLanguage::english() ? 'We use profiles from ویستابست, وین‌تک, پلاس پن and وین پلاس that meet European standards.' : ($blocks['trust_1_text'] ?? 'تولید با پروفیل‌های ویستابست، وینتک، پلاس پن و وین پلاس با استاندارد اروپایی.')) }}</p>
           </div>
           <div class="trust-badge">
             <span class="icon"><i class="fa-solid fa-gears"></i></span>
@@ -110,8 +110,8 @@
           </div>
           <div class="trust-badge">
             <span class="icon"><i class="fa-solid fa-user-check"></i></span>
-            <h3 data-cms="trust_4_title">{{ $blocks['trust_4_title'] ?? 'بازدید و مشاوره رایگان' }}</h3>
-            <p data-cms="trust_4_text">{{ $blocks['trust_4_text'] ?? 'کارشناسان ما پیش از سفارش، رایگان بازدید و ابعاد دقیق را اندازه‌گیری می‌کنند.' }}</p>
+            <h3 data-cms="trust_4_title">{{ (PublicLanguage::english() ? 'Free consultation and site visit' : ($blocks['trust_4_title'] ?? 'بازدید و مشاوره رایگان')) }}</h3>
+            <p data-cms="trust_4_text">{{ (PublicLanguage::english() ? 'Our team visits the site and measures the opening before you order, free of charge.' : ($blocks['trust_4_text'] ?? 'کارشناسان ما پیش از سفارش، رایگان بازدید و ابعاد دقیق را اندازه‌گیری می‌کنند.')) }}</p>
           </div>
         </div>
       </div>

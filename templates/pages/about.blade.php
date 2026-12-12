@@ -222,7 +222,7 @@
         </article>
         <article class="about-place about-reveal">
           <span class="about-place__type" data-cms="factory_type">{{ (PublicLanguage::english() ? 'Factory' : ($blocks['factory_type'] ?? 'کارخانه')) }}</span>
-          <h3 class="about-place__title">{{ $siteSettings['factory_title'] ?? 'صفادشت — بلوار قبچاق' }}</h3>
+          <h3 class="about-place__title">{{ PublicLanguage::english() ? 'Safadasht, Qebchaq Boulevard' : ($siteSettings['factory_title'] ?? 'صفادشت — بلوار قبچاق') }}</h3>
           <p class="about-place__address">{{ PublicLanguage::english() ? 'No. 1, Shohadaye Panjom, Qebchaq Boulevard, Malard–Safadasht Road' : ($siteSettings['factory_address'] ?? 'جاده ملارد - صفادشت، بلوار قبچاق، نبش شهدای پنجم، پلاک ۱') }}</p>
           <ul class="about-place__phones">
             @foreach($factoryPhones as $n)
