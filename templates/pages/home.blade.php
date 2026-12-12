@@ -10,7 +10,7 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=48">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=49">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=16">
@@ -69,20 +69,20 @@
   <section class="wrap systems-section" id="systems" aria-labelledby="systems-title">
     <header class="section-head">
       <div><p class="eyebrow">{{ PublicLanguage::text('درب، پنجره و نمای شیشه‌ای', 'Glazed doors, windows, and façades') }}</p><h2 id="systems-title">{{ PublicLanguage::text('سیستم‌های آلوین', 'ALWIN systems') }}</h2></div>
-      <a class="button action-pill" href="#operation">{{ PublicLanguage::text('مقایسه همه مدل‌ها', 'Compare all models') }} <span aria-hidden="true">←</span></a>
+      <a class="button action-pill" href="#operation">@include('partials.button-roll-label', ['label' => PublicLanguage::text('مقایسه همه مدل‌ها', 'Compare all models')]) <span aria-hidden="true">←</span></a>
     </header>
     <div class="system-grid">
       <article class="system-card feature-card" id="folding-system">
         <div class="system-card-media">    <img src="{{ asset('assets/homepage/system-folding.webp') }}?v=2" alt="درب تاشوی آکاردئونی با پروفیل آلومینیومی تیره" width="850" height="567" loading="lazy"></div>
-        <div class="system-copy"><bdi class="system-en" lang="en" dir="ltr">FOLDING</bdi><h3>{{ PublicLanguage::text('سیستم آکاردئونی', 'Folding system') }}</h3><p>{{ PublicLanguage::text('برای بازکردن بخش بزرگی از دهانه، از تراس و حیاط تا فضاهای تجاری.', 'Open up a wide span for terraces, gardens, and commercial spaces.') }}</p><a class="button action-pill action-pill--light" href="#operation" data-show="fold">{{ PublicLanguage::text('مشاهده عملکرد', 'See how it works') }} <span aria-hidden="true">←</span></a></div>
+        <div class="system-copy"><bdi class="system-en" lang="en" dir="ltr">FOLDING</bdi><h3>{{ PublicLanguage::text('سیستم آکاردئونی', 'Folding system') }}</h3><p>{{ PublicLanguage::text('برای بازکردن بخش بزرگی از دهانه، از تراس و حیاط تا فضاهای تجاری.', 'Open up a wide span for terraces, gardens, and commercial spaces.') }}</p><a class="button action-pill action-pill--light" href="#operation" data-show="fold">@include('partials.button-roll-label', ['label' => PublicLanguage::text('مشاهده عملکرد', 'See how it works')]) <span aria-hidden="true">←</span></a></div>
       </article>
       <article class="system-card secondary-card" id="lift-slide-system">
         <div class="system-card-media">    <img src="{{ asset('assets/homepage/system-lift-slide.webp') }}?v=2" alt="درب شیشه‌ای لیفت اند اسلاید در یک دهانه عریض" width="900" height="600" loading="lazy"></div>
-        <div class="system-copy"><bdi class="system-en" lang="en" dir="ltr">LIFT &amp; SLIDE</bdi><h3>{{ PublicLanguage::text('لیفت اند اسلاید', 'Lift & Slide') }}</h3><p>{{ PublicLanguage::text('لنگه‌های بزرگ شیشه‌ای که پس از بالا آمدن روی ریل حرکت می‌کنند.', 'Large glazed panels lift onto the track and slide open.') }}</p><a class="button action-pill" href="#operation" data-show="lift">{{ PublicLanguage::text('مشاهده عملکرد', 'See how it works') }} <span aria-hidden="true">←</span></a></div>
+        <div class="system-copy"><bdi class="system-en" lang="en" dir="ltr">LIFT &amp; SLIDE</bdi><h3>{{ PublicLanguage::text('لیفت اند اسلاید', 'Lift & Slide') }}</h3><p>{{ PublicLanguage::text('لنگه‌های بزرگ شیشه‌ای که پس از بالا آمدن روی ریل حرکت می‌کنند.', 'Large glazed panels lift onto the track and slide open.') }}</p><a class="button action-pill" href="#operation" data-show="lift">@include('partials.button-roll-label', ['label' => PublicLanguage::text('مشاهده عملکرد', 'See how it works')]) <span aria-hidden="true">←</span></a></div>
       </article>
       <article class="system-card secondary-card" id="curtain-wall-system">
         <div class="system-card-media">    <img src="{{ asset('assets/homepage/system-curtain-wall.webp') }}?v=2" alt="نمای شیشه‌ای کرتین‌وال با شبکه پروفیل آلومینیومی" width="900" height="600" loading="lazy"></div>
-        <div class="system-copy"><bdi class="system-en" lang="en" dir="ltr">CURTAIN WALL</bdi><h3>{{ PublicLanguage::text('نمای کرتین‌وال', 'Curtain Wall') }}</h3><p>{{ PublicLanguage::text('نمای شیشه‌ای ساختمان با سازه آلومینیومی و تقسیم‌بندی متناسب با پروژه.', 'A glazed façade with an aluminium frame configured for the project.') }}</p><a class="button action-pill" href="#operation" data-show="curtain">{{ PublicLanguage::text('مشاهده مراحل نصب', 'See installation steps') }} <span aria-hidden="true">←</span></a></div>
+        <div class="system-copy"><bdi class="system-en" lang="en" dir="ltr">CURTAIN WALL</bdi><h3>{{ PublicLanguage::text('نمای کرتین‌وال', 'Curtain Wall') }}</h3><p>{{ PublicLanguage::text('نمای شیشه‌ای ساختمان با سازه آلومینیومی و تقسیم‌بندی متناسب با پروژه.', 'A glazed façade with an aluminium frame configured for the project.') }}</p><a class="button action-pill" href="#operation" data-show="curtain">@include('partials.button-roll-label', ['label' => PublicLanguage::text('مشاهده مراحل نصب', 'See installation steps')]) <span aria-hidden="true">←</span></a></div>
       </article>
     </div>
   </section>
@@ -94,7 +94,7 @@
         <div class="model-selection">
           <div class="model-picker" id="model-picker" role="group" aria-label="{{ PublicLanguage::text('انتخاب سیستم درب و پنجره', 'Choose a door or window system') }}"></div>
           <button class="button action-pill action-pill--light model-picker-toggle" id="model-picker-toggle" type="button" aria-controls="model-picker" aria-expanded="false" hidden>
-            <span id="model-picker-toggle-label">{{ PublicLanguage::text('مشاهده همه مدل‌ها', 'Show all models') }}</span>
+            @include('partials.button-roll-label', ['label' => PublicLanguage::text('مشاهده همه مدل‌ها', 'Show all models'), 'labelId' => 'model-picker-toggle-label'])
             <span class="model-picker-toggle__chevron" aria-hidden="true"></span>
           </button>
         </div>
@@ -108,7 +108,7 @@
           </div>
           <p class="motion-description" id="model-description">لنگه‌های متصل به هم کنار دهانه جمع می‌شوند. مناسب فضاهایی که به بازشوی وسیع نیاز دارند.</p>
           <p class="sr-only" id="motion-status" role="status"></p>
-          <div class="motion-actions"><button class="button outline" id="motion-play" type="button"><span class="play-icon" aria-hidden="true"></span><span id="motion-play-label">{{ PublicLanguage::text('پخش حرکت', 'Play motion') }}</span></button><a class="button action-pill quote-trigger" href="/contact" id="model-quote">استعلام این سیستم <span aria-hidden="true">←</span></a></div>
+          <div class="motion-actions"><button class="button outline rolling-action" id="motion-play" type="button"><span class="play-icon" aria-hidden="true"></span>@include('partials.button-roll-label', ['label' => PublicLanguage::text('پخش حرکت', 'Play motion'), 'labelId' => 'motion-play-label'])</button><a class="button action-pill quote-trigger" href="/contact" id="model-quote">@include('partials.button-roll-label', ['label' => 'استعلام این سیستم']) <span aria-hidden="true">←</span></a></div>
         </div>
       </div>
       <noscript><p>{{ PublicLanguage::text('برای مشاهده موشن سیستم‌ها، فایل را در مرورگری باز کنید که جاوااسکریپت فعال باشد.', 'Enable JavaScript to view the system animations.') }}</p></noscript>
@@ -118,13 +118,13 @@
       <div class="catalog-callout__copy">
         <h3 id="catalog-callout-title">{{ PublicLanguage::text('کاتالوگ آلوین', 'ALWIN catalogue') }}</h3>
         <p>{{ PublicLanguage::text('عکس‌ها و مشخصات درب، پنجره و توری‌های آلوین را یک‌جا ببینید.', 'Browse photos and specifications for ALWIN doors, windows and screens.') }}</p>
-        <a class="button inverse" href="/products">{{ PublicLanguage::text('ورود به کاتالوگ', 'Browse the catalogue') }} <span aria-hidden="true" class="diag-arrow out"></span></a>
+        <a class="button inverse rolling-action" href="/products">@include('partials.button-roll-label', ['label' => PublicLanguage::text('ورود به کاتالوگ', 'Browse the catalogue')]) <span aria-hidden="true" class="diag-arrow out"></span></a>
       </div>
     </aside>
   </section>
 
   <section class="wrap projects-section" id="projects" aria-labelledby="projects-title">
-    <header class="section-head"><div><p class="eyebrow">{{ PublicLanguage::text('نمونه‌کارهای آلوین', 'Selected ALWIN work') }}</p><h2 id="projects-title">{{ PublicLanguage::english() ? 'Completed projects' : ($blocks['work_title'] ?? 'پروژه‌های اجراشده') }}</h2></div><a class="button action-pill action-pill--light" href="/projects">{{ PublicLanguage::english() ? 'All projects' : ($blocks['work_all_button'] ?? 'همه پروژه‌ها') }} <span aria-hidden="true">←</span></a></header>
+    <header class="section-head"><div><p class="eyebrow">{{ PublicLanguage::text('نمونه‌کارهای آلوین', 'Selected ALWIN work') }}</p><h2 id="projects-title">{{ PublicLanguage::english() ? 'Completed projects' : ($blocks['work_title'] ?? 'پروژه‌های اجراشده') }}</h2></div><a class="button action-pill action-pill--light" href="/projects">@include('partials.button-roll-label', ['label' => PublicLanguage::english() ? 'All projects' : ($blocks['work_all_button'] ?? 'همه پروژه‌ها')]) <span aria-hidden="true">←</span></a></header>
     <div class="project-grid">
       @foreach ($projects as $project)
         <a class="project-card" href="{{ route('projects.show', $project) }}">
@@ -140,7 +140,7 @@
   </section>
 
   <section class="wrap contact-section" id="contact" aria-labelledby="contact-title">
-    <div class="contact-band"><div><p class="eyebrow">{{ PublicLanguage::text('مشاوره و برآورد پروژه', 'Project advice and estimates') }}</p><h2 id="contact-title">{{ PublicLanguage::text('برای پروژه‌تان استعلام بگیرید', 'Get a quote for your project') }}</h2><p>{{ PublicLanguage::text('مدل و ابعاد تقریبی را وارد کنید یا درباره انتخاب سیستم با کارشناسان آلوین تماس بگیرید.', 'Enter the system and approximate dimensions, or speak to ALWIN for help choosing.') }}</p></div><div class="contact-actions"><a class="button inverse quote-trigger" href="/contact">{{ PublicLanguage::text('استعلام قیمت', 'Request a quote') }} <span aria-hidden="true" class="diag-arrow"></span></a><a class="button on-dark" href="tel:+989909777090"><svg class="contact-phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 3H4.6C3.7 3 3 3.7 3 4.6A16.4 16.4 0 0 0 19.4 21c.9 0 1.6-.7 1.6-1.6v-2.6l-4.1-1.6-1.6 2a13 13 0 0 1-8.5-8.5l2-1.6L7.2 3Z"/></svg><bdi dir="ltr">۰۹۹۰۹۷۷۷۰۹۰</bdi></a></div></div>
+    <div class="contact-band"><div><p class="eyebrow">{{ PublicLanguage::text('مشاوره و برآورد پروژه', 'Project advice and estimates') }}</p><h2 id="contact-title">{{ PublicLanguage::text('برای پروژه‌تان استعلام بگیرید', 'Get a quote for your project') }}</h2><p>{{ PublicLanguage::text('مدل و ابعاد تقریبی را وارد کنید یا درباره انتخاب سیستم با کارشناسان آلوین تماس بگیرید.', 'Enter the system and approximate dimensions, or speak to ALWIN for help choosing.') }}</p></div><div class="contact-actions"><a class="button inverse rolling-action quote-trigger" href="/contact">@include('partials.button-roll-label', ['label' => PublicLanguage::text('استعلام قیمت', 'Request a quote')]) <span aria-hidden="true" class="diag-arrow"></span></a><a class="button on-dark rolling-action" href="tel:+989909777090"><svg class="contact-phone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 3H4.6C3.7 3 3 3.7 3 4.6A16.4 16.4 0 0 0 19.4 21c.9 0 1.6-.7 1.6-1.6v-2.6l-4.1-1.6-1.6 2a13 13 0 0 1-8.5-8.5l2-1.6L7.2 3Z"/></svg>@include('partials.button-roll-label', ['label' => '۰۹۹۰۹۷۷۷۰۹۰', 'direction' => 'ltr'])</a></div></div>
   </section>
 </main>
 <footer class="site-footer">
@@ -181,10 +181,10 @@
     <label for="quote-model">{{ PublicLanguage::text('سیستم موردنظر', 'System') }}</label><select id="quote-model" name="model"><option value="">{{ PublicLanguage::text('برای انتخاب مدل مشاوره می‌خواهم', 'Help me choose a system') }}</option></select>
     <fieldset><legend>{{ PublicLanguage::text('ابعاد تقریبی دهانه به سانتی‌متر، در صورت اطلاع', 'Approximate opening dimensions in centimetres, if known') }}</legend><div class="dimensions"><div><label for="quote-width">{{ PublicLanguage::text('عرض', 'Width') }}</label><input id="quote-width" name="width" inputmode="decimal" maxlength="9" placeholder="{{ PublicLanguage::text('مثلاً ۳۲۰', 'e.g. 320') }}"></div><div><label for="quote-height">{{ PublicLanguage::text('ارتفاع', 'Height') }}</label><input id="quote-height" name="height" inputmode="decimal" maxlength="9" placeholder="{{ PublicLanguage::text('مثلاً ۲۴۰', 'e.g. 240') }}"></div></div></fieldset>
     <label for="quote-notes">{{ PublicLanguage::text('توضیحات پروژه', 'Project details') }} <span>{{ PublicLanguage::text('اختیاری', 'Optional') }}</span></label><textarea id="quote-notes" name="notes" rows="3" maxlength="600" placeholder="{{ PublicLanguage::text('شهر پروژه، تعداد دهانه‌ها یا نیاز به بازدید', 'Location, number of openings, or whether you need a site visit') }}"></textarea>
-    <div class="dialog-actions"><button class="button primary" type="submit">{{ PublicLanguage::text('بازکردن برنامه ایمیل', 'Open email app') }} <span aria-hidden="true" class="diag-arrow"></span></button><a class="button action-pill action-pill--light" href="/products">{{ PublicLanguage::text('محاسبه‌گر سایت آلوین', 'ALWIN estimate calculator') }} <span aria-hidden="true" class="diag-arrow out"></span></a></div>
+    <div class="dialog-actions"><button class="button primary rolling-action" type="submit">@include('partials.button-roll-label', ['label' => PublicLanguage::text('بازکردن برنامه ایمیل', 'Open email app')]) <span aria-hidden="true" class="diag-arrow"></span></button><a class="button action-pill action-pill--light" href="/products">@include('partials.button-roll-label', ['label' => PublicLanguage::text('محاسبه‌گر سایت آلوین', 'ALWIN estimate calculator')]) <span aria-hidden="true" class="diag-arrow out"></span></a></div>
   </form>
 </dialog>
-<script src="{{ asset('assets/homepage/home.js') }}?v=15" defer></script>
+<script src="{{ asset('assets/homepage/home.js') }}?v=16" defer></script>
 <script src="{{ asset('assets/homepage/hero-fold.js') }}?v=16" defer></script>
 </body>
 </html>

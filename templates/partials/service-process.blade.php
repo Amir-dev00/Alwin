@@ -15,8 +15,14 @@
       <li class="service-process__step" style="--step-index:{{ $loop->index }}">
         <span class="service-process__marker" aria-hidden="true">
           <svg class="service-process__ring" viewBox="0 0 80 80" fill="none">
+            <defs>
+              <linearGradient id="service-ring-{{ $icon }}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#004385"/>
+                <stop offset="100%" stop-color="#2396d4"/>
+              </linearGradient>
+            </defs>
             <circle class="service-process__ring-track" cx="40" cy="40" r="37"/>
-            <circle class="service-process__ring-fill" cx="40" cy="40" r="37" pathLength="100" transform="rotate(-90 40 40)"/>
+            <circle class="service-process__ring-fill" stroke="url(#service-ring-{{ $icon }})" cx="40" cy="40" r="37" pathLength="100" transform="rotate(-90 40 40)"/>
           </svg>
           <svg class="service-process__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             @switch($icon)

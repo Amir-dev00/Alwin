@@ -252,6 +252,12 @@ function motionButtonLabel(open) {
   return open ? compareText("باز کردن","Open") : compareText("بستن","Close");
 }
 
+function setRollingLabel(id, text) {
+  const label = t(id);
+  label.textContent = text;
+  label.nextElementSibling.textContent = text;
+}
+
 function D() {
   let label = motionButtonLabel(W < 1);
   if (m === "curtain") {
@@ -261,7 +267,7 @@ function D() {
   } else if (m === "tilt" && U.matches && W < 1) {
     label = W === 0 ? compareText("باز کردن از بالا","Tilt open") : compareText("باز کردن از کنار","Open sideways");
   }
-  t("motion-play-label").textContent = label;
+  setRollingLabel("motion-play-label", label);
 }
 
 function motionStatus(open) {
@@ -277,9 +283,9 @@ function setModelsExpanded(expanded) {
   modelsExpanded = expanded;
   extraModels.forEach(button => { button.hidden = !expanded; });
   modelPickerToggle.setAttribute("aria-expanded", String(expanded));
-  t("model-picker-toggle-label").textContent = expanded
+  setRollingLabel("model-picker-toggle-label", expanded
     ? compareText("نمایش مدل‌های کمتر", "Show fewer models")
-    : compareText("مشاهده همه مدل‌ها", "Show all models");
+    : compareText("مشاهده همه مدل‌ها", "Show all models"));
 }
 
 function oq(model, {focus = false} = {}) {
@@ -362,7 +368,7 @@ n.addEventListener("click", () => {
   }
 
   if (installation) G(0);
-  else t("motion-play-label").textContent = motionButtonLabel(target === 0);
+  else setRollingLabel("motion-play-label", motionButtonLabel(target === 0));
   const duration = Math.max(200, (installation ? 3500 : m === "tilt" ? 3900 : 1850) * Math.abs(target - from));
   let startTime;
 
