@@ -53,7 +53,8 @@
   }
 
   function project([x, y, depth], photoRect) {
-    const w = 1 + depth * 1.45;
+    // Keep the inward fold shallow on screen while the leaves still stack at the jamb.
+    const w = 1 + depth * .42;
     return [
       photoRect.x + (.505 + (x - .505) / w) * photoRect.width,
       photoRect.y + (.49 + (y - .49) / w) * photoRect.height,

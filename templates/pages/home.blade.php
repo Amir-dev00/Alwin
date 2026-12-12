@@ -188,7 +188,7 @@
   </form>
 </dialog>
 <script src="{{ asset('assets/homepage/home.js') }}?v=18" defer></script>
-<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=17" defer></script>
+<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=18" defer></script>
 <script src="{{ asset('assets/js/public-interactions.js') }}?v=1" defer></script>
 </body>
 </html>
