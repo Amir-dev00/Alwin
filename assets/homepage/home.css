@@ -306,11 +306,13 @@ html[dir="ltr"] .service-process__link::before {background:linear-gradient(90deg
 .secondary-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr)}
 .secondary-card img{height:100%;position:absolute;inset:0 0 0 auto;width:49%;object-fit:cover}
 .secondary-card .system-copy{grid-column:2;align-self:center;padding:19px 18px}
-.operation-shell {
-  padding:clamp(16px,3vw,40px) max(clamp(16px,3vw,40px),calc((100% - 1280px) / 2));
+.operation-shell,.customer-reviews {
   border:1px solid var(--alwin-line);
   border-radius:clamp(20px,3.8vw,42px);
   background:var(--alwin-tint);
+}
+.operation-shell {
+  padding:clamp(16px,3vw,40px) max(clamp(16px,3vw,40px),calc((100% - 1280px) / 2));
 }
 .operation-layout{display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);grid-template-areas:"models viewer";gap:17px;align-items:stretch}
 .model-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
@@ -1113,9 +1115,6 @@ html.alwin-home {
   margin-block-start:clamp(36px,6vw,76px);
   overflow:hidden;
   color:var(--alwin-navy);
-  background:var(--alwin-ice);
-  background:color-mix(in srgb,var(--alwin-blue) 24%,var(--alwin-white));
-  border-block:1px solid rgb(var(--alwin-blue-rgb) / .32);
 }
 .customer-reviews__head {
   display:flex;
