@@ -13,12 +13,14 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const wide = matchMedia("(min-width: 800px) and (min-height: 640px) and (pointer: fine)");
   const aperture = { left: 169 / 1536, right: 1367 / 1536, top: 164 / 676, bottom: 506 / 676 };
+  const leafCount = 4;
   const railClearance = 104 / 676;
   const corners = [[0, 0], [1, 0], [1, 1], [0, 1]];
   const triangles = [0, 1, 2, 0, 2, 3];
   const pull = { u: .91, v: .58, halfLength: .062 };
   const clamp = value => Math.min(1, Math.max(0, value));
   const ease = value => value * value * (3 - 2 * value);
+  const flatness = open => 1 - ease(clamp(open / .12));
 
   let renderer;
   let progress = 0;
@@ -29,20 +31,19 @@
 
   // Alternate track and floating hinges, folding the leaves toward the room.
   function leaves(open) {
-    const count = 6;
     const angle = open * Math.PI * .454;
-    const width = (aperture.right - aperture.left) / count;
+    const width = (aperture.right - aperture.left) / leafCount;
     const travel = Math.cos(angle) * width;
     const depth = -Math.sin(angle) * width;
     const hinge = index => [aperture.right - index * travel, index % 2 ? depth : 0];
-    return Array.from({length: count}, (_, offset) => {
-      const index = count - 1 - offset;
+    return Array.from({length: leafCount}, (_, offset) => {
+      const index = leafCount - 1 - offset;
       const [right, far] = hinge(index);
       const [left, near] = hinge(index + 1);
       return {
         bearing: index % 2 ? angle : -angle,
         // The free leaf sits on the right after the scene is mirrored.
-        hasPull: index === count - 1,
+        hasPull: index === leafCount - 1,
         points: [
           [right, aperture.top, far], [left, aperture.top, near],
           [left, aperture.bottom, near], [right, aperture.bottom, far],
@@ -120,25 +121,27 @@
     uniform vec4 uPhoto;
     uniform float uAngle;
     uniform float uHasPull;
+    uniform float uFlatness;
     varying mediump vec2 vUV;
     void main() {
       vec2 frag = vec2(gl_FragCoord.x, uRasterSize.y - gl_FragCoord.y);
       vec2 uv = (frag - uPhoto.xy) / uPhoto.zw;
       float side = min(vUV.x, 1.0 - vUV.x);
       float end = min(vUV.y, 1.0 - vUV.y);
-      float frame = 1.0 - min(smoothstep(.031, .055, side), smoothstep(.012, .022, end));
+      float upright = mix(smoothstep(.031, .055, side), smoothstep(.012, .019, side), uFlatness);
+      float frame = 1.0 - min(upright, smoothstep(.012, .022, end));
       float glassEdge = max(1.0 - smoothstep(.052, .086, side), 1.0 - smoothstep(.023, .038, end));
       vec2 refraction = vec2(sin(uAngle) * .009, -.001);
       vec3 scene = texture2D(uScene, uv + refraction).rgb;
       vec3 glass = scene * vec3(.79, .86, .90) + vec3(.022, .042, .055);
       float reflection = smoothstep(.14, .18, vUV.x + vUV.y * .51) * (1.0 - smoothstep(.24, .46, vUV.x + vUV.y * .51));
-      glass += reflection * vec3(.053, .074, .088);
-      glass = mix(glass, glass * .82, glassEdge * .47);
+      glass += reflection * vec3(.053, .074, .088) * (1.0 - uFlatness);
+      glass = mix(glass, glass * .82, glassEdge * .47 * (1.0 - uFlatness));
       float bevel = smoothstep(.005, .014, side) * (1.0 - smoothstep(.022, .036, side));
-      vec3 metal = vec3(.092, .087, .077) + bevel * vec3(.145, .124, .093);
+      vec3 metal = vec3(.092, .087, .077) + bevel * vec3(.145, .124, .093) * (1.0 - uFlatness);
       float hinge = (1.0 - smoothstep(.012, .026, vUV.x)) *
         max(1.0 - smoothstep(.016, .025, abs(vUV.y - .19)), 1.0 - smoothstep(.016, .025, abs(vUV.y - .79)));
-      metal = mix(metal, vec3(.43, .37, .30), hinge * .66);
+      metal = mix(metal, vec3(.43, .37, .30), hinge * .66 * (1.0 - uFlatness));
       float pullX = abs(vUV.x - ${pull.u});
       float pullY = abs(vUV.y - ${pull.v});
       float grip = (1.0 - smoothstep(.016, .025, pullX)) *
@@ -170,6 +173,7 @@
     const photoUniform = gl.getUniformLocation(program, "uPhoto");
     const angle = gl.getUniformLocation(program, "uAngle");
     const hasPull = gl.getUniformLocation(program, "uHasPull");
+    const flat = gl.getUniformLocation(program, "uFlatness");
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -205,6 +209,7 @@
       },
       draw(open) {
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.uniform1f(flat, flatness(open));
         for (const leaf of leaves(open)) {
           const points = leaf.points.map(point => project(point, rect));
           triangles.forEach((index, offset) => {
@@ -225,51 +230,80 @@
     if (!ctx) return null;
 
     let rect;
+
+    function drawPull(leaf) {
+      const [right, left] = leaf.points;
+      const x = right[0] + (left[0] - right[0]) * pull.u;
+      const depth = right[2] + (left[2] - right[2]) * pull.u;
+      const y = v => aperture.top + (aperture.bottom - aperture.top) * v;
+      const start = project([x, y(pull.v - pull.halfLength), depth], rect);
+      const end = project([x, y(pull.v + pull.halfLength), depth], rect);
+      ctx.beginPath();
+      ctx.moveTo(start[0], start[1]);
+      ctx.lineTo(end[0], end[1]);
+      ctx.lineCap = "round";
+      ctx.lineWidth = Math.max(2, rect.width * .004);
+      ctx.strokeStyle = "#191817";
+      ctx.stroke();
+      ctx.lineWidth *= .38;
+      ctx.strokeStyle = "#79746a";
+      ctx.stroke();
+      ctx.lineCap = "butt";
+    }
+
     return {
       resize() {
         rect = resize(surface);
       },
       draw(open) {
         ctx.clearRect(0, 0, surface.width, surface.height);
+        const panels = leaves(open);
+        const flat = flatness(open);
+        const seamWidth = Math.max(2, rect.width * .0045);
+
+        if (open === 0) {
+          // Paint the glass in one pass so subpixel edges cannot expose gaps between leaves.
+          const [left, top] = project([aperture.left, aperture.top, 0], rect);
+          const [right, bottom] = project([aperture.right, aperture.bottom, 0], rect);
+          ctx.fillStyle = "rgba(27, 54, 67, .23)";
+          ctx.fillRect(left, top, right - left, bottom - top);
+          ctx.beginPath();
+          for (const panel of panels.slice(0, -1)) {
+            const [x] = project(panel.points[0], rect);
+            ctx.moveTo(x, top);
+            ctx.lineTo(x, bottom);
+          }
+          ctx.lineWidth = seamWidth;
+          ctx.strokeStyle = "#18232a";
+          ctx.stroke();
+          drawPull(panels[0]);
+          return;
+        }
+
         // Paint from the fixed jamb to the free edge for the inward fold.
-        for (const leaf of leaves(open).reverse()) {
+        for (const leaf of panels.reverse()) {
           const [[x, y], ...rest] = leaf.points.map(point => project(point, rect));
           const light = ctx.createLinearGradient(x, y, rest[1][0], rest[1][1]);
-          light.addColorStop(0, "rgba(147, 195, 220, .16)");
-          light.addColorStop(.4, "rgba(23, 50, 66, .22)");
-          light.addColorStop(1, "rgba(13, 30, 42, .34)");
+          light.addColorStop(0, `rgba(147, 195, 220, ${.16 * (1 - flat)})`);
+          light.addColorStop(.4, `rgba(23, 50, 66, ${.22 * (1 - flat)})`);
+          light.addColorStop(1, `rgba(13, 30, 42, ${.34 * (1 - flat)})`);
           ctx.beginPath();
           ctx.moveTo(x, y);
           for (const [nextX, nextY] of rest) ctx.lineTo(nextX, nextY);
           ctx.closePath();
+          ctx.fillStyle = `rgba(27, 54, 67, ${.23 * flat})`;
+          ctx.fill();
           ctx.fillStyle = light;
           ctx.fill();
           ctx.save();
           ctx.clip();
-          ctx.lineWidth = Math.max(3, rect.height * .009);
+          ctx.lineWidth = seamWidth * flat + Math.max(3, rect.height * .009) * (1 - flat);
           ctx.strokeStyle = "#18232a";
           ctx.stroke();
           ctx.lineWidth *= .3;
-          ctx.strokeStyle = "#64737a";
+          ctx.strokeStyle = `rgba(100, 115, 122, ${1 - flat})`;
           ctx.stroke();
-          if (leaf.hasPull) {
-            const [right, left] = leaf.points;
-            const x = right[0] + (left[0] - right[0]) * pull.u;
-            const depth = right[2] + (left[2] - right[2]) * pull.u;
-            const y = v => aperture.top + (aperture.bottom - aperture.top) * v;
-            const start = project([x, y(pull.v - pull.halfLength), depth], rect);
-            const end = project([x, y(pull.v + pull.halfLength), depth], rect);
-            ctx.beginPath();
-            ctx.moveTo(start[0], start[1]);
-            ctx.lineTo(end[0], end[1]);
-            ctx.lineCap = "round";
-            ctx.lineWidth = Math.max(2, rect.width * .004);
-            ctx.strokeStyle = "#191817";
-            ctx.stroke();
-            ctx.lineWidth *= .38;
-            ctx.strokeStyle = "#79746a";
-            ctx.stroke();
-          }
+          if (leaf.hasPull) drawPull(leaf);
           ctx.restore();
         }
       },
