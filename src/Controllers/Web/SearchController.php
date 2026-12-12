@@ -48,7 +48,7 @@ final class SearchController extends Controller
 
             $systems = collect([
                 ['درب آکاردئونی', 'Folding Doors', 'folding bifold folding doors آکاردئونی تاشو', '/#folding-system'],
-                ['لیفت‌اند‌اسلاید', 'Lift & Slide', 'lift slide sliding لیفت اسلاید کشویی', '/#lift-slide-system'],
+                ['لیفت اند اسلاید', 'Lift & Slide', 'lift slide sliding لیفت اسلاید کشویی', '/#lift-slide-system'],
                 ['نمای کرتین‌وال', 'Curtain Wall', 'curtain wall facade نما کرتین وال', '/#curtain-wall-system'],
             ])->filter(function (array $system) use ($terms): bool {
                 $haystack = $this->normalize(implode(' ', array_slice($system, 0, 3)));
