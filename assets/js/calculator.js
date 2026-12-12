@@ -6,7 +6,8 @@
 
   const DATA = window.ALWIN_PRICING;
   const english = document.documentElement.lang === "en";
-  if (english) {
+  function localizeCatalog() {
+    if (!english) return;
     const models = [
       "Fixed window", "Single-sash opening window", "Single sash with top light", "Single sash with bottom light",
       "Single sash with top and bottom lights", "Two-section window with one opening sash", "Two-section window with top light",
@@ -158,6 +159,7 @@
     els.root = document.getElementById("alwin-calculator");
     if (!els.root || !DATA) return;
     await loadCatalog();
+    localizeCatalog();
     init();
   }
 
