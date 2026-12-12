@@ -28,16 +28,12 @@
   $reviewErrors = $errors->getBag('customerReview');
 @endphp
 <section class="customer-reviews" id="customer-reviews" aria-labelledby="customer-reviews-title">
-  <header class="customer-reviews__head wrap">
-    <div>
-      <h2 class="section-title-mark" id="customer-reviews-title">{{ PublicLanguage::text('رضایت مشتریان', 'Customer reviews') }}</h2>
-      <p>{{ PublicLanguage::text('تجربه مشتریان از پروژه‌های آلوین', 'What customers say about their ALWIN projects') }}</p>
-    </div>
-    <div class="customer-reviews__actions">
-      <button class="button action-pill customer-reviews__open" data-review-open type="button" aria-haspopup="dialog" aria-controls="customer-review-dialog">
-        @include('partials.button-roll-label', ['label' => PublicLanguage::text('ثبت نظر', 'Write a review')])
-      </button>
-    </div>
+  <header class="customer-reviews__head wrap section-head section-head--aligned">
+    <p class="eyebrow" id="customer-reviews-title">{{ PublicLanguage::text('رضایت مشتریان', 'Customer reviews') }}</p>
+    <h2>{{ PublicLanguage::text('تجربه مشتریان از پروژه‌های آلوین', 'What customers say about their ALWIN projects') }}</h2>
+    <button class="button action-pill customer-reviews__open" data-review-open type="button" aria-haspopup="dialog" aria-controls="customer-review-dialog">
+      @include('partials.button-roll-label', ['label' => PublicLanguage::text('ثبت نظر', 'Write a review')])
+    </button>
   </header>
 
   @if($reviewCount)
