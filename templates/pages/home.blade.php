@@ -10,7 +10,7 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=46">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=47">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=16">
@@ -31,7 +31,7 @@
                 sizes="100vw" alt="{{ PublicLanguage::text('فضای داخلی رو به تراس سنگی و ساحل', 'Interior opening onto a stone terrace and beach') }}" width="1536" height="676" fetchpriority="high">
               <canvas id="fold-canvas" width="1536" height="1024" aria-hidden="true"></canvas>
               <button class="hero-fold-play" type="button" aria-controls="fold-canvas"
-                aria-label="{{ PublicLanguage::text('بستن در آکاردئونی', 'Close the folding door') }}"
+                aria-label="{{ PublicLanguage::text('باز کردن در آکاردئونی', 'Open the folding door') }}"
                 data-open-label="{{ PublicLanguage::text('باز کردن در آکاردئونی', 'Open the folding door') }}"
                 data-close-label="{{ PublicLanguage::text('بستن در آکاردئونی', 'Close the folding door') }}" hidden></button>
               <figcaption><span>{{ PublicLanguage::text('درب آکاردئونی آلومینیومی', 'Aluminium folding door') }}</span><bdi lang="en" dir="ltr">FOLDING SYSTEM</bdi></figcaption>
@@ -74,7 +74,7 @@
     <div class="system-grid">
       <article class="system-card feature-card" id="folding-system">
         <div class="system-card-media">    <img src="{{ asset('assets/homepage/system-folding.webp') }}?v=2" alt="درب تاشوی آکاردئونی با پروفیل آلومینیومی تیره" width="850" height="567" loading="lazy"></div>
-        <div class="system-copy"><bdi class="system-en" lang="en" dir="ltr">FOLDING</bdi><h3>{{ PublicLanguage::text('سیستم آکاردئونی', 'Folding system') }}</h3><p>{{ PublicLanguage::text('برای بازکردن بخش بزرگی از دهانه، از تراس و حیاط تا فضاهای تجاری.', 'Open up a wide span for terraces, gardens, and commercial spaces.') }}</p><a class="button action-pill" href="#operation" data-show="fold">{{ PublicLanguage::text('مشاهده عملکرد', 'See how it works') }} <span aria-hidden="true">←</span></a></div>
+        <div class="system-copy"><bdi class="system-en" lang="en" dir="ltr">FOLDING</bdi><h3>{{ PublicLanguage::text('سیستم آکاردئونی', 'Folding system') }}</h3><p>{{ PublicLanguage::text('برای بازکردن بخش بزرگی از دهانه، از تراس و حیاط تا فضاهای تجاری.', 'Open up a wide span for terraces, gardens, and commercial spaces.') }}</p><a class="button action-pill action-pill--light" href="#operation" data-show="fold">{{ PublicLanguage::text('مشاهده عملکرد', 'See how it works') }} <span aria-hidden="true">←</span></a></div>
       </article>
       <article class="system-card secondary-card" id="lift-slide-system">
         <div class="system-card-media">    <img src="{{ asset('assets/homepage/system-lift-slide.webp') }}?v=2" alt="درب شیشه‌ای لیفت اند اسلاید در یک دهانه عریض" width="900" height="600" loading="lazy"></div>
@@ -106,12 +106,12 @@
         </div>
       </div>
       <noscript><p>{{ PublicLanguage::text('برای مشاهده موشن سیستم‌ها، فایل را در مرورگری باز کنید که جاوااسکریپت فعال باشد.', 'Enable JavaScript to view the system animations.') }}</p></noscript>
-      <div class="other-products"><span>{{ PublicLanguage::text('تصاویر و جزئیات مدل‌ها', 'Model photos and details') }}</span><a class="button action-pill" href="/products">{{ PublicLanguage::text('کاتالوگ فعلی آلوین', 'ALWIN catalogue') }} <span aria-hidden="true" class="diag-arrow out"></span></a></div>
+      <div class="other-products"><span>{{ PublicLanguage::text('تصاویر و جزئیات مدل‌ها', 'Model photos and details') }}</span><a class="button action-pill action-pill--light" href="/products">{{ PublicLanguage::text('کاتالوگ فعلی آلوین', 'ALWIN catalogue') }} <span aria-hidden="true" class="diag-arrow out"></span></a></div>
     </div>
   </section>
 
   <section class="wrap projects-section" id="projects" aria-labelledby="projects-title">
-    <header class="section-head"><div><p class="eyebrow">{{ PublicLanguage::text('نمونه‌کارهای آلوین', 'Selected ALWIN work') }}</p><h2 id="projects-title">{{ PublicLanguage::english() ? 'Completed projects' : ($blocks['work_title'] ?? 'پروژه‌های اجراشده') }}</h2></div><a class="button action-pill" href="/projects">{{ PublicLanguage::english() ? 'All projects' : ($blocks['work_all_button'] ?? 'همه پروژه‌ها') }} <span aria-hidden="true">←</span></a></header>
+    <header class="section-head"><div><p class="eyebrow">{{ PublicLanguage::text('نمونه‌کارهای آلوین', 'Selected ALWIN work') }}</p><h2 id="projects-title">{{ PublicLanguage::english() ? 'Completed projects' : ($blocks['work_title'] ?? 'پروژه‌های اجراشده') }}</h2></div><a class="button action-pill action-pill--light" href="/projects">{{ PublicLanguage::english() ? 'All projects' : ($blocks['work_all_button'] ?? 'همه پروژه‌ها') }} <span aria-hidden="true">←</span></a></header>
     <div class="project-grid">
       @foreach ($projects as $project)
         <a class="project-card" href="{{ route('projects.show', $project) }}">
@@ -168,10 +168,10 @@
     <label for="quote-model">{{ PublicLanguage::text('سیستم موردنظر', 'System') }}</label><select id="quote-model" name="model"><option value="">{{ PublicLanguage::text('برای انتخاب مدل مشاوره می‌خواهم', 'Help me choose a system') }}</option></select>
     <fieldset><legend>{{ PublicLanguage::text('ابعاد تقریبی دهانه به سانتی‌متر، در صورت اطلاع', 'Approximate opening dimensions in centimetres, if known') }}</legend><div class="dimensions"><div><label for="quote-width">{{ PublicLanguage::text('عرض', 'Width') }}</label><input id="quote-width" name="width" inputmode="decimal" maxlength="9" placeholder="{{ PublicLanguage::text('مثلاً ۳۲۰', 'e.g. 320') }}"></div><div><label for="quote-height">{{ PublicLanguage::text('ارتفاع', 'Height') }}</label><input id="quote-height" name="height" inputmode="decimal" maxlength="9" placeholder="{{ PublicLanguage::text('مثلاً ۲۴۰', 'e.g. 240') }}"></div></div></fieldset>
     <label for="quote-notes">{{ PublicLanguage::text('توضیحات پروژه', 'Project details') }} <span>{{ PublicLanguage::text('اختیاری', 'Optional') }}</span></label><textarea id="quote-notes" name="notes" rows="3" maxlength="600" placeholder="{{ PublicLanguage::text('شهر پروژه، تعداد دهانه‌ها یا نیاز به بازدید', 'Location, number of openings, or whether you need a site visit') }}"></textarea>
-    <div class="dialog-actions"><button class="button primary" type="submit">{{ PublicLanguage::text('بازکردن برنامه ایمیل', 'Open email app') }} <span aria-hidden="true" class="diag-arrow"></span></button><a class="button action-pill" href="/products">{{ PublicLanguage::text('محاسبه‌گر سایت آلوین', 'ALWIN estimate calculator') }} <span aria-hidden="true" class="diag-arrow out"></span></a></div>
+    <div class="dialog-actions"><button class="button primary" type="submit">{{ PublicLanguage::text('بازکردن برنامه ایمیل', 'Open email app') }} <span aria-hidden="true" class="diag-arrow"></span></button><a class="button action-pill action-pill--light" href="/products">{{ PublicLanguage::text('محاسبه‌گر سایت آلوین', 'ALWIN estimate calculator') }} <span aria-hidden="true" class="diag-arrow out"></span></a></div>
   </form>
 </dialog>
 <script src="{{ asset('assets/homepage/home.js') }}?v=14" defer></script>
-<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=15" defer></script>
+<script src="{{ asset('assets/homepage/hero-fold.js') }}?v=16" defer></script>
 </body>
 </html>

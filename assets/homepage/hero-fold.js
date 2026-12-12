@@ -295,7 +295,7 @@
   function tick(time) {
     const elapsed = lastTime ? Math.min(time - lastTime, 50) : 16;
     lastTime = time;
-    const response = wide.matches ? 170 : 76;
+    const response = wide.matches ? 220 : 165;
     progress += (target - progress) * (1 - Math.exp(-elapsed / response));
     const settled = Math.abs(target - progress) < .001;
     if (settled) progress = target;
@@ -320,18 +320,17 @@
 
   function syncScroll(force = false) {
     if (!renderer || reduce.matches || manual) return;
-    // Close just before the sticky hero releases, even after a fast swipe.
+    // Map the full pinned scroll distance to opening the folding leaves.
     const distance = Math.max(1, track.offsetHeight - stage.offsetHeight - 16);
     const start = parseFloat(getComputedStyle(stage).top);
     const travelled = ease(clamp((start - track.getBoundingClientRect().top) / distance));
-    const next = 1 - travelled;
-    if (force || next !== progress || next !== target) goTo(next, true);
+    if (force || travelled !== target) goTo(travelled, force);
   }
 
   function updateMode() {
     if (!renderer) return;
     track.toggleAttribute("data-pinned", !reduce.matches);
-    if (reduce.matches) goTo(manual ? target : 1, true);
+    if (reduce.matches) goTo(manual ? target : 0, true);
     else syncScroll(true);
   }
 
@@ -369,8 +368,8 @@
     new ResizeObserver(() => {
       if (!renderer) return;
       renderer.resize();
-      if (manual || reduce.matches) renderer.draw(progress);
-      else syncScroll(true);
+      renderer.draw(progress);
+      syncScroll();
     }).observe(view);
     reduce.addEventListener("change", updateMode);
   }

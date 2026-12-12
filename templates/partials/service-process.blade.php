@@ -12,7 +12,7 @@
   <h2 id="service-process-title">{{ PublicLanguage::text('مراحل اجرای پروژه', 'Project stages') }}</h2>
   <ol class="service-process__steps" role="list">
     @foreach ($steps as $icon => [$fa, $en])
-      <li class="service-process__step" style="--step-start:{{ $loop->index * 5300 }}ms">
+      <li class="service-process__step" style="--step-index:{{ $loop->index }}">
         <span class="service-process__marker" aria-hidden="true">
           <svg class="service-process__ring" viewBox="0 0 80 80" fill="none">
             <circle class="service-process__ring-track" cx="40" cy="40" r="37"/>
