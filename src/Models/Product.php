@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Support\PublicLanguage;
+
 use App\Support\HtmlSanitizer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -74,6 +76,7 @@ class Product extends Model
         return [
             'id' => $this->id,
             'title' => $this->name,
+            'title_en' => PublicLanguage::productName($this->name, (string) $this->product_type, (int) $this->folder_number),
             'slug' => $this->slug,
             'category' => $this->category?->name,
             'product_type' => $this->product_type,

@@ -14,6 +14,8 @@
     }
     return (window.ALWIN_CONFIG && window.ALWIN_CONFIG.pageCopy) || {};
   })();
+  const english = document.documentElement.lang === "en";
+  const categoryLabel = (label) => english ? (label === "توری پنجره" ? "Window screens" : label.includes("UPVC") ? "uPVC doors and windows" : label) : label;
   const MORE_LABEL = copy.load_more || "نمایش محصولات بیشتر";
   const LESS_LABEL = copy.load_less || "نمایش محصولات کمتر";
   const FALLBACK_IMG = "assets/img/brand/window-fallback.png";
@@ -66,12 +68,13 @@
       const folderNumber = (p.images && p.images.folder_number) || index + 1;
       return {
         id: folderNumber,
-        title: p.title,
+        title: english ? (p.title_en || p.title) : p.title,
+        originalTitle: p.title,
         category: p.category,
         catId: p.category,
         imageClose: images.close,
         imageOpen: images.open,
-        imageAlt: (p.images && p.images.alt) || p.title,
+        imageAlt: english ? (p.title_en || p.title) : ((p.images && p.images.alt) || p.title),
       };
     });
   }
@@ -80,7 +83,7 @@
     const q = state.q.trim();
     return CATALOG.filter((item) => {
       if (state.tab !== "all" && item.catId !== state.tab) return false;
-      if (q && !item.title.includes(q)) return false;
+      if (q && ![item.title, item.originalTitle].some(title => title.toLowerCase().includes(q.toLowerCase()))) return false;
       return true;
     });
   }
@@ -93,7 +96,7 @@
     CATEGORIES.forEach((cat) => {
       const count = CATALOG.filter((i) => i.catId === cat).length;
       parts.push(
-        `<button type="button" class="products-tab${state.tab === cat ? " is-active" : ""}" data-tab="${escapeAttr(cat)}"><span class="products-tab__name">${escapeHtml(cat)}</span> <span class="count">(${toFaDigits(count)})</span></button>`
+        `<button type="button" class="products-tab${state.tab === cat ? " is-active" : ""}" data-tab="${escapeAttr(cat)}"><span class="products-tab__name">${escapeHtml(categoryLabel(cat))}</span> <span class="count">(${toFaDigits(count)})</span></button>`
       );
     });
     els.tabs.innerHTML = parts.join("");
@@ -127,8 +130,8 @@
           <h3 class="product-card__title">${escapeHtml(item.title)}</h3>
           <div class="product-card__spacer" aria-hidden="true"></div>
           <a href="/contact" class="product-card__cta">
-            <span>استعلام و ثبت سفارش</span>
-            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <span>${english ? "Request a quote or place an order" : "استعلام و ثبت سفارش"}</span>
+            <i class="fa-solid ${english ? "fa-arrow-right" : "fa-arrow-left"}" aria-hidden="true"></i>
           </a>
         </div>
       </article>`;

@@ -14,6 +14,7 @@
     }
     return (window.ALWIN_CONFIG && window.ALWIN_CONFIG.pageCopy) || {};
   })();
+  const english = document.documentElement.lang === "en";
   const MORE_LABEL = copy.load_more || "نمایش پروژه‌های بیشتر";
   const LESS_LABEL = copy.load_less || "نمایش پروژه‌های کمتر";
 
@@ -48,6 +49,7 @@
   }
 
   function toFaDigits(input) {
+    if (english) return String(input);
     const fa = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
     return String(input).replace(/[0-9]/g, (d) => fa[d]);
   }
@@ -65,12 +67,12 @@
         id: p.id,
         slug: p.slug || "",
         title: p.title,
-        location: p.location || "",
+        location: (english ? p.location_en : p.location) || "",
         image: p.image || "",
         alt: p.imageAlt || p.title,
         href: projectDetailUrl(p),
         category: p.category || "",
-        categoryLabel: p.categoryLabel || "",
+        categoryLabel: (english ? p.categoryLabel_en : p.categoryLabel) || "",
         year: p.year || "",
       }));
   }
@@ -102,11 +104,11 @@
             <div class="project-card__overlay" aria-hidden="true"></div>
             ${chip}
             <div class="project-card__content">
-              <h3 class="project-card__title">${escapeHtml(p.title)}</h3>
+              <h3 class="project-card__title"><bdi>${escapeHtml(p.title)}</bdi></h3>
               ${meta}
               <span class="project-card__cta">
-                مشاهده جزئیات
-                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                ${english ? "View project" : "مشاهده جزئیات"}
+                <i class="fa-solid ${english ? "fa-arrow-right" : "fa-arrow-left"}" aria-hidden="true"></i>
               </span>
             </div>
           </div>

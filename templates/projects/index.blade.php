@@ -2,15 +2,15 @@
 @php
     use App\Support\Site;
     $pageCopy = [
-        'filter_all' => $blocks['filter_all'] ?? 'همه',
-        'filter_upvc' => $blocks['filter_upvc'] ?? 'پنجره UPVC',
-        'filter_curtain' => $blocks['filter_curtain'] ?? 'نمای کرتین وال',
-        'filter_balcony' => $blocks['filter_balcony'] ?? 'جام بالکن',
-        'filter_glass' => $blocks['filter_glass'] ?? 'شیشه دوجداره',
-        'load_more' => $blocks['load_more'] ?? 'نمایش پروژه‌های بیشتر',
-        'load_less' => $blocks['load_less'] ?? 'نمایش پروژه‌های کمتر',
-        'count_template' => $blocks['count_template'] ?? 'نمایش {shown} از {total} پروژه',
-        'load_error' => $blocks['load_error'] ?? 'بارگذاری پروژه‌ها با خطا مواجه شد.',
+        'filter_all' => (PublicLanguage::english() ? 'All' : ($blocks['filter_all'] ?? 'همه')),
+        'filter_upvc' => (PublicLanguage::english() ? 'uPVC windows' : ($blocks['filter_upvc'] ?? 'پنجره UPVC')),
+        'filter_curtain' => (PublicLanguage::english() ? 'Curtain walls' : ($blocks['filter_curtain'] ?? 'نمای کرتین وال')),
+        'filter_balcony' => (PublicLanguage::english() ? 'Balcony glazing' : ($blocks['filter_balcony'] ?? 'جام بالکن')),
+        'filter_glass' => (PublicLanguage::english() ? 'Double glazing' : ($blocks['filter_glass'] ?? 'شیشه دوجداره')),
+        'load_more' => (PublicLanguage::english() ? 'Show more projects' : ($blocks['load_more'] ?? 'نمایش پروژه‌های بیشتر')),
+        'load_less' => (PublicLanguage::english() ? 'Show fewer projects' : ($blocks['load_less'] ?? 'نمایش پروژه‌های کمتر')),
+        'count_template' => (PublicLanguage::english() ? 'Showing {shown} of {total} projects' : ($blocks['count_template'] ?? 'نمایش {shown} از {total} پروژه')),
+        'load_error' => (PublicLanguage::english() ? 'Projects could not be loaded.' : ($blocks['load_error'] ?? 'بارگذاری پروژه‌ها با خطا مواجه شد.')),
     ];
 @endphp
 <x-layouts.app :page="$page" cms-page="portfolio" body-class="body-wrapper body-digital-agency body-portfolio">
@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/portfolio.css') }}?v=1.3">
   </x-slot:styles>
   <x-slot:scripts>
-    <script src="{{ asset('assets/js/portfolio.js') }}?v=2.1"></script>
+    <script src="{{ asset('assets/js/portfolio.js') }}?v=2.2"></script>
   </x-slot:scripts>
   <script type="application/json" id="alwin-page-copy">{!! json_encode($pageCopy, JSON_UNESCAPED_UNICODE) !!}</script>
 
@@ -35,18 +35,18 @@
           <p class="text" data-cms="hero_lead">{{ PublicLanguage::english() ? 'Explore our uPVC doors and windows, curtain walls, balcony glazing, and double-glazing installations.' : ($blocks['hero_lead'] ?? 'نمونه‌ای از پروژه‌های نصب پنجره و درب UPVC، نمای کرتین وال، جام بالکن و شیشه دوجداره.') }}</p>
         </div>
       </div>
-      <a class="interior-action" href="#project-collection">مشاهدهٔ پروژه‌ها <span aria-hidden="true">↓</span></a>
+      <a class="interior-action" href="#project-collection">{{ PublicLanguage::text('مشاهده پروژه‌ها', 'View projects') }} <span aria-hidden="true">↓</span></a>
       <div class="portfolio-hero-meta">
-        <div class="portfolio-hero-stat"><span class="num" data-cms="stat_1_number">{{ $blocks['stat_1_number'] ?? '+۵۰۰' }}</span><span class="lbl" data-cms="stat_1_label">{{ $blocks['stat_1_label'] ?? 'پروژه موفق' }}</span></div>
-        <div class="portfolio-hero-stat"><span class="num" data-cms="stat_2_number">{{ $blocks['stat_2_number'] ?? '+۱۵' }}</span><span class="lbl" data-cms="stat_2_label">{{ $blocks['stat_2_label'] ?? 'سال تجربه' }}</span></div>
-        <div class="portfolio-hero-stat"><span class="num">{{ Site::fa($projectCount) }}</span><span class="lbl" data-cms="stat_3_label">{{ $blocks['stat_3_label'] ?? 'نمونه‌کار برگزیده' }}</span></div>
+        <div class="portfolio-hero-stat"><span class="num" data-cms="stat_1_number">{{ PublicLanguage::digits($blocks['stat_1_number'] ?? '+۵۰۰') }}</span><span class="lbl" data-cms="stat_1_label">{{ (PublicLanguage::english() ? 'Completed projects' : ($blocks['stat_1_label'] ?? 'پروژه موفق')) }}</span></div>
+        <div class="portfolio-hero-stat"><span class="num" data-cms="stat_2_number">{{ PublicLanguage::digits($blocks['stat_2_number'] ?? '+۱۵') }}</span><span class="lbl" data-cms="stat_2_label">{{ (PublicLanguage::english() ? 'Years of experience' : ($blocks['stat_2_label'] ?? 'سال تجربه')) }}</span></div>
+        <div class="portfolio-hero-stat"><span class="num">{{ PublicLanguage::english() ? $projectCount : Site::fa($projectCount) }}</span><span class="lbl" data-cms="stat_3_label">{{ (PublicLanguage::english() ? 'Selected installations' : ($blocks['stat_3_label'] ?? 'نمونه‌کار برگزیده')) }}</span></div>
       </div>
     </div>
   </section>
 
-  <section class="portfolio-filter-area" id="project-collection" aria-label="فیلتر پروژه‌ها">
+  <section class="portfolio-filter-area" id="project-collection" aria-label="{{ PublicLanguage::text('فیلتر پروژه‌ها', 'Project filters') }}">
     <div class="container large">
-      <div class="portfolio-filters fade-anim" id="portfolioFilters" role="tablist" aria-label="فیلتر دسته‌بندی پروژه‌ها"></div>
+      <div class="portfolio-filters fade-anim" id="portfolioFilters" role="tablist" aria-label="{{ PublicLanguage::text('فیلتر دسته‌بندی پروژه‌ها', 'Project categories') }}"></div>
     </div>
   </section>
 
@@ -57,12 +57,12 @@
           <p class="portfolio-result-count" id="portfolioCount"></p>
         </div>
         <div class="portfolio-grid" id="portfolioGrid"></div>
-        <p class="portfolio-empty" id="portfolioEmpty" hidden>{{ $blocks['empty_text'] ?? 'پروژه‌ای در این دسته یافت نشد. دسته دیگری را انتخاب کنید.' }}</p>
+        <p class="portfolio-empty" id="portfolioEmpty" hidden>{{ (PublicLanguage::english() ? 'There are no projects in this category.' : ($blocks['empty_text'] ?? 'پروژه‌ای در این دسته یافت نشد. دسته دیگری را انتخاب کنید.')) }}</p>
         <div class="portfolio-loadmore-wrap" id="portfolioLoadMoreWrap" hidden>
           <button type="button" class="rr-btn btn-border hover-bg-theme" id="portfolioLoadMore">
             <span class="btn-wrap">
-              <span class="text-one">{{ $blocks['load_more'] ?? 'نمایش پروژه‌های بیشتر' }}</span>
-              <span class="text-two">{{ $blocks['load_more'] ?? 'نمایش پروژه‌های بیشتر' }}</span>
+              <span class="text-one">{{ (PublicLanguage::english() ? 'Show more projects' : ($blocks['load_more'] ?? 'نمایش پروژه‌های بیشتر')) }}</span>
+              <span class="text-two">{{ (PublicLanguage::english() ? 'Show more projects' : ($blocks['load_more'] ?? 'نمایش پروژه‌های بیشتر')) }}</span>
             </span>
           </button>
         </div>

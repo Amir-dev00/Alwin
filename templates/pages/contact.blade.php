@@ -3,7 +3,7 @@
     use App\Support\Site;
     $phone = $siteSettings['phone'] ?? '09909777090';
     $email = $siteSettings['email'] ?? 'info@alwinco.ir';
-    $address = $siteSettings['address'] ?? 'بزرگراه اشرفی اصفهانی، ابتدای جلال آل احمد، پلاک ۱۸۲، ساختمان آوند، طبقه ۵';
+    $address = PublicLanguage::english() ? '5th floor, Avand Building, No. 182, Ashrafi Esfahani Expressway at Jalal Al-e Ahmad, Tehran' : ($siteSettings['address'] ?? 'بزرگراه اشرفی اصفهانی، ابتدای جلال آل احمد، پلاک ۱۸۲، ساختمان آوند، طبقه ۵');
     $website = $siteSettings['website_display'] ?? 'www.alwinco.ir';
     $officePhones = Site::lines($siteSettings['office_phones'] ?? null, "021-44245247\n021-44245429\n021-44252799");
 @endphp
@@ -17,15 +17,15 @@
 
   @php
     $formCopy = [
-        'err_name' => $blocks['form_err_name'] ?? 'نام را کامل وارد کنید.',
-        'err_phone' => $blocks['form_err_phone'] ?? 'شماره تماس معتبر وارد کنید.',
-        'err_email' => $blocks['form_err_email'] ?? 'ایمیل معتبر نیست.',
-        'err_subject' => $blocks['form_err_subject'] ?? 'موضوع را انتخاب کنید.',
-        'err_message' => $blocks['form_err_message'] ?? 'پیام حداقل ۱۰ کاراکتر باشد.',
-        'err_fix' => $blocks['form_err_fix'] ?? 'لطفاً موارد مشخص‌شده را اصلاح کنید.',
-        'submitting' => $blocks['form_submitting'] ?? 'در حال ثبت...',
-        'success' => $blocks['form_success'] ?? 'پیام شما ثبت شد. کارشناسان آلوین به‌زودی پاسخ می‌دهند.',
-        'error' => $blocks['form_error'] ?? 'ثبت نشد. لطفاً دوباره تلاش کنید.',
+        'err_name' => (PublicLanguage::english() ? 'Enter your full name.' : ($blocks['form_err_name'] ?? 'نام را کامل وارد کنید.')),
+        'err_phone' => (PublicLanguage::english() ? 'Enter a valid phone number.' : ($blocks['form_err_phone'] ?? 'شماره تماس معتبر وارد کنید.')),
+        'err_email' => (PublicLanguage::english() ? 'Enter a valid email address.' : ($blocks['form_err_email'] ?? 'ایمیل معتبر نیست.')),
+        'err_subject' => (PublicLanguage::english() ? 'Choose a subject.' : ($blocks['form_err_subject'] ?? 'موضوع را انتخاب کنید.')),
+        'err_message' => (PublicLanguage::english() ? 'Enter at least 10 characters.' : ($blocks['form_err_message'] ?? 'پیام حداقل ۱۰ کاراکتر باشد.')),
+        'err_fix' => (PublicLanguage::english() ? 'Please correct the marked fields.' : ($blocks['form_err_fix'] ?? 'لطفاً موارد مشخص‌شده را اصلاح کنید.')),
+        'submitting' => (PublicLanguage::english() ? 'Sending…' : ($blocks['form_submitting'] ?? 'در حال ثبت...')),
+        'success' => (PublicLanguage::english() ? 'Message received. The ALWIN team will respond soon.' : ($blocks['form_success'] ?? 'پیام شما ثبت شد. کارشناسان آلوین به‌زودی پاسخ می‌دهند.')),
+        'error' => (PublicLanguage::english() ? 'Could not send the message. Please try again.' : ($blocks['form_error'] ?? 'ثبت نشد. لطفاً دوباره تلاش کنید.')),
         'phone' => $siteSettings['phone_display'] ?? $phone,
     ];
   @endphp
@@ -53,18 +53,18 @@
     </div>
   </section>
 
-  <section class="contact-hotline" aria-label="{{ $blocks['hotline_label'] ?? 'خط ویژه سفارشات و مشاوره' }}">
+  <section class="contact-hotline" aria-label="{{ (PublicLanguage::english() ? 'Orders and consultation hotline' : ($blocks['hotline_label'] ?? 'خط ویژه سفارشات و مشاوره')) }}">
     <div class="container large">
       <div class="contact-hotline__panel contact-reveal">
         <div>
-          <span class="contact-hotline__label" data-cms="hotline_label">{{ $blocks['hotline_label'] ?? 'خط ویژه سفارشات و مشاوره' }}</span>
-          <a class="contact-hotline__number" href="{{ Site::phoneHref($phone) }}">{{ $siteSettings['phone_display'] ?? $phone }}</a>
+          <span class="contact-hotline__label" data-cms="hotline_label">{{ (PublicLanguage::english() ? 'Orders and consultation hotline' : ($blocks['hotline_label'] ?? 'خط ویژه سفارشات و مشاوره')) }}</span>
+          <a class="contact-hotline__number" href="{{ Site::phoneHref($phone) }}">{{ PublicLanguage::digits($siteSettings['phone_display'] ?? $phone) }}</a>
         </div>
         <div class="contact-hotline__cta">
           <a href="{{ Site::phoneHref($phone) }}" class="rr-btn">
             <span class="btn-wrap">
-              <span class="text-one" data-cms="hotline_button">{{ $blocks['hotline_button'] ?? 'همین حالا تماس بگیرید' }}</span>
-              <span class="text-two" data-cms="hotline_button">{{ $blocks['hotline_button'] ?? 'همین حالا تماس بگیرید' }}</span>
+              <span class="text-one" data-cms="hotline_button">{{ (PublicLanguage::english() ? 'Call now' : ($blocks['hotline_button'] ?? 'همین حالا تماس بگیرید')) }}</span>
+              <span class="text-two" data-cms="hotline_button">{{ (PublicLanguage::english() ? 'Call now' : ($blocks['hotline_button'] ?? 'همین حالا تماس بگیرید')) }}</span>
             </span>
           </a>
         </div>
@@ -76,21 +76,21 @@
     <div class="container large">
       <div class="contact-layout">
         <aside class="contact-aside contact-reveal">
-          <span class="contact-aside__eyebrow" data-cms="aside_eyebrow">{{ $blocks['aside_eyebrow'] ?? 'راه‌های ارتباطی' }}</span>
-          <h2 class="contact-aside__title" data-cms="aside_title">{{ $blocks['aside_title'] ?? 'دفتر مرکزی و مسیرهای تماس' }}</h2>
-          <p class="contact-aside__text" data-cms="aside_text">{{ $blocks['aside_text'] ?? 'اطلاعات زیر از دفتر مرکزی آلوین است. برای پیگیری سریع‌تر، خط ویژه سفارشات و مشاوره را در اولویت قرار دهید.' }}</p>
+          <span class="contact-aside__eyebrow" data-cms="aside_eyebrow">{{ (PublicLanguage::english() ? 'How to reach us' : ($blocks['aside_eyebrow'] ?? 'راه‌های ارتباطی')) }}</span>
+          <h2 class="contact-aside__title" data-cms="aside_title">{{ (PublicLanguage::english() ? 'Head office and contact details' : ($blocks['aside_title'] ?? 'دفتر مرکزی و مسیرهای تماس')) }}</h2>
+          <p class="contact-aside__text" data-cms="aside_text">{{ (PublicLanguage::english() ? 'For orders and advice, the hotline is the quickest way to reach our team.' : ($blocks['aside_text'] ?? 'اطلاعات زیر از دفتر مرکزی آلوین است. برای پیگیری سریع‌تر، خط ویژه سفارشات و مشاوره را در اولویت قرار دهید.')) }}</p>
           <div class="contact-channels">
             <a class="contact-channel" href="{{ Site::phoneHref($phone) }}">
               <span class="contact-channel__icon" aria-hidden="true"><i class="fa-solid fa-headset"></i></span>
               <span>
-                <span class="contact-channel__label" data-cms="channel_hotline">{{ $blocks['channel_hotline'] ?? 'خط ویژه' }}</span>
-                <span class="contact-channel__value contact-channel__value--ltr">{{ $siteSettings['phone_display'] ?? $phone }}</span>
+                <span class="contact-channel__label" data-cms="channel_hotline">{{ (PublicLanguage::english() ? 'Hotline' : ($blocks['channel_hotline'] ?? 'خط ویژه')) }}</span>
+                <span class="contact-channel__value contact-channel__value--ltr">{{ PublicLanguage::digits($siteSettings['phone_display'] ?? $phone) }}</span>
               </span>
             </a>
             <div class="contact-channel">
               <span class="contact-channel__icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
               <span>
-                <span class="contact-channel__label" data-cms="channel_office_phones">{{ $blocks['channel_office_phones'] ?? 'تلفن‌های دفتر' }}</span>
+                <span class="contact-channel__label" data-cms="channel_office_phones">{{ (PublicLanguage::english() ? 'Office phone numbers' : ($blocks['channel_office_phones'] ?? 'تلفن‌های دفتر')) }}</span>
                 <ul class="contact-channel__list">
                   @foreach($officePhones as $n)
                     <li><a href="{{ Site::phoneHref($n) }}">{{ $n }}</a></li>
@@ -108,7 +108,7 @@
             <a class="contact-channel" href="{{ url('/') }}">
               <span class="contact-channel__icon" aria-hidden="true"><i class="fa-solid fa-globe"></i></span>
               <span>
-                <span class="contact-channel__label" data-cms="channel_website">{{ $blocks['channel_website'] ?? 'وب‌سایت' }}</span>
+                <span class="contact-channel__label" data-cms="channel_website">{{ (PublicLanguage::english() ? 'Website' : ($blocks['channel_website'] ?? 'وب‌سایت')) }}</span>
                 <span class="contact-channel__value">{{ $website }}</span>
               </span>
             </a>
@@ -183,14 +183,14 @@
     <div class="container large">
       <div class="contact-office__inner">
         <div class="contact-reveal">
-          <span class="contact-office__eyebrow" data-cms="office_eyebrow">{{ $blocks['office_eyebrow'] ?? 'دفتر مرکزی' }}</span>
-          <h2 class="contact-office__title" id="office-title" data-cms="office_title">{{ $blocks['office_title'] ?? 'آدرس مراجعه حضوری' }}</h2>
+          <span class="contact-office__eyebrow" data-cms="office_eyebrow">{{ (PublicLanguage::english() ? 'Head office' : ($blocks['office_eyebrow'] ?? 'دفتر مرکزی')) }}</span>
+          <h2 class="contact-office__title" id="office-title" data-cms="office_title">{{ (PublicLanguage::english() ? 'Visit our head office' : ($blocks['office_title'] ?? 'آدرس مراجعه حضوری')) }}</h2>
           <p class="contact-office__address">{{ $address }}</p>
         </div>
         <div class="contact-office__meta contact-reveal">
           <a href="mailto:{{ $email }}">{{ $email }}</a>
           <a href="{{ url('/') }}">{{ $website }}</a>
-          <a href="https://maps.google.com/?q={{ urlencode($address) }}" target="_blank" rel="noopener noreferrer">{{ $blocks['map_link_label'] ?? 'مسیریابی در نقشه' }}</a>
+          <a href="https://maps.google.com/?q={{ urlencode($address) }}" target="_blank" rel="noopener noreferrer">{{ (PublicLanguage::english() ? 'Get directions' : ($blocks['map_link_label'] ?? 'مسیریابی در نقشه')) }}</a>
         </div>
       </div>
     </div>

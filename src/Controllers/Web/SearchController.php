@@ -22,13 +22,21 @@ final class SearchController extends Controller
         $groups = [];
 
         if ($terms !== []) {
-            $products = $this->matching(Product::query()->where('status', 'published')->listed(), ['name', 'slug', 'short_description'], $terms)
-                ->orderBy('sort_order')->limit(8)->get(['name', 'slug'])
-                ->map(fn (Product $product) => [
-                    'title' => $product->name,
-                    'url' => route('products', ['q' => $product->name], absolute: false).'#product-catalog',
-                    'original' => true,
-                ]);
+            $productQuery = Product::query()->where('status', 'published')->listed()->orderBy('sort_order');
+            $articleQuery = Article::query()->published()->listed()->latest('published_at');
+            $productResults = PublicLanguage::english()
+                ? $productQuery->get(['name', 'slug', 'product_type', 'folder_number'])
+                : $this->matching($productQuery, ['name', 'slug', 'short_description'], $terms)->limit(8)->get(['name', 'slug']);
+            $articleResults = PublicLanguage::english()
+                ? $articleQuery->get(['id', 'title', 'slug'])
+                : $this->matching($articleQuery, ['title', 'slug', 'excerpt'], $terms)->limit(8)->get(['title', 'slug']);
+
+            $products = $productResults->map(fn (Product $product) => [
+                'title' => PublicLanguage::english() ? PublicLanguage::productName($product->name, (string) $product->product_type, (int) $product->folder_number) : $product->name,
+                'url' => route('products', ['q' => $product->name], absolute: false).'#product-catalog',
+                'original' => false,
+                'source' => $product->name,
+            ]);
 
             $projects = $this->matching(Project::query()->where('status', 'published')->listed(), ['title', 'slug', 'summary', 'location'], $terms)
                 ->orderBy('sort_order')->limit(8)->get(['title', 'slug'])
@@ -38,13 +46,22 @@ final class SearchController extends Controller
                     'original' => true,
                 ]);
 
-            $articles = $this->matching(Article::query()->published()->listed(), ['title', 'slug', 'excerpt'], $terms)
-                ->latest('published_at')->limit(8)->get(['title', 'slug'])
-                ->map(fn (Article $article) => [
-                    'title' => $article->title,
-                    'url' => route('articles.show', $article, absolute: false),
-                    'original' => true,
-                ]);
+            $articles = $articleResults->map(fn (Article $article) => [
+                'title' => PublicLanguage::english() ? (PublicLanguage::article($article->id)[0] ?? $article->title) : $article->title,
+                'url' => route('articles.show', $article, absolute: false),
+                'original' => false,
+                'source' => $article->title,
+            ]);
+
+            if (PublicLanguage::english()) {
+                $matches = function (array $result) use ($terms): bool {
+                    $text = $this->normalize($result['title'].' '.$result['source']);
+
+                    return collect($terms)->every(fn (string $term) => str_contains($text, $term));
+                };
+                $products = $products->filter($matches)->take(8);
+                $articles = $articles->filter($matches)->take(8);
+            }
 
             $systems = collect([
                 ['درب آکاردئونی', 'Folding Doors', 'folding bifold folding doors آکاردئونی تاشو', '/#folding-system'],

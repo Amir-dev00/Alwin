@@ -23,16 +23,16 @@
         <div class="section-header">
           <div class="section-title-wrapper">
             <div class="title-wrapper">
-              <h1 class="section-title" lang="fa" dir="rtl">{{ $project->title }}</h1>
+              <h1 class="section-title" dir="auto">{{ $project->title }}</h1>
               @if($project->type_label)
-                <span class="project-type-tag">{{ $project->type_label }}</span>
+                <span class="project-type-tag">{{ PublicLanguage::english() ? PublicLanguage::projectCategory($project->type) : $project->type_label }}</span>
               @endif
             </div>
           </div>
         </div>
         <div class="meta-wrapper">
-          @if($project->location)<span>{{ $project->location }}</span>@endif
-          @if($project->client_name)<span>{{ $project->client_name }}</span>@endif
+          @if($project->location)<span>{{ PublicLanguage::english() ? PublicLanguage::projectLocation($project->location) : $project->location }}</span>@endif
+          @if($project->client_name)<span><bdi>{{ $project->client_name }}</bdi></span>@endif
         </div>
 
       @if($project->image)
@@ -48,11 +48,13 @@
       <div class="container large">
         <div class="section-info fade-anim">
           <div class="title-wrapper">
-            <h2 class="title">{{ $project->summary ? ($blocks['summary_title'] ?? 'شرح پروژه') : $project->title }}</h2>
+            <h2 class="title">{{ $project->summary ? ((PublicLanguage::english() ? 'Project overview' : ($blocks['summary_title'] ?? 'شرح پروژه'))) : $project->title }}</h2>
           </div>
           <div class="content">
             <div class="text-wrapper">
-              @if($project->description)
+              @if(PublicLanguage::english())
+                <p>{{ PublicLanguage::projectCategory($project->type) ?: 'ALWIN installation' }}@if($project->location) — {{ PublicLanguage::projectLocation($project->location) }}@endif.</p>
+              @elseif($project->description)
                 {!! $project->description !!}
               @elseif($project->summary)
                 {!! $project->summary !!}
@@ -66,7 +68,7 @@
         <div class="pagination fade-anim">
           @if($prev)
             <a href="{{ route('projects.show', $prev) }}" class="project-nav-prev">
-              <span>{{ $blocks['nav_prev'] ?? 'پروژه قبلی' }}<br><small class="label">{{ $prev->title }}</small></span>
+              <span>{{ (PublicLanguage::english() ? 'Previous project' : ($blocks['nav_prev'] ?? 'پروژه قبلی')) }}<br><small class="label"><bdi>{{ $prev->title }}</bdi></small></span>
             </a>
           @else
             <span></span>
@@ -74,7 +76,7 @@
           <a href="{{ route('projects.index') }}">{{ PublicLanguage::english() ? 'All projects' : ($blocks['nav_all'] ?? 'همه پروژه‌ها') }}</a>
           @if($next)
             <a href="{{ route('projects.show', $next) }}" class="project-nav-next">
-              <span>{{ $blocks['nav_next'] ?? 'پروژه بعدی' }}<br><small class="label">{{ $next->title }}</small></span>
+              <span>{{ (PublicLanguage::english() ? 'Next project' : ($blocks['nav_next'] ?? 'پروژه بعدی')) }}<br><small class="label"><bdi>{{ $next->title }}</bdi></small></span>
             </a>
           @else
             <span></span>

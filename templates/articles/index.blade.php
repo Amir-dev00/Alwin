@@ -23,41 +23,42 @@
     <div class="container large">
       <div class="articles-grid" data-total="{{ $articles->count() }}">
         @forelse($articles as $article)
+          @php $translated = PublicLanguage::english() ? PublicLanguage::article($article->id) : null; @endphp
           <article @class(['article-card', 'article-card--feature' => $loop->first && $article->coverUrl()]) @if($loop->iteration > 9) hidden data-extra @endif>
             <a class="article-card__link" href="{{ route('articles.show', $article) }}">
               @if($article->coverUrl())
                 <div class="article-card__thumb">
-                  <img src="{{ $article->coverUrl() }}" alt="{{ $article->cover_alt ?: $article->title }}" width="640" height="360" loading="{{ $loop->first ? 'eager' : 'lazy' }}" decoding="async">
+                  <img src="{{ $article->coverUrl() }}" alt="{{ $translated[0] ?? ($article->cover_alt ?: $article->title) }}" width="640" height="360" loading="{{ $loop->first ? 'eager' : 'lazy' }}" decoding="async">
                 </div>
               @endif
               <div class="article-card__body">
                 <span class="article-card__category">{{ PublicLanguage::english() ? 'Articles' : ($blocks['card_category'] ?? 'مقالات') }}</span>
-                <h2 class="article-card__title">{{ $article->title }}</h2>
-                <p class="article-card__excerpt">{{ $article->excerpt }}</p>
+                <h2 class="article-card__title">{{ $translated[0] ?? $article->title }}</h2>
+                <p class="article-card__excerpt">{{ $translated[1] ?? $article->excerpt }}</p>
                 @if($article->published_at)
-                  <time class="article-card__date" datetime="{{ $article->published_at->toIso8601String() }}">{{ $article->publishedLabel() }}</time>
+                  <time class="article-card__date" datetime="{{ $article->published_at->toIso8601String() }}">{{ PublicLanguage::english() ? $article->published_at->locale('en')->translatedFormat('j F Y') : $article->publishedLabel() }}</time>
                 @endif
               </div>
             </a>
           </article>
         @empty
-          <p>{{ $blocks['empty_text'] ?? 'مقاله‌ای منتشر نشده است.' }}</p>
+          <p>{{ (PublicLanguage::english() ? 'No articles have been published.' : ($blocks['empty_text'] ?? 'مقاله‌ای منتشر نشده است.')) }}</p>
         @endforelse
       </div>
       @if($articles->count() > 9)
         <div class="articles-more" data-articles-more-wrap>
           <button type="button" class="rr-btn hover-bg-theme" data-articles-more>
             <span class="btn-wrap">
-              <span class="text-one">{{ $blocks['load_more'] ?? 'نمایش مقالات بیشتر' }}</span>
-              <span class="text-two">{{ $blocks['load_more'] ?? 'نمایش مقالات بیشتر' }}</span>
+              <span class="text-one">{{ (PublicLanguage::english() ? 'Show more articles' : ($blocks['load_more'] ?? 'نمایش مقالات بیشتر')) }}</span>
+              <span class="text-two">{{ (PublicLanguage::english() ? 'Show more articles' : ($blocks['load_more'] ?? 'نمایش مقالات بیشتر')) }}</span>
             </span>
           </button>
         </div>
         <div class="articles-more" hidden data-articles-less-wrap>
           <button type="button" class="rr-btn hover-bg-theme" data-articles-less>
             <span class="btn-wrap">
-              <span class="text-one">{{ $blocks['load_less'] ?? 'نمایش مقالات کمتر' }}</span>
-              <span class="text-two">{{ $blocks['load_less'] ?? 'نمایش مقالات کمتر' }}</span>
+              <span class="text-one">{{ (PublicLanguage::english() ? 'Show fewer articles' : ($blocks['load_less'] ?? 'نمایش مقالات کمتر')) }}</span>
+              <span class="text-two">{{ (PublicLanguage::english() ? 'Show fewer articles' : ($blocks['load_less'] ?? 'نمایش مقالات کمتر')) }}</span>
             </span>
           </button>
         </div>

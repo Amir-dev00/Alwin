@@ -32,13 +32,13 @@
 <script>
 window.ALWIN_CONFIG = {
   apiUrl: @json(rtrim((string) config('alwin.api_url', '/api/v1'), '/')),
-  copy: @json($calculatorCopy ?? []),
+  copy: @json(\App\Support\PublicLanguage::english() ? config('calculator_english') : ($calculatorCopy ?? [])),
   pageCopy: @json($pageCopy ?? new \stdClass())
 };
 </script>
 <script src="{{ asset('assets/js/config.js') }}?v={{ $v }}"></script>
 <script src="{{ asset('assets/js/pricing-data.js') }}?v=2.1"></script>
 <script src="{{ asset('assets/js/pricing-engine.js') }}?v=1.0"></script>
-<script src="{{ asset('assets/js/calculator.js') }}?v=2.2"></script>
-<script src="{{ asset('assets/js/cms-client.js') }}?v=4.9"></script>
+<script src="{{ asset('assets/js/calculator.js') }}?v=2.3"></script>
+<script src="{{ asset('assets/js/cms-client.js') }}?v=5.0"></script>
 {{ $extraScripts ?? $slot ?? '' }}

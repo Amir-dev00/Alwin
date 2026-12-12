@@ -10,8 +10,9 @@
     use App\Support\PublicLanguage;
     use App\Support\Site;
     $settings = $siteSettings ?? Site::settings();
-    $title = $title ?: ($page?->seo_title ?? ($settings['site_name'] ?? 'ALWIN'));
-    $description = $description ?: ($page?->seo_description ?? ($settings['seo_description_default'] ?? 'ALWIN — تولید و نصب پنجره دوجداره UPVC'));
+    $englishPageTitles = ['about' => 'About ALWIN', 'contact' => 'Contact ALWIN', 'services' => 'Products | ALWIN', 'portfolio' => 'Projects | ALWIN', 'articles' => 'Articles | ALWIN'];
+    $title = $title ?: (PublicLanguage::english() ? ($englishPageTitles[$page?->key] ?? 'ALWIN') : ($page?->seo_title ?? ($settings['site_name'] ?? 'ALWIN')));
+    $description = $description ?: (PublicLanguage::english() ? 'ALWIN designs, manufactures and installs doors, windows and glazed façades.' : ($page?->seo_description ?? ($settings['seo_description_default'] ?? 'ALWIN — تولید و نصب پنجره دوجداره UPVC')));
     $cmsPage = $cmsPage ?: ($page?->key ?? null);
     $assetV = '5.2';
     $faviconUrl = Site::mediaUrl($settings['favicon'] ?? null, 'assets/imgs/logo/favicon.png');
@@ -52,7 +53,7 @@
   <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
   <link rel="stylesheet" href="{{ asset('assets/css/interiors.css') }}?v=2">
   <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=16">
-  <link rel="stylesheet" href="{{ asset('assets/css/public-controls.css') }}?v=4">
+  <link rel="stylesheet" href="{{ asset('assets/css/public-controls.css') }}?v=5">
   @include('partials.navigation-speculation')
 </head>
 <body class="{{ $bodyClass }} alwin-public-inner">

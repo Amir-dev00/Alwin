@@ -1,5 +1,5 @@
 @php
-    $c = $calculatorCopy ?? [];
+    $c = \App\Support\PublicLanguage::english() ? config('calculator_english') : ($calculatorCopy ?? []);
 @endphp
 <div id="alwin-calculator" class="alwin-calc" aria-hidden="true" role="dialog" aria-labelledby="calc-title">
   <div class="alwin-calc__backdrop"></div>
@@ -10,15 +10,15 @@
     </div>
     <div class="alwin-calc__crumb" hidden></div>
     <div class="alwin-calc__steps">
-      <div class="alwin-calc__step is-active" data-step-indicator="1"><span class="alwin-calc__step-label">{{ $c['calc_step_1'] ?? 'جنس' }}</span><span class="alwin-calc__step-num">۱</span></div>
+      <div class="alwin-calc__step is-active" data-step-indicator="1"><span class="alwin-calc__step-label">{{ $c['calc_step_1'] ?? 'جنس' }}</span><span class="alwin-calc__step-num">{{ \App\Support\PublicLanguage::text('۱', '1') }}</span></div>
       <span class="alwin-calc__step-sep"></span>
-      <div class="alwin-calc__step" data-step-indicator="2"><span class="alwin-calc__step-label">{{ $c['calc_step_2'] ?? 'دسته' }}</span><span class="alwin-calc__step-num">۲</span></div>
+      <div class="alwin-calc__step" data-step-indicator="2"><span class="alwin-calc__step-label">{{ $c['calc_step_2'] ?? 'دسته' }}</span><span class="alwin-calc__step-num">{{ \App\Support\PublicLanguage::text('۲', '2') }}</span></div>
       <span class="alwin-calc__step-sep"></span>
-      <div class="alwin-calc__step" data-step-indicator="3"><span class="alwin-calc__step-label">{{ $c['calc_step_3'] ?? 'مدل' }}</span><span class="alwin-calc__step-num">۳</span></div>
+      <div class="alwin-calc__step" data-step-indicator="3"><span class="alwin-calc__step-label">{{ $c['calc_step_3'] ?? 'مدل' }}</span><span class="alwin-calc__step-num">{{ \App\Support\PublicLanguage::text('۳', '3') }}</span></div>
       <span class="alwin-calc__step-sep"></span>
-      <div class="alwin-calc__step" data-step-indicator="4"><span class="alwin-calc__step-label">{{ $c['calc_step_4'] ?? 'جزئیات' }}</span><span class="alwin-calc__step-num">۴</span></div>
+      <div class="alwin-calc__step" data-step-indicator="4"><span class="alwin-calc__step-label">{{ $c['calc_step_4'] ?? 'جزئیات' }}</span><span class="alwin-calc__step-num">{{ \App\Support\PublicLanguage::text('۴', '4') }}</span></div>
       <span class="alwin-calc__step-sep"></span>
-      <div class="alwin-calc__step" data-step-indicator="5"><span class="alwin-calc__step-label">{{ $c['calc_step_5'] ?? 'تماس' }}</span><span class="alwin-calc__step-num">۵</span></div>
+      <div class="alwin-calc__step" data-step-indicator="5"><span class="alwin-calc__step-label">{{ $c['calc_step_5'] ?? 'تماس' }}</span><span class="alwin-calc__step-num">{{ \App\Support\PublicLanguage::text('۵', '5') }}</span></div>
     </div>
     <div class="alwin-calc__body">
       <div class="alwin-calc__step-panel" data-step="1">

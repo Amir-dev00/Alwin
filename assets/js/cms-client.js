@@ -104,15 +104,15 @@
     document.querySelectorAll('.alwin-footer__contact a[href^="tel:"]').forEach(function (el) {
       if (!settings.phone) return;
       el.href = "tel:" + settings.phone;
-      el.textContent = settings.phone_display || settings.phone;
+      el.textContent = english ? settings.phone : (settings.phone_display || settings.phone);
     });
     document.querySelectorAll(".alwin-footer__contact li span").forEach(function (el) {
-      if (settings.address && el.closest("li")?.querySelector(".fa-location-dot")) {
+      if (!english && settings.address && el.closest("li")?.querySelector(".fa-location-dot")) {
         el.textContent = settings.address;
       }
     });
     document.querySelectorAll(".header__button .text-one, .header__button .text-two").forEach(function (el) {
-      if (settings.cta_label) el.textContent = settings.cta_label;
+      if (!english && settings.cta_label) el.textContent = settings.cta_label;
     });
     document.querySelectorAll(".alwin-footer__copy").forEach(function (el) {
       if (!english && settings.copyright) el.textContent = settings.copyright;
@@ -159,7 +159,7 @@
       if (!siteRes.ok) return;
       var site = await siteRes.json();
       applySettings(site.settings);
-      applyNav(document.querySelector(".main-menu ul"), site.navigation && site.navigation.header);
+      if (!english) applyNav(document.querySelector(".main-menu ul"), site.navigation && site.navigation.header);
       if (!english) applyNav(document.querySelector(".alwin-footer__links"), site.navigation && site.navigation.footer);
       applyPartners(site.partners);
       applyBlocks(pageKey(), site.pages);

@@ -37,7 +37,7 @@
             </li>
             <li>
               <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-              <span>{{ $settings['address'] ?? '' }}</span>
+              <span>{{ PublicLanguage::english() ? '5th floor, Avand Building, No. 182, Ashrafi Esfahani Expressway, Tehran' : ($settings['address'] ?? '') }}</span>
             </li>
           </ul>
         </div>
@@ -62,7 +62,7 @@
                 $custom = $href !== '' && ! in_array($href, ['/contact', '#'], true);
               @endphp
               @if($core || $custom)
-                <a class="alwin-footer__social-link" href="{{ Site::href($href !== '' ? $href : '/contact') }}" aria-label="{{ $label }}">
+                <a class="alwin-footer__social-link" href="{{ Site::href($href !== '' ? $href : '/contact') }}" aria-label="{{ PublicLanguage::english() ? ucfirst($key) : $label }}">
                   <i class="{{ $icon }}" aria-hidden="true"></i>
                 </a>
               @endif

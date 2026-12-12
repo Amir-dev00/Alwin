@@ -97,3 +97,12 @@ html[dir="rtl"] .footer-legal__credit {direction:rtl}
   height:1px;
   opacity:0;
 }
+
+/* The shared components inherit the public language, including on English pages. */
+html[dir="ltr"] :is(.quick-bar, .alwin-calc__panel) {direction:ltr}
+html[dir="ltr"] :is(.article-content, .article-detail__title, .article-card__body, .project-details-area .title-wrapper, .contact-form-panel, .about-call) {
+  text-align:start;
+}
+html[dir="ltr"] .diag-arrow.out {transform:none}
+html[dir="ltr"] .project-card__cta i,
+html[dir="ltr"] .product-card__cta i {direction:ltr}

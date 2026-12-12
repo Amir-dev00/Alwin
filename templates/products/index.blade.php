@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/products.css') }}?v=1.4">
   </x-slot:styles>
   <x-slot:scripts>
-    <script src="{{ asset('assets/js/products.js') }}?v=2.5"></script>
+    <script src="{{ asset('assets/js/products.js') }}?v=2.6"></script>
   </x-slot:scripts>
   <script type="application/json" id="alwin-page-copy">{!! json_encode($pageCopy, JSON_UNESCAPED_UNICODE) !!}</script>
 
@@ -34,31 +34,31 @@
       <a class="interior-action" href="#product-catalog">{{ PublicLanguage::text('مشاهدهٔ کاتالوگ', 'View catalogue') }} <span aria-hidden="true">↓</span></a>
       <div class="products-hero-meta">
         <div class="products-hero-stat">
-          <span class="num">{{ Site::fa($productCount) }}</span>
+          <span class="num">{{ PublicLanguage::english() ? $productCount : Site::fa($productCount) }}</span>
           <span class="lbl" data-cms="stat_products_label">{{ PublicLanguage::english() ? 'Products' : ($blocks['stat_products_label'] ?? 'محصول') }}</span>
         </div>
         <div class="products-hero-stat">
-          <span class="num" data-cms="stat_1_number">{{ $blocks['stat_1_number'] ?? '۱۵+' }}</span>
-          <span class="lbl" data-cms="stat_1_label">{{ $blocks['stat_1_label'] ?? 'سال تجربه تولید' }}</span>
+          <span class="num" data-cms="stat_1_number">{{ PublicLanguage::digits($blocks['stat_1_number'] ?? '۱۵+') }}</span>
+          <span class="lbl" data-cms="stat_1_label">{{ (PublicLanguage::english() ? 'Years of manufacturing' : ($blocks['stat_1_label'] ?? 'سال تجربه تولید')) }}</span>
         </div>
         <div class="products-hero-stat">
-          <span class="num" data-cms="stat_2_number">{{ $blocks['stat_2_number'] ?? '۵۰۰+' }}</span>
-          <span class="lbl" data-cms="stat_2_label">{{ $blocks['stat_2_label'] ?? 'پروژه نصب‌شده' }}</span>
+          <span class="num" data-cms="stat_2_number">{{ PublicLanguage::digits($blocks['stat_2_number'] ?? '۵۰۰+') }}</span>
+          <span class="lbl" data-cms="stat_2_label">{{ (PublicLanguage::english() ? 'Installations' : ($blocks['stat_2_label'] ?? 'پروژه نصب‌شده')) }}</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="products-filter-area" id="product-catalog" aria-label="فیلتر محصولات">
+  <section class="products-filter-area" id="product-catalog" aria-label="{{ PublicLanguage::text('فیلتر محصولات', 'Product filters') }}">
     <div class="container large">
       <div class="products-filter fade-anim">
-        <div class="products-tabs" id="productsTabs" role="tablist" aria-label="نوع محصول"></div>
+        <div class="products-tabs" id="productsTabs" role="tablist" aria-label="{{ PublicLanguage::text('نوع محصول', 'Product type') }}"></div>
         <div class="products-search">
           <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
           <input type="search" id="productsSearch" value="{{ is_string(request()->query('q')) ? \Illuminate\Support\Str::limit(request()->query('q'), 80, '') : '' }}" placeholder="{{ PublicLanguage::english() ? 'Search the catalogue…' : ($blocks['search_placeholder'] ?? 'جستجو در مدل‌ها، مثلاً «کشویی» و ...') }}" autocomplete="off">
         </div>
       </div>
-      <div class="products-chips" id="productsChips" role="tablist" aria-label="دسته محصول"></div>
+      <div class="products-chips" id="productsChips" role="tablist" aria-label="{{ PublicLanguage::text('دسته محصول', 'Product category') }}"></div>
     </div>
   </section>
 
@@ -69,7 +69,7 @@
           <p class="products-result-count" id="productsCount"></p>
         </div>
         <div class="products-grid" id="productsGrid"></div>
-        <p class="products-empty" id="productsEmpty" hidden>{{ $blocks['empty_text'] ?? 'موردی با این مشخصات پیدا نشد. جستجوی دیگری را امتحان کنید یا فیلترها را پاک کنید.' }}</p>
+        <p class="products-empty" id="productsEmpty" hidden>{{ (PublicLanguage::english() ? 'No products match your search.' : ($blocks['empty_text'] ?? 'موردی با این مشخصات پیدا نشد. جستجوی دیگری را امتحان کنید یا فیلترها را پاک کنید.')) }}</p>
         <div class="products-loadmore-wrap" id="productsLoadMoreWrap" hidden>
           <button type="button" class="rr-btn btn-border hover-bg-theme" id="productsLoadMore">
             <span class="btn-wrap">
@@ -95,18 +95,18 @@
         <div class="trust-badges-wrapper fade-anim">
           <div class="trust-badge">
             <span class="icon"><i class="fa-solid fa-award"></i></span>
-            <h3 data-cms="trust_1_title">{{ $blocks['trust_1_title'] ?? 'پروفیل معتبر اروپایی' }}</h3>
-            <p data-cms="trust_1_text">{{ $blocks['trust_1_text'] ?? 'تولید با پروفیل‌های ویستابست، وینتک، پلاس پن و وین پلاس با استاندارد اروپایی.' }}</p>
+            <h3 data-cms="trust_1_title">{{ (PublicLanguage::english() ? 'Established profile brands' : ($blocks['trust_1_title'] ?? 'پروفیل معتبر اروپایی')) }}</h3>
+            <p data-cms="trust_1_text">{{ (PublicLanguage::english() ? 'We use profiles from ویستابست، وین‌تک، پلاس پن and وین پلاس that meet European standards.' : ($blocks['trust_1_text'] ?? 'تولید با پروفیل‌های ویستابست، وینتک، پلاس پن و وین پلاس با استاندارد اروپایی.')) }}</p>
           </div>
           <div class="trust-badge">
             <span class="icon"><i class="fa-solid fa-gears"></i></span>
-            <h3 data-cms="trust_2_title">{{ $blocks['trust_2_title'] ?? 'یراق‌آلات آلمانی و ترک' }}</h3>
-            <p data-cms="trust_2_text">{{ $blocks['trust_2_text'] ?? 'امکان انتخاب یراق‌آلات آلمانی یا ترک متناسب با بودجه و نیاز شما.' }}</p>
+            <h3 data-cms="trust_2_title">{{ (PublicLanguage::english() ? 'German and Turkish hardware' : ($blocks['trust_2_title'] ?? 'یراق‌آلات آلمانی و ترک')) }}</h3>
+            <p data-cms="trust_2_text">{{ (PublicLanguage::english() ? 'Choose hardware to suit your project and budget.' : ($blocks['trust_2_text'] ?? 'امکان انتخاب یراق‌آلات آلمانی یا ترک متناسب با بودجه و نیاز شما.')) }}</p>
           </div>
           <div class="trust-badge">
             <span class="icon"><i class="fa-solid fa-shield-halved"></i></span>
             <h3 data-cms="trust_3_title">{{ PublicLanguage::english() ? 'Warranty and after-sales support' : ($blocks['trust_3_title'] ?? 'گارانتی و خدمات پس از فروش') }}</h3>
-            <p data-cms="trust_3_text">{{ $blocks['trust_3_text'] ?? 'پشتیبانی، گارانتی معتبر محصول و خدمات تعمیر و نگهداری در سراسر کشور.' }}</p>
+            <p data-cms="trust_3_text">{{ (PublicLanguage::english() ? 'Product warranty and after-sales service are available nationwide.' : ($blocks['trust_3_text'] ?? 'پشتیبانی، گارانتی معتبر محصول و خدمات تعمیر و نگهداری در سراسر کشور.')) }}</p>
           </div>
           <div class="trust-badge">
             <span class="icon"><i class="fa-solid fa-user-check"></i></span>

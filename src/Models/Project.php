@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Support\PublicLanguage;
+
 use App\Support\HtmlSanitizer;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -63,10 +65,12 @@ class Project extends Model
             'image' => $this->image?->publicUrl(),
             'imageAlt' => $this->alt_text ?: $this->title,
             'location' => $this->location,
+            'location_en' => PublicLanguage::projectLocation($this->location),
             'client_name' => $this->client_name,
             'order' => $this->sort_order,
             'category' => $this->type,
             'categoryLabel' => $this->type_label,
+            'categoryLabel_en' => PublicLanguage::projectCategory($this->type),
             'summary' => $this->summary,
             'description' => $this->description,
             'show_on_home' => $this->show_on_home,

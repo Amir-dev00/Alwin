@@ -5,6 +5,53 @@
   "use strict";
 
   const DATA = window.ALWIN_PRICING;
+  const english = document.documentElement.lang === "en";
+  if (english) {
+    const models = [
+      "Fixed window", "Single-sash opening window", "Single sash with top light", "Single sash with bottom light",
+      "Single sash with top and bottom lights", "Two-section window with one opening sash", "Two-section window with top light",
+      "Two-section window with bottom light", "Two-section window with top and bottom lights", "Three-section window with centre opening sash",
+      "Three-section centre-opening window with top light", "Three-section centre-opening window with bottom light",
+      "Three-section centre-opening window with top and bottom lights", "Three-section window with two outer opening sashes",
+      "Three-section outer-opening window with bottom light", "Three-section outer-opening window with top light",
+      "Three-section outer-opening window with top and bottom lights", "Two-section window with side opening sash",
+      "Two-section side-opening window with top light", "Two-section side-opening window with bottom light",
+      "Two-section side-opening window with top and bottom lights", "Fully glazed hinged door", "Hinged door with glazing and panel",
+      "Solid-panel bathroom door", "Fully glazed double hinged door", "Double hinged door with glazing and panel",
+      "Three-section door with centre leaf", "French double door", "Two-sash sliding window", "Sliding window with top light",
+      "Three-sash centre-opening slider", "Three-sash centre-opening slider with top light", "Four-sash centre-opening slider",
+      "French window", "Three-panel folding door", "Four-panel folding door", "Five-panel folding door", "Parallel-sliding door",
+      "Pleated window screen", "Two-way horizontal folding screen", "One-way horizontal sliding screen", "Vertical roller screen",
+    ];
+    const layouts = {
+      aluminum: ["Aluminium", "Standard and thermal-break profiles"],
+      upvc: ["uPVC", "وینتک، ویستابست، پلاس پن، وین پلاس"],
+      windows: ["Windows", "Hinged, sliding, fixed and French"],
+      doors: ["Doors", "Hinged, folding and parallel sliding"],
+      screens: ["Screens", "Pleated, folding and roller"],
+    };
+    const types = {
+      fixed:"Fixed", casement:"Casement", french:"French", switch:"Hinged",
+      accordion:"Folding", special:"Other", screens:"Screens",
+      none:"None", tilt:"Side-hung", tilt_turn:"Tilt and turn", balcony:"Balcony", service:"Bathroom",
+      sliding:"Sliding", french_door:"French door", french_window:"French window",
+      accordion3:"Three-panel folding door", accordion4:"Four-panel folding door",
+      accordion5:"Five-panel folding door", volkswagen:"Parallel-sliding door",
+    };
+    const names = {
+      al_normal:"Standard aluminium", al_thermal:"Thermal break",
+      simple:"Clear double glazing", gold:"Gold reflective glazing", silver:"Silver reflective glazing",
+      bronze:"Bronze reflective glazing", smoke:"Grey reflective glazing", turk:"Turkish", germany:"German",
+    };
+    Object.values(DATA.models).forEach(model => { model.name = models[model.id - 1] || model.name; });
+    [...DATA.tabs, ...Object.values(DATA.categories).flat()].forEach(item => {
+      if (layouts[item.id]) [item.label, item.hint] = layouts[item.id];
+      item.filters?.forEach(filter => { filter.label = types[filter.id] || filter.label; });
+    });
+    [...DATA.glass, ...DATA.hardware, ...DATA.profiles].forEach(item => { item.name = names[item.id] || item.name; });
+    DATA.hardwareTypes.forEach(item => { item.name = types[item.id] || item.name; });
+  }
+
   const API = window.ALWIN_CONFIG?.apiUrl || "/api/v1";
   const TOTAL_STEPS = 5;
 
@@ -41,7 +88,7 @@
 
   function formatPrice(n) {
     if (!n || n < 0) return "—";
-    return Math.round(n).toLocaleString("fa-IR") + " " + t("calc_currency", "تومان");
+    return Math.round(n).toLocaleString(english ? "en" : "fa-IR") + " " + t("calc_currency", "تومان");
   }
 
   function modelImg(id) {
@@ -342,7 +389,7 @@
       const m = DATA.models[id] || DATA.models[String(id)];
       if (state.subFilter && (m?.categoryId || "") !== state.subFilter) return false;
       if (!q) return true;
-      return (m?.name || "").includes(state.modelFilter);
+      return (m?.name || "").toLowerCase().includes(q);
     });
 
     const chips = cat.filters || [];
