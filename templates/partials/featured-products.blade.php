@@ -2,7 +2,7 @@
 @if($featuredProducts->isNotEmpty())
   <section class="wrap featured-products" id="featured-products" aria-labelledby="featured-products-title">
     <header class="section-head section-head--aligned">
-      <h2 id="featured-products-title">{{ PublicLanguage::text('محصولات آلوین', 'ALWIN products') }}</h2>
+      <h2 class="section-title-mark" id="featured-products-title">{{ PublicLanguage::text('محصولات آلوین', 'ALWIN products') }}</h2>
       <a class="button action-pill action-pill--light" href="{{ route('products') }}">
         @include('partials.button-roll-label', ['label' => PublicLanguage::text('همه محصولات', 'All products')])
         <span aria-hidden="true">{{ PublicLanguage::text('←', '→') }}</span>

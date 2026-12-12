@@ -30,7 +30,7 @@
 <section class="customer-reviews" id="customer-reviews" aria-labelledby="customer-reviews-title">
   <header class="customer-reviews__head wrap">
     <div>
-      <h2 id="customer-reviews-title">{{ PublicLanguage::text('رضایت مشتریان', 'Customer reviews') }}</h2>
+      <h2 class="section-title-mark" id="customer-reviews-title">{{ PublicLanguage::text('رضایت مشتریان', 'Customer reviews') }}</h2>
       <p>{{ PublicLanguage::text('تجربه مشتریان از پروژه‌های آلوین', 'What customers say about their ALWIN projects') }}</p>
     </div>
     <div class="customer-reviews__actions">
