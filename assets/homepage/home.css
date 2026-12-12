@@ -1110,7 +1110,7 @@ html.alwin-home {
 
 .customer-reviews {
   padding-block:clamp(34px,6vw,78px);
-  margin-block-end:clamp(36px,6vw,76px);
+  margin-block-start:clamp(36px,6vw,76px);
   overflow:hidden;
   color:var(--alwin-navy);
   background:var(--alwin-ice);
