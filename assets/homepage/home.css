@@ -604,6 +604,7 @@ html.alwin-home {
 }
 .hero {
   --hero-top:var(--public-header-height);
+  --hero-frame-min:30vw;
   margin-block-start:var(--hero-top);
 }
 .hero-track[data-pinned]::after {
@@ -622,7 +623,7 @@ html.alwin-home {
   width:100%;
   gap:clamp(10px,1.3vw,18px);
   min-height:0;
-  max-height:max(390px,calc(100svh - var(--hero-top) - var(--dock-height) - var(--dock-edge) - 10px));
+  max-height:max(390px,calc(100svh - var(--hero-top) - var(--dock-height) - var(--dock-edge) - 2px));
   padding:0 0 clamp(8px,1vw,14px);
   border:0;
   border-radius:0 0 16px 16px;
@@ -634,7 +635,7 @@ html.alwin-home {
   place-items:stretch center;
   width:100%;
   aspect-ratio:2 / 1;
-  min-height:max(110px,26vw);
+  min-height:max(110px,var(--hero-frame-min));
   background:var(--alwin-tint);
 }
 .hero-main[data-motion-hero] .hero-media {
@@ -751,7 +752,7 @@ html.alwin-home {
 .hero-foreground .hero-questions button:hover {background:var(--alwin-ice)}
 @media (min-width:800px) {
   .hero-main[data-motion-hero] {
-    max-height:max(calc(26vw + 205px),calc(100svh - var(--hero-top) - var(--dock-height) - var(--dock-edge) - 10px));
+    max-height:max(calc(var(--hero-frame-min) + 205px),calc(100svh - var(--hero-top) - var(--dock-height) - var(--dock-edge) - 2px));
   }
 }
 .assistant-launch {left:auto;right:max(15px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:0;min-height:84px;min-width:78px;padding:1px 7px 7px;background:rgb(var(--alwin-primary-rgb) / .93);box-shadow:0 10px 28px #172b4552;border-radius:27px}

@@ -13,7 +13,7 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const wide = matchMedia("(min-width: 800px) and (min-height: 640px) and (pointer: fine)");
   const aperture = { left: 169 / 1536, right: 1367 / 1536, top: 164 / 676, bottom: 506 / 676 };
-  const railClearance = 136 / 676;
+  const railClearance = 104 / 676;
   const corners = [[0, 0], [1, 0], [1, 1], [0, 1]];
   const triangles = [0, 1, 2, 0, 2, 3];
   const pull = { u: .91, v: .58, halfLength: .062 };
@@ -65,7 +65,7 @@
     const photoWidth = element.naturalWidth * scale;
     const photoHeight = element.naturalHeight * scale;
     const excessHeight = Math.max(0, photoHeight - height);
-    // Keep the entire top rail in view as the image fills the frame.
+    // Leave room above the top rail for the inward-folded leaves.
     const cropTop = Math.min(excessHeight * .60, photoHeight * railClearance);
     const verticalPosition = excessHeight ? 100 * cropTop / excessHeight : 50;
     element.style.objectPosition = `50% ${verticalPosition}%`;
