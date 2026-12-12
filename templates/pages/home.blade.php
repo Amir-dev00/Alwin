@@ -10,7 +10,7 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=56">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=57">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=16">
@@ -113,18 +113,9 @@
       </div>
       <noscript><p>{{ PublicLanguage::text('برای مشاهده موشن سیستم‌ها، فایل را در مرورگری باز کنید که جاوااسکریپت فعال باشد.', 'Enable JavaScript to view the system animations.') }}</p></noscript>
     </div>
-    <aside class="catalog-callout" aria-labelledby="catalog-callout-title">
-      @php $catalogCover = asset('assets/homepage/alwin-catalog-cover-'.PublicLanguage::current().'.webp').'?v=2'; @endphp
-      <a class="catalog-callout__cover" href="{{ $catalogCover }}" aria-label="{{ PublicLanguage::text('دیدن تصویر کامل کاتالوگ ۱۵ محصول آلوین', 'View the full ALWIN catalogue image with 15 products') }}">
-        <img class="catalog-callout__image" src="{{ $catalogCover }}" width="1600" height="1104" alt="{{ PublicLanguage::text('کاتالوگ آلوین با لوگوی رسمی و ۱۵ مدل در، پنجره و توری', 'ALWIN catalogue with the official logo and all 15 doors, windows and screens') }}" loading="lazy">
-      </a>
-      <div class="catalog-callout__copy">
-        <h3 id="catalog-callout-title">{{ PublicLanguage::text('کاتالوگ آلوین', 'ALWIN catalogue') }}</h3>
-        <p>{{ PublicLanguage::text('تصاویر و مشخصات در، پنجره و توری', 'Doors, windows and screens') }}</p>
-        <a class="button inverse rolling-action" href="/products">@include('partials.button-roll-label', ['label' => PublicLanguage::text('ورود به کاتالوگ', 'Browse the catalogue')]) <span aria-hidden="true" class="diag-arrow out"></span></a>
-      </div>
-    </aside>
   </section>
+
+  @include('partials.featured-products')
 
   <section class="wrap projects-section" id="projects" aria-labelledby="projects-title">
     <header class="section-head"><div><p class="eyebrow">{{ PublicLanguage::text('نمونه‌کارهای آلوین', 'Selected ALWIN work') }}</p><h2 id="projects-title">{{ PublicLanguage::english() ? 'Completed projects' : ($blocks['work_title'] ?? 'پروژه‌های اجراشده') }}</h2></div><a class="button action-pill action-pill--light" href="/projects">@include('partials.button-roll-label', ['label' => PublicLanguage::english() ? 'All projects' : ($blocks['work_all_button'] ?? 'همه پروژه‌ها')]) <span aria-hidden="true">←</span></a></header>
@@ -189,7 +180,7 @@
     <div class="dialog-actions"><button class="button primary rolling-action" type="submit">@include('partials.button-roll-label', ['label' => PublicLanguage::text('بازکردن برنامه ایمیل', 'Open email app')]) <span aria-hidden="true" class="diag-arrow"></span></button><a class="button action-pill action-pill--light" href="/products">@include('partials.button-roll-label', ['label' => PublicLanguage::text('محاسبه‌گر سایت آلوین', 'ALWIN estimate calculator')]) <span aria-hidden="true" class="diag-arrow out"></span></a></div>
   </form>
 </dialog>
-<script src="{{ asset('assets/homepage/home.js') }}?v=18" defer></script>
+<script src="{{ asset('assets/homepage/home.js') }}?v=19" defer></script>
 <script src="{{ asset('assets/homepage/hero-fold.js') }}?v=18" defer></script>
 <script src="{{ asset('assets/js/public-interactions.js') }}?v=1" defer></script>
 <script src="{{ asset('assets/homepage/customer-reviews.js') }}?v=3" defer></script>
