@@ -10,7 +10,7 @@
 <link rel="canonical" href="{{ url()->current() }}">
 <link rel="icon" href="{{ \App\Support\Site::mediaUrl($siteSettings['favicon'] ?? null, 'assets/imgs/logo/favicon.png') }}">
 <link rel="stylesheet" href="{{ asset('assets/css/brand.css') }}?v=3">
-<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=50">
+<link rel="stylesheet" href="{{ asset('assets/homepage/home.css') }}?v=51">
 @include('partials.navigation-speculation')
 <link rel="stylesheet" href="{{ asset('assets/css/public-dock.css') }}?v=3">
 <link rel="stylesheet" href="{{ asset('assets/css/public-header.css') }}?v=16">
@@ -114,10 +114,13 @@
       <noscript><p>{{ PublicLanguage::text('برای مشاهده موشن سیستم‌ها، فایل را در مرورگری باز کنید که جاوااسکریپت فعال باشد.', 'Enable JavaScript to view the system animations.') }}</p></noscript>
     </div>
     <aside class="catalog-callout" aria-labelledby="catalog-callout-title">
-      <img class="catalog-callout__image" src="{{ asset('assets/homepage/alwin-catalog-cover.webp') }}" width="1080" height="545" alt="{{ PublicLanguage::text('جلد کاتالوگ آلوین با مدل‌های آکاردئونی، لولایی، کشویی و درب فرانسوی', 'ALWIN catalogue cover with folding, side-hung and sliding windows and a French door') }}" loading="lazy">
+      @php $catalogCover = asset('assets/homepage/alwin-catalog-cover-'.PublicLanguage::current().'.webp'); @endphp
+      <a class="catalog-callout__cover" href="{{ $catalogCover }}" aria-label="{{ PublicLanguage::text('دیدن تصویر کامل کاتالوگ ۱۵ محصول آلوین', 'View the full ALWIN catalogue image with 15 products') }}">
+        <img class="catalog-callout__image" src="{{ $catalogCover }}" width="1600" height="1104" alt="{{ PublicLanguage::text('کاتالوگ آلوین با لوگوی رسمی و ۱۵ مدل در، پنجره و توری', 'ALWIN catalogue with the official logo and all 15 doors, windows and screens') }}" loading="lazy">
+      </a>
       <div class="catalog-callout__copy">
         <h3 id="catalog-callout-title">{{ PublicLanguage::text('کاتالوگ آلوین', 'ALWIN catalogue') }}</h3>
-        <p>{{ PublicLanguage::text('تصاویر و مشخصات در و پنجره', 'Door and window specifications') }}</p>
+        <p>{{ PublicLanguage::text('تصاویر و مشخصات در، پنجره و توری', 'Doors, windows and screens') }}</p>
         <a class="button inverse rolling-action" href="/products">@include('partials.button-roll-label', ['label' => PublicLanguage::text('ورود به کاتالوگ', 'Browse the catalogue')]) <span aria-hidden="true" class="diag-arrow out"></span></a>
       </div>
     </aside>
